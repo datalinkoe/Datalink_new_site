@@ -39,6 +39,99 @@
 [data-theme="corp"] .bg-ink .btn-primary{background:var(--orange);color:#1b1305}
 [data-theme="corp"] .bg-ink .btn-primary:hover{background:#ffa21f}
 
+/* Θέμα: Μοντέρνο. Λευκό και ευάερο, απαλά χρωματιστά φόντα, κάρτες με διαβάθμιση, κεντραρισμένοι τίτλοι.
+ Εμπνευσμένο από το ύφος των σύγχρονων sites λογισμικού (π.χ. weberp.softone.gr), με τα δικά μας χρώματα και λογότυπο.
+ Κάθε κανόνας ξεκινά με [data-theme="modern"]: έτσι το θέμα δεν επηρεάζει τα άλλα. Οδηγός: THEMES.md */
+[data-theme="modern"]{
+  --ink:#0f1b2d;--ink-2:#1e2b40;--text:#3b4656;--muted:#5d6878;--line:#e3e8ef;--line-2:#eef2f7;
+  --sand:#f5f8fc;--teal:#0a8f9c;--teal-d:#1747a6;--teal-50:#eaf1fd;--teal-100:#c9daf8;--field:#cfd7e3;
+  --blue:#1b4fb8;--blue-d:#143c8f;--grad:linear-gradient(160deg,#2a63d4 0%,#1d8fb0 55%,#16a88c 100%);
+  --r:16px;--r-sm:10px;--shadow:0 2px 6px rgba(15,27,45,.05),0 10px 30px rgba(15,27,45,.07);
+  --shadow-lg:0 4px 10px rgba(15,27,45,.06),0 24px 50px rgba(23,71,166,.16);
+}
+[data-theme="modern"] h1,[data-theme="modern"] h2,[data-theme="modern"] h3{font-weight:650;letter-spacing:-.02em}
+[data-theme="modern"] h1{font-weight:700;letter-spacing:-.03em}
+[data-theme="modern"] .site-header{background:rgba(255,255,255,.96);border-bottom-color:var(--line)}
+[data-theme="modern"] .nav a{font-weight:500;color:var(--ink-2)}
+[data-theme="modern"] .nav a[aria-current="page"]{background:none;color:var(--blue);box-shadow:inset 0 -2px 0 var(--blue);border-radius:0}
+[data-theme="modern"] .header-cta .btn-primary,[data-theme="modern"] .callbar .btn-primary{background:#13a58b;color:#fff;box-shadow:none}
+[data-theme="modern"] .header-cta .btn-primary:hover{background:#0f8e77;color:#fff}
+
+/* Αρχή: απαλά «σύννεφα» χρώματος και κυματιστή κάτω άκρη */
+[data-theme="modern"] .hero{background:
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 70' preserveAspectRatio='none'%3E%3Cpath d='M0 40 C240 70 480 70 720 45 C960 20 1200 10 1440 35 L1440 70 L0 70Z' fill='%23ffffff'/%3E%3C/svg%3E") no-repeat bottom/100% 70px,
+  radial-gradient(520px 420px at 72% 38%,rgba(42,99,212,.20),transparent 70%),
+  radial-gradient(520px 380px at 92% 80%,rgba(22,168,140,.18),transparent 70%),
+  radial-gradient(700px 400px at 10% 0%,rgba(201,218,248,.55),transparent 70%),#f7fafe;
+  padding-bottom:clamp(80px,9vw,130px)}
+[data-theme="modern"] .hero h1 .hl{background:linear-gradient(90deg,var(--blue),#16a88c);-webkit-background-clip:text;background-clip:text;color:transparent}
+[data-theme="modern"] .hero-art{filter:drop-shadow(0 30px 40px rgba(23,71,166,.18))}
+[data-theme="modern"] .page-hero{background:radial-gradient(700px 300px at 85% 0%,rgba(42,99,212,.14),transparent 70%),radial-gradient(500px 260px at 100% 100%,rgba(22,168,140,.12),transparent 70%),#f7fafe}
+[data-theme="modern"] .eyebrow{color:var(--blue);letter-spacing:.06em}
+[data-theme="modern"] .eyebrow::before{background:linear-gradient(90deg,var(--blue),#16a88c)}
+
+/* Κουμπιά */
+[data-theme="modern"] .btn{border-radius:8px;font-weight:600}
+[data-theme="modern"] .btn:hover{transform:none}
+[data-theme="modern"] .btn-primary{background:var(--blue);color:#fff;box-shadow:0 6px 16px rgba(27,79,184,.25)}
+[data-theme="modern"] .btn-primary:hover{background:var(--blue-d);color:#fff}
+[data-theme="modern"] .btn-ghost{background:#fff;border:1px solid var(--field);color:var(--ink)}
+[data-theme="modern"] .btn-ghost:hover{border-color:var(--blue);color:var(--blue)}
+
+/* Τίτλοι ενοτήτων στο κέντρο */
+[data-theme="modern"] .section-head{margin-left:auto;margin-right:auto;text-align:center}
+[data-theme="modern"] .section-head .lead{margin-left:auto;margin-right:auto}
+
+/* Στοιχεία: λευκές κάρτες με απαλή σκιά */
+[data-theme="modern"] .fact{border:0;box-shadow:var(--shadow);text-align:center}
+[data-theme="modern"] .fact b{color:var(--blue)}
+[data-theme="modern"] .bg-sand{background:#fff}
+
+/* Λύσεις: κάρτες με διαβάθμιση μπλε προς πράσινο */
+[data-theme="modern"] .g4 a.card{background:var(--grad);border:0;color:#fff;box-shadow:var(--shadow);text-align:center;align-items:center}
+[data-theme="modern"] .g4 a.card:nth-child(4n+2){background:linear-gradient(160deg,#1f4fbf 0%,#2d7fd0 60%,#5cb6e0 100%)}
+[data-theme="modern"] .g4 a.card:nth-child(4n+3){background:linear-gradient(160deg,#1d8fb0 0%,#16a88c 70%,#58c49a 100%)}
+[data-theme="modern"] .g4 a.card:nth-child(4n){background:linear-gradient(160deg,#173f95 0%,#2a63d4 100%)}
+[data-theme="modern"] .g4 a.card h3,[data-theme="modern"] .g4 a.card:hover h3{color:#fff}
+[data-theme="modern"] .g4 a.card p{color:rgba(255,255,255,.88)}
+[data-theme="modern"] .g4 a.card .more{color:#fff}
+[data-theme="modern"] .g4 a.card .card-ico{background:rgba(255,255,255,.18);color:#fff}
+[data-theme="modern"] .g4 a.card .tag{background:rgba(255,255,255,.22);color:#fff}
+[data-theme="modern"] .g4 a.card:hover{transform:translateY(-3px);box-shadow:var(--shadow-lg)}
+@media (max-width:640px){[data-theme="modern"] .g4 a.card{text-align:left;align-items:start}}
+[data-theme="modern"] a.card:not(.g4 a.card){border:0;box-shadow:var(--shadow)}
+[data-theme="modern"] .card-ico{border-radius:12px;background:var(--teal-50);color:var(--blue)}
+
+/* MARS: πάνελ με διαβάθμιση αντί για σκούρο */
+[data-theme="modern"] .bg-ink{background:var(--grad);color:#e8f1ff}
+[data-theme="modern"] .bg-ink .lead{color:#e3eefc}
+[data-theme="modern"] .bg-ink .eyebrow{color:#fff}
+[data-theme="modern"] .bg-ink .eyebrow::before{background:#fff}
+[data-theme="modern"] .mars::after{display:none}
+[data-theme="modern"] .stat{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.28);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+[data-theme="modern"] .stat span{color:#e3eefc}
+[data-theme="modern"] .mars-questions li{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.25);color:#fff;border-radius:999px;padding:10px 18px}
+[data-theme="modern"] .bg-ink .btn-primary{background:#fff;color:var(--blue);box-shadow:none}
+[data-theme="modern"] .bg-ink .btn-primary:hover{background:#eef4ff;color:var(--blue-d)}
+
+/* Κλάδοι: λευκά «χάπια» με σκιά */
+[data-theme="modern"] #kladoi .chips{justify-content:center}
+[data-theme="modern"] .chip{border:0;box-shadow:var(--shadow);border-radius:999px}
+[data-theme="modern"] .chip .ico{color:var(--blue)}
+[data-theme="modern"] a.chip:hover{color:var(--blue);box-shadow:var(--shadow-lg)}
+
+[data-theme="modern"] .steps li{border:0;box-shadow:var(--shadow)}
+[data-theme="modern"] .steps li::before{background:var(--grad);border-radius:50%}
+[data-theme="modern"] .faq details{border:0;box-shadow:var(--shadow)}
+[data-theme="modern"] .faq summary::after{color:var(--blue)}
+[data-theme="modern"] .box{background:#fff;border:0;box-shadow:var(--shadow)}
+[data-theme="modern"] .cta{background:var(--grad);border-radius:20px}
+[data-theme="modern"] .cta::after{background:rgba(255,255,255,.12)}
+[data-theme="modern"] .cta .btn-primary{background:#fff;color:var(--blue);box-shadow:none}
+[data-theme="modern"] form.f{border:0;box-shadow:var(--shadow-lg)}
+[data-theme="modern"] .site-footer{background:#0f1b2d}
+[data-theme="modern"] .summary{border-left-color:var(--blue)}
+
 /* Εποχικό: Φθινόπωρο (1/9 έως 30/11). Μόνο μεταβλητές: το πώς εφαρμόζονται είναι στο assets/site.css. Οδηγός: THEMES.md */
 [data-season="autumn"]{--season:#d35400;--season-tint:rgba(211,84,0,0.15);
   --season-art:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 150 96'%3E%3Cpath d='M60 20 C80 30 84 56 64 74 C44 56 40 30 60 20Z' fill='%23d35400' transform='rotate(-25 62 48)'/%3E%3Cpath d='M62 24 L64 80' stroke='%238e3b0b' stroke-width='1.8' transform='rotate(-25 62 48)'/%3E%3Cpath d='M108 36 C124 44 126 64 110 78 C94 64 92 44 108 36Z' fill='%23e6a23c' transform='rotate(30 110 58)'/%3E%3Cpath d='M109 40 L110 84' stroke='%239a6a14' stroke-width='1.6' transform='rotate(30 110 58)'/%3E%3Ccircle cx='30' cy='78' r='5' fill='%23a04000'/%3E%3Cpath d='M30 73 l2 -5' stroke='%236e3b16' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E")}
