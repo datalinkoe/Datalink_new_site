@@ -143,15 +143,15 @@ ARTICLES = [
         slug="cloud-erp-i-server",
         title="Cloud ERP ή server στο γραφείο; Πώς διαλέγετε",
         seo_title="Cloud ERP ή server; Οδηγός επιλογής για SoftOne | Datalink",
-        desc="Soft1 Cloud ERP στο Microsoft Azure ή εγκατάσταση σε δικό σας server; Τα κριτήρια που μετράνε: πρόσβαση, υποδομή, αντίγραφα ασφαλείας, σύνδεση internet, κόστος.",
+        desc="SoftOne Cloud ERP στο Microsoft Azure ή εγκατάσταση σε δικό σας server; Τα κριτήρια που μετράνε: πρόσβαση, υποδομή, αντίγραφα ασφαλείας, σύνδεση internet, κόστος.",
         lead="Το ίδιο ERP μπορεί να τρέχει στον server του γραφείου σας ή στο cloud. Η σωστή επιλογή εξαρτάται από το πώς δουλεύει η επιχείρησή σας, όχι από τη μόδα.",
         published="2026-12-08", modified="2026-12-08", reading=5, icon="cloud", tag="Cloud",
-        about=["Cloud ERP", "Soft1 Cloud ERP", "Microsoft Azure", "On-premise ERP"],
+        about=["Cloud ERP", "SoftOne Cloud ERP", "Microsoft Azure", "On-premise ERP"],
         related_solution=("luseis/cloud/", "Cloud ERP"),
-        summary="<strong>Με λίγα λόγια:</strong> Το Soft1 ERP εγκαθίσταται είτε σε δικό σας server είτε ως Soft1 Cloud ERP, συνδρομητική υπηρεσία της SoftOne στο Microsoft Azure. Το cloud ταιριάζει όταν θέλετε πρόσβαση από παντού και λιγότερη ευθύνη για υποδομή. Ο δικός σας server ταιριάζει όταν έχετε ήδη σύγχρονη υποδομή και ανθρώπους να τη φροντίζουν.",
+        summary="<strong>Με λίγα λόγια:</strong> Το SoftOne ERP εγκαθίσταται είτε σε δικό σας server είτε ως SoftOne Cloud ERP, συνδρομητική υπηρεσία της SoftOne στο Microsoft Azure. Το cloud ταιριάζει όταν θέλετε πρόσβαση από παντού και λιγότερη ευθύνη για υποδομή. Ο δικός σας server ταιριάζει όταν έχετε ήδη σύγχρονη υποδομή και ανθρώπους να τη φροντίζουν.",
         body='''
 <h2>Δύο τρόποι για το ίδιο ERP</h2>
-<table class="t"><thead><tr><th></th><th>Server στο γραφείο</th><th>Soft1 Cloud ERP</th></tr></thead><tbody>
+<table class="t"><thead><tr><th></th><th>Server στο γραφείο</th><th>SoftOne Cloud ERP</th></tr></thead><tbody>
 <tr><td>Πού τρέχει</td><td>Σε server που αγοράζετε και φιλοξενείτε εσείς</td><td>Στα data centers της Microsoft (Azure), μέσω της SoftOne</td></tr>
 <tr><td>Πρόσβαση</td><td>Από το γραφείο, και απ' έξω με VPN ή απομακρυσμένη σύνδεση</td><td>Από οπουδήποτε με σύνδεση στο internet</td></tr>
 <tr><td>Υλικό και αναβαθμίσεις</td><td>Δική σας ευθύνη</td><td>Της υπηρεσίας</td></tr>
@@ -183,13 +183,13 @@ ARTICLES = [
 </ol>
 
 <h2>Η μετάβαση στο cloud</h2>
-<p>Αν ήδη δουλεύετε με Soft1 σε δικό σας server, η μετάβαση στο cloud δεν σημαίνει νέο ERP. Μεταφέρονται τα δεδομένα και οι ρυθμίσεις σας, και η διαχείριση της υπηρεσίας γίνεται από το Soft1 Azure Hypervisor της SoftOne. Η Datalink αναλαμβάνει τη μετάβαση και την υποστήριξη. Δείτε τη σελίδα <a href="{{ROOT}}luseis/cloud/">Cloud ERP</a> ή <a href="{{ROOT}}epikoinonia/?thema=cloud">πείτε μας</a> για τη δική σας περίπτωση.</p>
+<p>Αν ήδη δουλεύετε με SoftOne σε δικό σας server, η μετάβαση στο cloud δεν σημαίνει νέο ERP. Μεταφέρονται τα δεδομένα και οι ρυθμίσεις σας, και η διαχείριση της υπηρεσίας γίνεται από το Soft1 Azure Hypervisor της SoftOne. Η Datalink αναλαμβάνει τη μετάβαση και την υποστήριξη. Δείτε τη σελίδα <a href="{{ROOT}}luseis/cloud/">Cloud ERP</a> ή <a href="{{ROOT}}epikoinonia/?thema=cloud">πείτε μας</a> για τη δική σας περίπτωση.</p>
 ''',
         faq=[
             ("Χάνω τα δεδομένα μου αν περάσω στο cloud;",
-             "Όχι. Τα δεδομένα και οι ρυθμίσεις του Soft1 μεταφέρονται στο Soft1 Cloud ERP. Η Datalink σχεδιάζει και κάνει τη μετάβαση."),
-            ("Πού φυλάσσονται τα δεδομένα στο Soft1 Cloud ERP;",
-             "Στα data centers της Microsoft, στην πλατφόρμα Azure, μέσω της υπηρεσίας Soft1 Cloud της SoftOne."),
+             "Όχι. Τα δεδομένα και οι ρυθμίσεις του SoftOne μεταφέρονται στο SoftOne Cloud ERP. Η Datalink σχεδιάζει και κάνει τη μετάβαση."),
+            ("Πού φυλάσσονται τα δεδομένα στο SoftOne Cloud ERP;",
+             "Στα data centers της Microsoft, στην πλατφόρμα Azure, μέσω της υπηρεσίας SoftOne Cloud ERP."),
             ("Τι γίνεται αν πέσει το internet;",
              "Στο cloud η πρόσβαση στο ERP χρειάζεται σύνδεση στο internet. Γι' αυτό πριν από τη μετάβαση εξετάζουμε μαζί σας την αξιοπιστία της σύνδεσης και, αν χρειάζεται, δεύτερη γραμμή."),
         ],
@@ -237,7 +237,7 @@ ARTICLES = [
 <p>Οι πρώτες εβδομάδες δείχνουν τι χρειάζεται διόρθωση. Εκεί φαίνεται και η αξία των αναφορών: όταν η διοίκηση βλέπει γρήγορα τα νούμερα στο νέο σύστημα, η αλλαγή γίνεται αποδεκτή πιο εύκολα. Γι' αυτό το <a href="{{ROOT}}mars/">MARS</a> δίνει έτοιμες αναφορές από την πρώτη μέρα.</p>
 
 <h2>Πώς το κάνει η Datalink</h2>
-<p>Από το 2002 κάνουμε έργα μηχανογράφησης και από το 2005 υλοποιούμε το Soft1 ERP της SoftOne. Η δουλειά μας ακολουθεί τα ίδια βήματα: καταγραφή, εγκατάσταση στον server σας ή στο cloud, παραμετροποίηση, και υποστήριξη με τηλέφωνο και απομακρυσμένη σύνδεση. Δείτε τη σελίδα <a href="{{ROOT}}luseis/erp/">ERP SoftOne</a> ή <a href="{{ROOT}}epikoinonia/?thema=erp">πείτε μας</a> τι χρειάζεστε.</p>
+<p>Από το 2002 κάνουμε έργα μηχανογράφησης και από το 2005 υλοποιούμε το ERP της SoftOne. Η δουλειά μας ακολουθεί τα ίδια βήματα: καταγραφή, εγκατάσταση στον server σας ή στο cloud, παραμετροποίηση, και υποστήριξη με τηλέφωνο και απομακρυσμένη σύνδεση. Δείτε τη σελίδα <a href="{{ROOT}}luseis/erp/">ERP SoftOne</a> ή <a href="{{ROOT}}epikoinonia/?thema=erp">πείτε μας</a> τι χρειάζεστε.</p>
 ''',
         faq=[
             ("Πρέπει να μεταφέρω όλο το ιστορικό στο νέο ERP;",
