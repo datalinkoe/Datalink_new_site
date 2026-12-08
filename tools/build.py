@@ -8,9 +8,11 @@
 """
 import json, os, html, datetime, pathlib, re
 
-# ΜΙΑ ρύθμιση για το launch. True = προεπισκόπηση (noindex + κίτρινη μπάρα, URLs του GitHub Pages).
-# False = κανονικό site: χωρίς noindex και μπάρα, canonical/sitemap στο datalink.com.gr, αρχείο CNAME.
+# ΜΙΑ ρύθμιση για το launch. True = προεπισκόπηση (noindex, URLs του GitHub Pages).
+# False = κανονικό site: χωρίς noindex, canonical/sitemap στο datalink.com.gr, αρχείο CNAME.
 PREVIEW = True
+# Κίτρινη μπάρα «Προεπισκόπηση» στην κορυφή. Ο Thanos ζήτησε να φύγει (8/12/2026). Το noindex μένει μέχρι το launch.
+SHOW_PREVIEW_BANNER = False
 PREVIEW_URL = "https://datalinkoe.github.io/Datalink_new_site"
 FINAL_URL = "https://datalink.com.gr"
 SITE_URL = PREVIEW_URL if PREVIEW else FINAL_URL
@@ -206,7 +208,7 @@ document.querySelectorAll('[data-cc-open]').forEach(function(b){{b.addEventListe
     cookie_link = '<li><button type="button" class="linkbtn" data-cc-open>Ρυθμίσεις cookies</button></li>' if GA_ON else ""
     foot_note = "Google Analytics μόνο με τη συγκατάθεσή σας." if GA_ON else "Χωρίς cookies και χωρίς διαφημιστικά scripts."
     banner = ('<aside class="preview-banner" aria-label="Προεπισκόπηση">Προεπισκόπηση του νέου site της Datalink. Το επίσημο site παραμένει το '
-              '<a href="https://datalink.com.gr" style="color:inherit">datalink.com.gr</a>.</aside>') if PREVIEW else ""
+              '<a href="https://datalink.com.gr" style="color:inherit">datalink.com.gr</a>.</aside>') if (PREVIEW and SHOW_PREVIEW_BANNER) else ""
     sol_links = "".join(f'<li><a href="{u("luseis/" + s[0] + "/")}">{esc(s[2])}</a></li>' for s in SOLUTIONS if s[0] != "mars")
     year = datetime.date.today().year
 

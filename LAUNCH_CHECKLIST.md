@@ -1,6 +1,6 @@
 # Λίστα για το launch στο datalink.com.gr
 
-Μέχρι το launch το site είναι προεπισκόπηση: `noindex` σε όλες τις σελίδες και κίτρινη μπάρα. Και τα δύο ελέγχονται από **μία** ρύθμιση.
+Μέχρι το launch το site είναι προεπισκόπηση: `noindex` σε όλες τις σελίδες, ώστε η Google να μην καταχωρίσει το αντίγραφο στο github.io. Ελέγχεται από **μία** ρύθμιση (`PREVIEW`). Η κίτρινη μπάρα έχει αφαιρεθεί (`SHOW_PREVIEW_BANNER = False`).
 
 ## 1. Πριν αλλάξει οτιδήποτε
 
@@ -17,7 +17,7 @@
 
 - [ ] Στο `tools/build.py`: `PREVIEW = False`.
 - [ ] `python3 tools/build.py`. Με `PREVIEW = False` αυτόματα:
-  - φεύγουν το `noindex` και η κίτρινη μπάρα από όλες τις σελίδες,
+  - φεύγει το `noindex` από όλες τις σελίδες,
   - τα canonical URLs, το Open Graph και το JSON-LD δείχνουν στο `https://datalink.com.gr/...`,
   - το `sitemap.xml` γράφεται με URLs του datalink.com.gr,
   - το `robots.txt` δείχνει στο `https://datalink.com.gr/sitemap.xml`,
