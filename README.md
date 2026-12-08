@@ -12,7 +12,7 @@
 python3 tools/build.py
 ```
 
-Ξαναγράφει όλες τις σελίδες, το `sitemap.xml`, το `robots.txt` και το `llms.txt`. Το στυλ είναι στο `assets/site.css`.
+Ξαναγράφει όλες τις σελίδες, το `sitemap.xml`, το `robots.txt` και το `llms.txt`. Το στυλ είναι στο `assets/site.css`. Θέματα εμφάνισης (Εταιρικό, Τεχνολογικό, Κλασικό, εποχικά): δείτε το [THEMES.md](THEMES.md).
 
 ## Δομή
 

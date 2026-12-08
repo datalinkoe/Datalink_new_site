@@ -1,0 +1,39 @@
+/* Θέμα: Εταιρικό. Προεπιλογή: σοβαρό navy, ήρεμο.
+ Κάθε κανόνας ξεκινά με [data-theme="..."]: έτσι το θέμα δεν επηρεάζει τα άλλα. Οδηγός: THEMES.md */
+[data-theme="corp"]{
+  --ink:#0f2340;--ink-2:#1d3557;--text:#283444;--muted:#5a6577;--line:#d8dee6;--line-2:#ebeff4;
+  --sand:#f4f6f9;--teal:#0a7f8c;--teal-d:#086b76;--teal-50:#e9f2f4;--teal-100:#cfe3e7;--field:#c3ccd7;
+  --r:8px;--r-sm:6px;--shadow:none;--shadow-lg:0 10px 30px rgba(15,35,64,.10);
+}
+[data-theme="corp"] h1,[data-theme="corp"] h2,[data-theme="corp"] h3{font-weight:700;letter-spacing:-.012em}
+[data-theme="corp"] h1{letter-spacing:-.02em}
+[data-theme="corp"] .hero{background:linear-gradient(180deg,var(--sand),#fff);border-bottom:1px solid var(--line-2)}
+[data-theme="corp"] .hero h1 .hl{background:none;color:var(--teal-d)}
+[data-theme="corp"] .page-hero{background:var(--sand)}
+[data-theme="corp"] .eyebrow{color:var(--muted);letter-spacing:.1em}
+[data-theme="corp"] .eyebrow::before{background:var(--orange);height:2px;border-radius:0}
+[data-theme="corp"] .btn{border-radius:6px;font-weight:650}
+[data-theme="corp"] .btn:hover,[data-theme="corp"] a.card:hover{transform:none}
+[data-theme="corp"] .btn-primary{background:var(--ink);color:#fff;box-shadow:none}
+[data-theme="corp"] .btn-primary:hover{background:var(--ink-2);color:#fff}
+[data-theme="corp"] .header-cta .btn-primary,[data-theme="corp"] .callbar .btn-primary{background:var(--orange);color:#1b1305}
+[data-theme="corp"] .facts{gap:0;border:1px solid var(--line);border-radius:var(--r);background:var(--surface)}
+[data-theme="corp"] .fact{border:0;border-radius:0;border-left:1px solid var(--line)}
+[data-theme="corp"] .fact:first-child{border-left:0}
+@media (max-width:900px){[data-theme="corp"] .fact:nth-child(odd){border-left:0}[data-theme="corp"] .fact:nth-child(n+3){border-top:1px solid var(--line)}}
+[data-theme="corp"] .facts-band{padding-top:clamp(28px,3vw,40px)}
+[data-theme="corp"] .card-ico{border-radius:6px}
+[data-theme="corp"] .card-ico.o{background:var(--teal-50);color:var(--teal-d)}
+[data-theme="corp"] .card.feature{background:var(--surface);border-top:3px solid var(--teal)}
+[data-theme="corp"] .bg-ink{background:var(--ink)}
+[data-theme="corp"] .mars::after,[data-theme="corp"] .cta::after{display:none}
+[data-theme="corp"] .stat,[data-theme="corp"] .mars-questions li{border-radius:6px}
+[data-theme="corp"] .chip{border-radius:6px}
+[data-theme="corp"] .cta{background:var(--ink);border-radius:var(--r);color:#cfd8e3}
+[data-theme="corp"] .cta p{color:#cfd8e3}
+[data-theme="corp"] .cta .btn-primary{background:var(--orange);color:#1b1305}
+[data-theme="corp"] .site-footer{background:#0b1b33}
+[data-theme="corp"] .steps li::before{border-radius:6px}
+
+[data-theme="corp"] .bg-ink .btn-primary{background:var(--orange);color:#1b1305}
+[data-theme="corp"] .bg-ink .btn-primary:hover{background:#ffa21f}
