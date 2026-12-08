@@ -33,6 +33,11 @@
 - [Cloud ERP ή server στο γραφείο; Πώς διαλέγετε](https://datalinkoe.github.io/Datalink_new_site/blog/cloud-erp-i-server/): SoftOne Cloud ERP στο Microsoft Azure ή εγκατάσταση σε δικό σας server; Τα κριτήρια που μετράνε: πρόσβαση, υποδομή, αντίγραφα ασφαλείας, σύνδεση internet, κόστος.
 - [Αλλαγή ERP χωρίς άγχος: τα βήματα μιας σωστής μετάβασης](https://datalinkoe.github.io/Datalink_new_site/blog/metavasi-se-neo-erp/): Πρακτικός οδηγός για επιχειρήσεις που αλλάζουν ERP: καταγραφή, καθαρισμός δεδομένων, παραμετροποίηση, δοκιμές, εκπαίδευση, ημέρα έναρξης και μετά.
 
+## English
+- [Datalink in English](https://datalinkoe.github.io/Datalink_new_site/en/): SoftOne ERP partner in Athens since 2005, in business software since 2002.
+- [Solutions](https://datalinkoe.github.io/Datalink_new_site/en/solutions/): SoftOne ERP, CRM, Cloud ERP, myDATA, e-shop/B2B, retail, web & mobile.
+- [MARS](https://datalinkoe.github.io/Datalink_new_site/en/mars/): reporting system for SoftOne ERP by Datalink.
+
 ## Συχνές ερωτήσεις
 ### Τι κάνει η Datalink;
 Η Datalink είναι εταιρεία μηχανογράφησης επιχειρήσεων στην Αθήνα (Γαλάτσι), ενεργή από το 2002. Εγκαθιστά, παραμετροποιεί και υποστηρίζει το ERP της SoftOne και τις εφαρμογές γύρω του: CRM, cloud, myDATA και ηλεκτρονική τιμολόγηση, e-shop και B2B, λιανική. Έχει φτιάξει και το δικό της σύστημα αναφορών για SoftOne, το MARS.

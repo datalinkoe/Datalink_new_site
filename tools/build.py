@@ -119,6 +119,31 @@ NAV = [
 ]
 
 
+# Αγγλική έκδοση: αντιστοιχία ελληνικών και αγγλικών σελίδων (για hreflang και τον διακόπτη γλώσσας)
+EN_MAP = {"": "en/", "luseis/": "en/solutions/", "mars/": "en/mars/", "etaireia/": "en/about/", "epikoinonia/": "en/contact/"}
+EL_MAP = {v: k for k, v in EN_MAP.items()}
+NAV_EN = [("en/", "Home"), ("en/solutions/", "Solutions"), ("en/mars/", "MARS"), ("en/about/", "About"), ("en/contact/", "Contact")]
+HOURS_EN = "Monday to Friday, 09:00–17:00"
+UI = {
+    "el": dict(html="el", locale="el_GR", skip="Μετάβαση στο περιεχόμενο", home="Αρχική", crumbs="Διαδρομή", brand="Datalink, αρχική σελίδα",
+               menu="Κύριο μενού", call="Καλέστε μας στο", open_menu="Άνοιγμα μενού", close_menu="Κλείσιμο μενού",
+               about_foot="Μηχανογράφηση επιχειρήσεων από το 2002. Συνεργάτης της SoftOne από το 2005, με πιστοποίηση ISO 9001:2015.",
+               solutions="Λύσεις", contact="Επικοινωνία", quick="Γρήγορη επικοινωνία", call_btn="Κλήση", msg_btn="Μήνυμα",
+               gemi="Αρ. ΓΕΜΗ", hours=HOURS, switch_label="English", switch_short="EN", switch_lang="en",
+               cc_text="Με την άδειά σας χρησιμοποιούμε το Google Analytics, που βάζει cookies, για να βλέπουμε πώς χρησιμοποιείται το site. Αν το αρνηθείτε, το site δουλεύει κανονικά.",
+               cc_more="Περισσότερα", cc_no="Απόρριψη", cc_yes="Αποδοχή", cc_settings="Ρυθμίσεις cookies",
+               note_ga="Google Analytics μόνο με τη συγκατάθεσή σας.", note_clean="Χωρίς cookies και χωρίς διαφημιστικά scripts."),
+    "en": dict(html="en", locale="en_GB", skip="Skip to content", home="Home", crumbs="Breadcrumb", brand="Datalink, home page",
+               menu="Main menu", call="Call us on", open_menu="Open menu", close_menu="Close menu",
+               about_foot="Business software since 2002. SoftOne partner since 2005, ISO 9001:2015 certified.",
+               solutions="Solutions", contact="Contact", quick="Quick contact", call_btn="Call", msg_btn="Message",
+               gemi="GEMI no.", hours=HOURS_EN, switch_label="Ελληνικά", switch_short="ΕΛ", switch_lang="el",
+               cc_text="With your permission we use Google Analytics, which sets cookies, to see how the site is used. If you decline, the site works normally.",
+               cc_more="More", cc_no="Decline", cc_yes="Accept", cc_settings="Cookie settings",
+               note_ga="Google Analytics only with your consent.", note_clean="No cookies and no advertising scripts."),
+}
+
+
 def org_schema():
     return {
         "@type": ["Organization", "LocalBusiness", "ProfessionalService"],
@@ -146,6 +171,9 @@ def org_schema():
 
 
 def page(path, title, desc, body, *, h1_hero=None, crumbs=None, schema=None, og_type="website", article_meta=None):
+    lang = "en" if path.startswith("en/") else "el"
+    T = UI[lang]
+    home_path = "en/" if lang == "en" else ""
     """path: '' for home, 'luseis/erp/' etc."""
     depth = path.count("/")
     pre = "../" * depth if depth else ""
@@ -156,16 +184,26 @@ def page(path, title, desc, body, *, h1_hero=None, crumbs=None, schema=None, og_
 
     nav_html = "".join(
         f'<a href="{u(p)}"{" aria-current=\"page\"" if (p == path or (p and path.startswith(p))) else ""}>{esc(t)}</a>'
-        for p, t in NAV[1:]
+        for p, t in (NAV_EN[1:] if lang == "en" else NAV[1:])
     )
+    # διακόπτης γλώσσας και hreflang
+    other = (EL_MAP.get(path, "") if lang == "en" else EN_MAP.get(path, "en/"))
+    switch_html = f'<a class="lang-switch" href="{u(other)}" hreflang="{T["switch_lang"]}" lang="{T["switch_lang"]}" title="{T["switch_label"]}"><span aria-hidden="true">{T["switch_short"]}</span><span class="sr-only">{T["switch_label"]}</span></a>'
+    pair = (EL_MAP.get(path), path) if lang == "en" else (path, EN_MAP.get(path))
+    hreflang = ""
+    if pair[0] is not None and pair[1] is not None:
+        hreflang = (f'<link rel="alternate" hreflang="el" href="{SITE_URL}/{pair[0]}">\n'
+                    f'<link rel="alternate" hreflang="en" href="{SITE_URL}/{pair[1]}">\n'
+                    f'<link rel="alternate" hreflang="x-default" href="{SITE_URL}/{pair[0]}">\n')
     graph = [org_schema(), {
         "@type": "WebSite", "@id": FINAL_URL + "/#site", "url": FINAL_URL + "/", "name": "Datalink", "inLanguage": "el", "publisher": {"@id": FINAL_URL + "/#org"}
     }, {
-        "@type": "WebPage", "@id": canon + "#page", "url": canon, "name": title, "description": desc, "inLanguage": "el",
+        "@type": "WebPage", "@id": canon + "#page", "url": canon, "name": title, "description": desc, "inLanguage": lang,
         "isPartOf": {"@id": FINAL_URL + "/#site"}, "about": {"@id": FINAL_URL + "/#org"}, "dateModified": TODAY,
     }]
     if crumbs:
-        items = [{"@type": "ListItem", "position": 1, "name": "Αρχική", "item": SITE_URL + "/"}]
+        home_path = "en/" if lang == "en" else ""
+        items = [{"@type": "ListItem", "position": 1, "name": T["home"], "item": SITE_URL + "/" + home_path}]
         for i, (p, t) in enumerate(crumbs, start=2):
             items.append({"@type": "ListItem", "position": i, "name": t, "item": SITE_URL + "/" + p})
         graph.append({"@type": "BreadcrumbList", "itemListElement": items})
@@ -175,10 +213,10 @@ def page(path, title, desc, body, *, h1_hero=None, crumbs=None, schema=None, og_
 
     crumbs_html = ""
     if crumbs:
-        lis = f'<li><a href="{u("")}">Αρχική</a></li>' + "".join(
+        lis = f'<li><a href="{u(home_path)}">{T["home"]}</a></li>' + "".join(
             (f'<li><a href="{u(p)}">{esc(t)}</a></li>' if i < len(crumbs) - 1 else f'<li aria-current="page">{esc(t)}</li>')
             for i, (p, t) in enumerate(crumbs))
-        crumbs_html = f'<nav class="crumbs" aria-label="Διαδρομή"><ol>{lis}</ol></nav>'
+        crumbs_html = f'<nav class="crumbs" aria-label="{T["crumbs"]}"><ol>{lis}</ol></nav>'
 
     body = body.replace("{{ROOT}}", pre).replace("{{CRUMBS}}", crumbs_html)
     robots = "noindex, follow" if PREVIEW else "index, follow, max-image-preview:large"
@@ -188,8 +226,8 @@ def page(path, title, desc, body, *, h1_hero=None, crumbs=None, schema=None, og_
     if GA_ON:
         gid = esc(GA4_ID)
         analytics += f'''<div id="cc" class="cc" role="dialog" aria-label="Cookies" hidden>
-<p>Με την άδειά σας χρησιμοποιούμε το Google Analytics, που βάζει cookies, για να βλέπουμε πώς χρησιμοποιείται το site. Αν το αρνηθείτε, το site δουλεύει κανονικά. <a href="{u("aporrito/")}#cookies">Περισσότερα</a></p>
-<div class="cc-btns"><button type="button" class="btn btn-dark btn-sm" data-cc="no">Απόρριψη</button><button type="button" class="btn btn-dark btn-sm" data-cc="yes">Αποδοχή</button></div>
+<p>{T["cc_text"]} <a href="{u("aporrito/")}#cookies">{T["cc_more"]}</a></p>
+<div class="cc-btns"><button type="button" class="btn btn-dark btn-sm" data-cc="no">{T["cc_no"]}</button><button type="button" class="btn btn-dark btn-sm" data-cc="yes">{T["cc_yes"]}</button></div>
 </div>
 <script>
 (function(){{var K='dl-consent',ID='{gid}',c=document.getElementById('cc'),v=null;
@@ -207,11 +245,24 @@ try{{localStorage.setItem(K,a);}}catch(x){{}}c.hidden=true;if(a==='yes')load();e
 document.querySelectorAll('[data-cc-open]').forEach(function(b){{b.addEventListener('click',function(){{c.hidden=false;c.querySelector('[data-cc=no]').focus();}});}});}})();
 </script>
 '''
-    cookie_link = '<li><button type="button" class="linkbtn" data-cc-open>Ρυθμίσεις cookies</button></li>' if GA_ON else ""
-    foot_note = "Google Analytics μόνο με τη συγκατάθεσή σας." if GA_ON else "Χωρίς cookies και χωρίς διαφημιστικά scripts."
+    cookie_link = '<li><button type="button" class="linkbtn" data-cc-open>{T["cc_settings"]}</button></li>' if GA_ON else ""
+    foot_note = T["note_ga"] if GA_ON else T["note_clean"]
     banner = ('<aside class="preview-banner" aria-label="Προεπισκόπηση">Προεπισκόπηση του νέου site της Datalink. Το επίσημο site παραμένει το '
               '<a href="https://datalink.com.gr" style="color:inherit">datalink.com.gr</a>.</aside>') if (PREVIEW and SHOW_PREVIEW_BANNER) else ""
-    sol_links = "".join(f'<li><a href="{u("luseis/" + s[0] + "/")}">{esc(s[2])}</a></li>' for s in SOLUTIONS if s[0] != "mars")
+    if lang == "en":
+        sol_links = "".join(f'<li><a href="{u("en/solutions/")}#{s[0]}">{esc(t)}</a></li>' for s, t in zip([x for x in SOLUTIONS if x[0] != "mars"], SOL_EN_NAMES))
+        company_links = "".join(f'<li><a href="{u(p)}">{t}</a></li>' for p, t in NAV_EN[1:]) + \
+            f'<li><a href="{u("aporrito/")}" hreflang="el">Privacy &amp; cookies (in Greek)</a></li>{cookie_link}'
+    else:
+        sol_links = "".join(f'<li><a href="{u("luseis/" + s[0] + "/")}">{esc(s[2])}</a></li>' for s in SOLUTIONS if s[0] != "mars")
+        company_links = f'''
+          <li><a href="{u("etaireia/")}">Η εταιρεία</a></li>
+          <li><a href="{u("kladoi/")}">Κλάδοι</a></li>
+          <li><a href="{u("ypostiriksi/")}">Υποστήριξη</a></li>
+          <li><a href="{u("blog/")}">Blog</a></li>
+          <li><a href="{u("epikoinonia/")}">Επικοινωνία</a></li>
+          <li><a href="{u("aporrito/")}">Πολιτική απορρήτου &amp; cookies</a></li>{cookie_link}
+        '''
     year = datetime.date.today().year
     article_tags = ""
     if article_meta:
@@ -221,7 +272,7 @@ document.querySelectorAll('[data-cc-open]').forEach(function(b){{b.addEventListe
                         f'\n<meta property="article:section" content="{esc(section)}">')
 
     return f'''<!DOCTYPE html>
-<html lang="el">
+<html lang="{T["html"]}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -230,9 +281,10 @@ document.querySelectorAll('[data-cc-open]').forEach(function(b){{b.addEventListe
 <meta name="robots" content="{robots}">
 {verify}
 <link rel="canonical" href="{canon}">
+{hreflang}
 <meta name="theme-color" content="#0d2329">
 <meta property="og:type" content="{og_type}">
-<meta property="og:locale" content="el_GR">
+<meta property="og:locale" content="{T["locale"]}">
 <meta property="og:site_name" content="Datalink">
 <meta property="og:title" content="{esc(title)}">
 <meta property="og:description" content="{esc(desc)}">
@@ -249,16 +301,17 @@ document.querySelectorAll('[data-cc-open]').forEach(function(b){{b.addEventListe
 <script type="application/ld+json">{ld}</script>
 </head>
 <body>
-<a class="skip" href="#main">Μετάβαση στο περιεχόμενο</a>
+<a class="skip" href="#main">{T["skip"]}</a>
 {banner}
 <header class="site-header">
   <div class="wrap">
-    <a class="brand" href="{u("")}" aria-label="Datalink, αρχική σελίδα"><img src="{u("assets/datalink-logo.png")}" alt="Datalink" width="458" height="123"></a>
-    <nav class="nav" id="nav" aria-label="Κύριο μενού">{nav_html}</nav>
+    <a class="brand" href="{u(home_path)}" aria-label="{T["brand"]}"><img src="{u("assets/datalink-logo.png")}" alt="Datalink" width="458" height="123"></a>
+    <nav class="nav" id="nav" aria-label="{T["menu"]}">{nav_html}</nav>
+    {switch_html}
     <div class="header-cta">
-      <a class="btn btn-primary btn-sm" href="tel:{PHONE_TEL}" aria-label="Καλέστε μας στο {PHONE_DISPLAY}">{ico("phone")}<span class="btn-call-text">{PHONE_DISPLAY}</span></a>
+      <a class="btn btn-primary btn-sm" href="tel:{PHONE_TEL}" aria-label="{T["call"]} {PHONE_DISPLAY}">{ico("phone")}<span class="btn-call-text">{PHONE_DISPLAY}</span></a>
     </div>
-    <button class="burger" type="button" aria-controls="nav" aria-expanded="false" aria-label="Άνοιγμα μενού">{ico("menu")}</button>
+    <button class="burger" type="button" aria-controls="nav" aria-expanded="false" aria-label="{T["open_menu"]}">{ico("menu")}</button>
   </div>
 </header>
 <main id="main">
@@ -268,48 +321,41 @@ document.querySelectorAll('[data-cc-open]').forEach(function(b){{b.addEventListe
   <div class="wrap">
     <div class="foot-grid">
       <div>
-        <a class="foot-logo" href="{u("")}"><img src="{u("assets/datalink-logo.png")}" alt="Datalink" width="458" height="123" loading="lazy"></a>
-        <p>Μηχανογράφηση επιχειρήσεων από το 2002. Συνεργάτης της SoftOne από το 2005, με πιστοποίηση ISO 9001:2015.</p>
+        <a class="foot-logo" href="{u("en/" if lang == "en" else "")}"><img src="{u("assets/datalink-logo.png")}" alt="Datalink" width="458" height="123" loading="lazy"></a>
+        <p>{T["about_foot"]}</p>
         <div class="social">{"".join(f'<a href="{v}" rel="noopener">{k}</a>' for k, v in SOCIAL.items())}</div>
       </div>
       <div>
-        <h2>Λύσεις</h2>
-        <ul>{sol_links}<li><a href="{u("mars/")}">MARS</a></li></ul>
+        <h2>{T["solutions"]}</h2>
+        <ul>{sol_links}<li><a href="{u("en/mars/" if lang == "en" else "mars/")}">MARS</a></li></ul>
       </div>
       <div>
         <h2>Datalink</h2>
-        <ul>
-          <li><a href="{u("etaireia/")}">Η εταιρεία</a></li>
-          <li><a href="{u("kladoi/")}">Κλάδοι</a></li>
-          <li><a href="{u("ypostiriksi/")}">Υποστήριξη</a></li>
-          <li><a href="{u("blog/")}">Blog</a></li>
-          <li><a href="{u("epikoinonia/")}">Επικοινωνία</a></li>
-          <li><a href="{u("aporrito/")}">Πολιτική απορρήτου &amp; cookies</a></li>{cookie_link}
-        </ul>
+        <ul>{company_links}</ul>
       </div>
       <div>
-        <h2>Επικοινωνία</h2>
+        <h2>{T["contact"]}</h2>
         <ul>
           <li><a href="tel:{PHONE_TEL}">{PHONE_DISPLAY}</a></li>
           <li><a href="mailto:{EMAIL}">{EMAIL}</a></li>
           <li><a href="{MAPS}" rel="noopener">{ADDRESS}</a></li>
-          <li>{HOURS}</li>
+          <li>{T["hours"]}</li>
         </ul>
       </div>
     </div>
     <div class="foot-bottom">
-      <span>© {year} Datalink · Αρ. ΓΕΜΗ {GEMI}</span>
+      <span>© {year} Datalink · {T["gemi"]} {GEMI}</span>
       <span>{foot_note}</span>
     </div>
   </div>
 </footer>
-<div class="callbar" role="navigation" aria-label="Γρήγορη επικοινωνία">
-  <a class="btn btn-primary" href="tel:{PHONE_TEL}">{ico("phone")} Κλήση</a>
-  <a class="btn btn-dark" href="{u("epikoinonia/")}">{ico("mail")} Μήνυμα</a>
+<div class="callbar" role="navigation" aria-label="{T["quick"]}">
+  <a class="btn btn-primary" href="tel:{PHONE_TEL}">{ico("phone")} {T["call_btn"]}</a>
+  <a class="btn btn-dark" href="{u("en/contact/" if lang == "en" else "epikoinonia/")}">{ico("mail")} {T["msg_btn"]}</a>
 </div>
 <script>
 (function(){{var b=document.querySelector('.burger'),n=document.getElementById('nav');if(!b)return;
-b.addEventListener('click',function(){{var o=document.body.classList.toggle('nav-open');b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'Κλείσιμο μενού':'Άνοιγμα μενού');}});
+b.addEventListener('click',function(){{var o=document.body.classList.toggle('nav-open');b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'{T["close_menu"]}':'{T["open_menu"]}');}});
 n.addEventListener('click',function(e){{if(e.target.tagName==='A'){{document.body.classList.remove('nav-open');b.setAttribute('aria-expanded','false');}}}});
 document.addEventListener('keydown',function(e){{if(e.key==='Escape'){{document.body.classList.remove('nav-open');b.setAttribute('aria-expanded','false');}}}});}})();
 </script>
@@ -1083,6 +1129,180 @@ st.className='form-status ok';st.textContent='Άνοιξε το πρόγραμμ
 ''',
 )
 
+# ENGLISH --------------------------------------------------------------------------
+SOL_EN = [
+    ("erp", "layers", "SoftOne ERP", "Commercial and financial management, inventory, production, accounting and payroll in one system.",
+     ["Accounting, banks, payments and fixed assets", "Sales, purchasing and inventory", "Production planning and costing", "Payroll, standalone or linked to the ERP"],
+     "Available as a perpetual licence, as an ASK subscription that includes new versions, or as a cloud service."),
+    ("crm", "users", "CRM", "Contacts, sales activities, quotes and reminders, on the same data as the ERP.",
+     ["Contacts and accounts", "Opportunities, quotes, orders and campaigns", "Automatic alerts and reminders", "Call-centre integration"], ""),
+    ("cloud", "cloud", "Cloud ERP", "SoftOne Cloud ERP runs in Microsoft data centres on Azure. No server in the office, work from anywhere.",
+     ["No hardware investment", "No server maintenance", "Backups in the cloud", "Access from office, home or phone"], ""),
+    ("mydata-ilektroniki-timologisi", "file-check", "myDATA & e-invoicing", "Connection to myDATA, the Greek tax authority's (AADE) e-books platform, and e-invoicing through SoftOne services.",
+     ["ECOS myDATA by SoftOne works with any ERP", "ERP set up so documents are transmitted correctly", "SoftOne e-invoicing: send and archive invoices in one click"], ""),
+    ("eshop-b2b", "shopping-cart", "E-shop & B2B", "A WooCommerce–SoftOne bridge that keeps stock, orders and customers in sync, and B2B stores for wholesale.",
+     ["Stock, items, variants and categories in sync", "Online orders created in SoftOne with shipping and payment details", "One-way or two-way sync", "B2B portal: customers order and see their account statement"], ""),
+    ("lianiki", "store", "Retail & POS", "Tills and stores linked to SoftOne ERP, with central management and loyalty cards.",
+     ["Works with existing equipment", "Online, offline or mixed operation", "Automatic price updates and data exchange between stores", "Loyalty card programmes"], ""),
+    ("web-mobile", "monitor-smartphone", "Web & mobile apps", "Access to SoftOne from any browser, phone or tablet, and website development.",
+     ["Web apps for external users in a controlled environment", "Mobile apps for Android and iOS", "Soft1 360 for most ERP functions on any device", "Company websites and online stores"], ""),
+]
+SOL_EN_NAMES = [x[2] for x in SOL_EN]
+EN_NOTE = '<p class="small muted">Our services are for businesses in Greece, and most of this site is in Greek. Pages marked “in Greek” open the Greek version.</p>'
+
+
+def en_cta(title="Let’s talk about your business", text="Tell us how you work today. We will show you in practice what changes with SoftOne and MARS."):
+    return f'''<section><div class="wrap"><div class="cta">
+<div><h2>{title}</h2><p>{text}</p></div>
+<div class="btn-row"><a class="btn btn-primary" href="tel:{PHONE_TEL}">{ico("phone")} +30 {PHONE_DISPLAY}</a><a class="btn btn-light" href="{{{{ROOT}}}}en/contact/">Contact us {ico("arrow-right")}</a></div>
+</div></div></section>'''
+
+
+pages["en/"] = dict(
+    title="Datalink | SoftOne ERP partner in Athens, since 2002",
+    desc="Datalink installs, configures and supports SoftOne ERP, CRM, Cloud ERP, myDATA, e-shop and B2B for businesses in Greece. Creator of MARS reporting for SoftOne.",
+    body=f'''
+<section class="hero"><div class="wrap hero-grid">
+<div>
+<span class="eyebrow">Datalink · SoftOne partner since 2005</span>
+<h1>Business software <span class="hl">since 2002</span>.</h1>
+<p class="lead">Datalink, based in Athens, installs, configures and supports SoftOne ERP and everything around it: CRM, cloud, myDATA, e-shop and B2B. And with MARS, our own reporting system, you see your numbers the way you want.</p>
+<div class="btn-row"><a class="btn btn-primary" href="{{{{ROOT}}}}en/contact/">Contact us {ico("arrow-right")}</a><a class="btn btn-ghost" href="tel:{PHONE_TEL}">{ico("phone")} +30 {PHONE_DISPLAY}</a><a class="btn btn-ghost" href="{{{{ROOT}}}}en/mars/">{ico("chart-column")} See MARS</a></div>
+</div>
+{hero_art()}
+</div></section>
+<section class="bg-sand"><div class="wrap">
+<div class="facts" role="list">
+<div class="fact" role="listitem"><b>2002</b><span>In business software for Greek companies.</span></div>
+<div class="fact" role="listitem"><b>2005</b><span>One of SoftOne’s first partners.</span></div>
+<div class="fact" role="listitem"><b>ISO</b><span>9001:2015 quality system, certified by TÜV Hellas.</span></div>
+<div class="fact" role="listitem"><b>95%</b><span>Customer satisfaction in SoftOne’s survey, Excellence in Customer Service award.</span></div>
+</div></div></section>
+<section><div class="wrap">
+<div class="section-head"><span class="eyebrow">Solutions</span><h2>What we do</h2></div>
+<div class="grid g4">{"".join(f'<a class="card" href="{{{{ROOT}}}}en/solutions/#{s[0]}"><div class="card-ico">{ico(s[1])}</div><h3>{esc(s[2])}</h3><p>{esc(s[3])}</p></a>' for s in SOL_EN)}
+<a class="card" href="{{{{ROOT}}}}en/mars/"><div class="card-ico o">{ico("chart-column")}</div><h3>MARS reporting</h3><p>Our own reporting system on SoftOne data: this year next to last year, drill-down, Excel and PDF.</p></a></div>
+{EN_NOTE}
+</div></section>
+''' + en_cta(),
+)
+
+pages["en/solutions/"] = dict(
+    title="Solutions: SoftOne ERP, CRM, Cloud, myDATA, e-shop | Datalink",
+    desc="SoftOne ERP, CRM, Cloud ERP on Azure, myDATA and e-invoicing, WooCommerce and B2B, retail and mobile apps. Implementation and support by Datalink in Athens.",
+    crumbs=[("en/solutions/", "Solutions")],
+    schema=[{"@type": "Service", "@id": SITE_URL + f"/en/solutions/#{s[0]}", "name": s[2], "description": s[3],
+             "provider": {"@id": FINAL_URL + "/#org"}, "areaServed": {"@type": "Country", "name": "Greece"}, "inLanguage": "en"} for s in SOL_EN],
+    body=f'''
+<div class="page-hero"><div class="wrap">{{{{CRUMBS}}}}
+<span class="eyebrow">Solutions</span>
+<h1>Solutions around SoftOne ERP</h1>
+<p class="lead">We install, configure and support SoftOne ERP and the applications that connect it to your daily work. We work in four steps: we learn how you work, install on your server or in the cloud, configure it to your processes, and support you by phone and remote connection.</p>
+</div></div>
+<section><div class="wrap prose">
+{"".join(f'<h2 id="{s[0]}">{esc(s[2])}</h2><p>{esc(s[3])}</p><ul class="checks">' + "".join(f"<li>{esc(b)}</li>" for b in s[4]) + "</ul>" + (f"<p>{esc(s[5])}</p>" if s[5] else "") + f'<p class="small"><a href="{{{{ROOT}}}}luseis/{s[0]}/" hreflang="el">Full page (in Greek)</a></p>' for s in SOL_EN)}
+<h2 id="mars">MARS reporting</h2>
+<p>MARS is the reporting system we built for SoftOne. <a href="{{{{ROOT}}}}en/mars/">Read about MARS</a>.</p>
+{EN_NOTE}
+</div></section>
+''' + en_cta(),
+)
+
+MARS_FAQ_EN = [
+    ("What is MARS?", "MARS (My Advanced Reporting System) is a reporting system for SoftOne ERP developed by Datalink. You build and change your own reports from SoftOne data."),
+    ("Which ERP does it work with?", "With SoftOne."),
+    ("Do I need to install anything?", "No. MARS runs in the browser, on computers and phones."),
+    ("Do I start from scratch?", "No. Ready-made system reports are included. You run them as they are or change them."),
+]
+pages["en/mars/"] = dict(
+    title="MARS: reporting system for SoftOne ERP by Datalink",
+    desc="MARS (My Advanced Reporting System) by Datalink: SoftOne reports you change yourself. This year vs last year, drill-down, Pareto, Excel, PDF and an AI Assistant.",
+    crumbs=[("en/mars/", "MARS")],
+    schema=[faq_schema(MARS_FAQ_EN)],
+    body=f'''
+<div class="page-hero"><div class="wrap">{{{{CRUMBS}}}}
+<span class="eyebrow">{ico("chart-column")} Our own product</span>
+<h1>MARS: SoftOne reports, the way you want them</h1>
+<p class="lead">MARS (My Advanced Reporting System) is the reporting system Datalink built for SoftOne. You choose what to see, for which period and with which filters. MARS answers from your data.</p>
+<div class="btn-row" style="margin-top:22px"><a class="btn btn-primary" href="{MARS_WIKI}" rel="noopener">MARS Wiki {ico("external-link")}</a><a class="btn btn-ghost" href="mailto:mars@datalink.com.gr">{ico("mail")} mars@datalink.com.gr</a></div>
+</div></div>
+<section class="bg-sand"><div class="wrap"><div class="facts" role="list">
+<div class="fact" role="listitem"><b>650+</b><span>Ready-made indicators and analyses</span></div>
+<div class="fact" role="listitem"><b>~1,000</b><span>Ready-made calculations for sales, purchasing, inventory and finance</span></div>
+<div class="fact" role="listitem"><b>10 min</b><span>To go live</span></div>
+<div class="fact" role="listitem"><b>5 years</b><span>Of development in real businesses</span></div>
+</div></div></section>
+<section><div class="wrap prose">
+<h2>What it does</h2>
+<ul class="checks">
+<li><strong>Hundreds of dimensions and filters:</strong> customers, items, salespeople, months and categories, in any combination.</li>
+<li><strong>This year next to last year:</strong> periods that calculate themselves, with the difference and percentage change in the same report.</li>
+<li><strong>Drill-down:</strong> a summary by one dimension, and one click opens the next on the same screen.</li>
+<li><strong>Rank, share, Pareto:</strong> who is rising, who is falling, which customers or items bring in the revenue.</li>
+<li><strong>Each user sees what they should:</strong> the administrator sets which companies, indicators and data each user sees.</li>
+<li><strong>AI Assistant:</strong> ask the open report a question in plain language and get text, a table or a chart.</li>
+<li><strong>Export</strong> to Excel and PDF, and links to share with a colleague.</li>
+</ul>
+<h2>Frequently asked questions</h2>
+{faq_html(MARS_FAQ_EN)}
+</div></section>
+''' + en_cta("See MARS with your own data", "One demo is enough to see what changes in your reports."),
+)
+
+pages["en/about/"] = dict(
+    title="About Datalink: SoftOne partner in Athens since 2005",
+    desc="Datalink has worked in business software since May 2002 and with SoftOne since 2005. ISO 9001:2015 by TÜV Hellas and SoftOne’s Excellence in Customer Service award.",
+    crumbs=[("en/about/", "About")],
+    body=f'''
+<div class="page-hero"><div class="wrap">{{{{CRUMBS}}}}
+<span class="eyebrow">About</span>
+<h1>We are Datalink. In business software since 2002.</h1>
+<p class="lead">Data as in data, Link as in connection. We help Greek businesses work in a more organised way with SoftOne.</p>
+</div></div>
+<section><div class="wrap prose">
+<h2>Our story</h2>
+<ul class="checks">
+<li><strong>2002:</strong> Datalink is founded in May 2002.</li>
+<li><strong>2004:</strong> we move to new offices in Galatsi, Athens.</li>
+<li><strong>2005:</strong> we become one of the first partners of SoftOne Technologies.</li>
+<li><strong>2013:</strong> among SoftOne’s top five partners nationwide in certifications.</li>
+<li><strong>2016:</strong> second place in SoftOne partner certifications.</li>
+<li><strong>2017:</strong> SoftOne’s Excellence in Customer Service award, with 95% customer satisfaction.</li>
+<li><strong>Today:</strong> at Kourtiou 11-15, Galatsi, with ISO 9001:2015 and our own reporting system, MARS.</li>
+</ul>
+<h2>Quality</h2>
+<p>Datalink runs an ISO 9001:2015 quality management system, certified by TÜV Hellas, for the installation, configuration and support of business software.</p>
+<h2>The award</h2>
+<p>On 10 October 2017, at SoftOne’s Soft1 Series 5 event at the Stavros Niarchos Foundation, Datalink received the Excellence in Customer Service award. It came from SoftOne’s survey of its whole installed customer base: 95% overall satisfaction.</p>
+<p class="small"><a href="{{{{ROOT}}}}etaireia/" hreflang="el">Full page (in Greek)</a></p>
+</div></section>
+''' + en_cta(),
+)
+
+pages["en/contact/"] = dict(
+    title="Contact Datalink: +30 210 213 6377, Galatsi, Athens",
+    desc="Contact Datalink: phone +30 210 213 6377, email info@datalink.com.gr, Kourtiou 11-15, Galatsi, Athens. Monday to Friday, 09:00–17:00.",
+    crumbs=[("en/contact/", "Contact")],
+    schema=[{"@type": "ContactPage", "@id": SITE_URL + "/en/contact/#contact", "about": {"@id": FINAL_URL + "/#org"}, "inLanguage": "en"}],
+    body=f'''
+<div class="page-hero"><div class="wrap">{{{{CRUMBS}}}}
+<span class="eyebrow">Contact</span>
+<h1>Talk to us</h1>
+<p class="lead">Call or email us. A person who knows SoftOne will answer.</p>
+</div></div>
+<section><div class="wrap">
+<ul class="contact-list">
+<li><div class="card-ico">{ico("phone")}</div><div><b>Phone</b><a href="tel:{PHONE_TEL}">+30 {PHONE_DISPLAY}</a></div></li>
+<li><div class="card-ico">{ico("mail")}</div><div><b>Email</b><a href="mailto:{EMAIL}">{EMAIL}</a></div></li>
+<li><div class="card-ico">{ico("map-pin")}</div><div><b>Address</b><span>Kourtiou 11-15, Galatsi, Athens, Greece</span><br><a class="small" href="{MAPS}" rel="noopener">Open in maps {ico("external-link")}</a></div></li>
+<li><div class="card-ico">{ico("clock")}</div><div><b>Hours</b><span>{HOURS_EN} (Greek time)</span></div></li>
+<li><div class="card-ico o">{ico("chart-column")}</div><div><b>MARS</b><a href="mailto:mars@datalink.com.gr">mars@datalink.com.gr</a></div></li>
+</ul>
+{EN_NOTE}
+</div></section>
+''',
+)
+
 # PRIVACY ------------------------------------------------------------------------
 STATS_SENTENCE = "" if (ANALYTICS_ON or GA_ON) else " Δεν έχει ούτε άλλα εργαλεία μέτρησης επισκεψιμότητας."
 PRIVACY_LEAD = ("Σύντομα και καθαρά: τι μετράμε, με ποια εργαλεία και τι επιλέγετε εσείς." if GA_ON else "Σύντομα και καθαρά: αυτό το site δεν σας παρακολουθεί.")
@@ -1229,6 +1449,11 @@ def main():
 ## Άρθρα (blog)
 - [Όλα τα άρθρα]({SITE_URL}/blog/)
 {blog.llms_lines(SITE_URL)}
+
+## English
+- [Datalink in English]({SITE_URL}/en/): SoftOne ERP partner in Athens since 2005, in business software since 2002.
+- [Solutions]({SITE_URL}/en/solutions/): SoftOne ERP, CRM, Cloud ERP, myDATA, e-shop/B2B, retail, web & mobile.
+- [MARS]({SITE_URL}/en/mars/): reporting system for SoftOne ERP by Datalink.
 
 ## Συχνές ερωτήσεις
 {faq_lines}""")
