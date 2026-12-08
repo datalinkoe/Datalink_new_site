@@ -179,8 +179,8 @@ def org_schema():
 #   layout: "page" (μία σελίδα) ή "tabs" (η αρχική σε καρτέλες)
 #   color:  χρώμα της γραμμής του browser στο κινητό
 THEMES = [
-    dict(id="corp", el="Εταιρικό", en="Corporate", layout="page", color="#0f2340"),   # προεπιλογή (πρώτο)
-    dict(id="modern", el="Μοντέρνο", en="Modern", layout="page", color="#1b4fb8"),
+    dict(id="modern", el="Μοντέρνο", en="Modern", layout="page", color="#1b4fb8"),   # προεπιλογή (πρώτο)
+    dict(id="corp", el="Εταιρικό", en="Corporate", layout="page", color="#0f2340"),
     dict(id="tech", el="Τεχνολογικό", en="Tech", layout="tabs", color="#0a1118"),
     dict(id="simple", el="Κλασικό", en="Classic", layout="page", color="#ffffff"),
 ]
@@ -372,7 +372,7 @@ document.querySelectorAll('[data-cc-open]').forEach(function(b){{b.addEventListe
                         f'\n<meta property="article:section" content="{esc(section)}">')
 
     return f'''<!DOCTYPE html>
-<html lang="{T["html"]}" data-theme="corp" data-density="normal">
+<html lang="{T["html"]}" data-theme="{THEMES[0]["id"]}" data-density="normal">
 <head>
 <meta charset="utf-8">
 <script>{LOOK_HEAD_JS}</script>
@@ -383,7 +383,7 @@ document.querySelectorAll('[data-cc-open]').forEach(function(b){{b.addEventListe
 {verify}
 <link rel="canonical" href="{canon}">
 {hreflang}
-<meta name="theme-color" content="#0f2340">
+<meta name="theme-color" content="{THEMES[0]["color"]}">
 <meta property="og:type" content="{og_type}">
 <meta property="og:locale" content="{T["locale"]}">
 <meta property="og:site_name" content="Datalink">
