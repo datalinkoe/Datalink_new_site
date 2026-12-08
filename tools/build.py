@@ -329,6 +329,48 @@ HERO_ART = '''<svg viewBox="0 0 460 400" role="img" aria-label="Δεδομένα
 </svg>'''
 
 
+def client_logos():
+    """Λωρίδα λογότυπων από assets/clients/. Κενή αν δεν υπάρχουν εικόνες."""
+    d = ROOT / "assets" / "clients"
+    files = sorted(f for f in d.glob("*") if f.suffix.lower() in (".svg", ".png", ".webp", ".jpg", ".jpeg")) if d.exists() else []
+    if not files:
+        return ""
+    def alt(f):
+        return re.sub(r"^\d+[-_ ]*", "", f.stem).replace("-", " ").replace("_", " ").strip()
+    imgs = "".join(f'<li><img src="assets/clients/{esc(f.name)}" alt="{esc(alt(f))}" loading="lazy" height="48"></li>' for f in files)
+    return f'''<section class="clients" aria-labelledby="clients-h"><div class="wrap">
+<h2 id="clients-h" class="clients-h">Μας εμπιστεύονται</h2>
+<ul class="logos">{imgs}</ul>
+</div></section>'''
+
+
+def testimonials():
+    """Έως 3 μαρτυρίες από data/testimonials.json. Κενό αν η λίστα είναι άδεια."""
+    f = ROOT / "data" / "testimonials.json"
+    try:
+        items = [t for t in json.loads(f.read_text(encoding="utf-8")).get("testimonials", []) if t.get("text") and t.get("name")][:3]
+    except (OSError, ValueError):
+        items = []
+    if not items:
+        return ""
+    cards = "".join(
+        f'<figure class="quote"><blockquote><p>{esc(t["text"])}</p></blockquote><figcaption><b>{esc(t["name"])}</b>'
+        f'<span>{esc(", ".join(x for x in (t.get("role", ""), t.get("company", "")) if x))}</span></figcaption></figure>'
+        for t in items)
+    return f'''<section aria-labelledby="quotes-h"><div class="wrap">
+<div class="section-head"><span class="eyebrow">Μαρτυρίες</span><h2 id="quotes-h">Τι λένε οι πελάτες μας</h2></div>
+<div class="grid g3">{cards}</div>
+</div></section>'''
+
+
+def team_photo():
+    """Φωτογραφία ομάδας/γραφείου στη σελίδα Η εταιρεία, μόνο αν υπάρχει assets/img/team.webp."""
+    if not (ROOT / "assets" / "img" / "team.webp").exists():
+        return ""
+    return ('<figure class="team-photo"><img src="../assets/img/team.webp" width="1600" height="900" loading="lazy" '
+            'alt="Η ομάδα της Datalink στα γραφεία στο Γαλάτσι"></figure>')
+
+
 def hero_art():
     """Αν υπάρχει assets/img/mars-hero.webp, δείχνει το screenshot του MARS. Αλλιώς την εικόνα SVG."""
     img = ROOT / "assets" / "img" / "mars-hero.webp"
@@ -372,7 +414,7 @@ home_body = f'''
   <div class="fact" role="listitem"><b>ISO 9001</b><span>Πιστοποίηση ποιότητας από την TÜV Hellas.</span></div>
  </div>
 </div></div>
-
+{client_logos()}
 <section class="bg-sand" id="luseis">
  <div class="wrap">
   <div class="section-head">
@@ -420,6 +462,7 @@ home_body = f'''
  </div>
 </section>
 
+{testimonials()}
 <section class="bg-sand">
  <div class="wrap">
   <div class="section-head">
@@ -918,7 +961,7 @@ pages["etaireia/"] = dict(
 <h1>Είμαστε η Datalink. Από το 2002 στη μηχανογράφηση επιχειρήσεων.</h1>
 <p class="lead">Παρέχουμε αξιόπιστες και ολοκληρωμένες λύσεις πληροφορικής, ώστε οι επιχειρήσεις να αξιοποιούν σωστά τα μηχανογραφικά τους συστήματα. Με εξειδικευμένο προσωπικό στις εφαρμογές της SoftOne.</p>
 </div></div>
-<section><div class="wrap two-col">
+<section><div class="wrap">{team_photo()}<div class="two-col">
 <div>
 <h2>Η ιστορία μας</h2>
 <ol class="timeline">{"".join(f'<li><time>{y}</time><div><h3>{esc(t)}</h3><p>{esc(d)}</p></div></li>' for y, t, d in TIMELINE)}</ol>
@@ -927,7 +970,7 @@ pages["etaireia/"] = dict(
 <div class="box"><h3>Γιατί εμάς</h3><ul class="checks small"><li>Εμπειρία από το 2002</li><li>Ποιότητα με ISO 9001:2015</li><li>Αξιοπιστία</li><li>Άμεση εξυπηρέτηση, και από απόσταση</li><li>Εξειδίκευση στη SoftOne</li><li>Ευελιξία στις ανάγκες σας</li></ul></div>
 <div class="box"><h3>Στοιχεία</h3><dl class="kv small"><dt>Έδρα</dt><dd>{ADDRESS}</dd><dt>ΓΕΜΗ</dt><dd>{GEMI}</dd><dt>Τηλ.</dt><dd><a href="tel:{PHONE_TEL}">{PHONE_DISPLAY}</a></dd><dt>Email</dt><dd><a href="mailto:{EMAIL}">{EMAIL}</a></dd></dl></div>
 </aside>
-</div></section>
+</div></div></section>
 <section class="bg-sand" id="poiotita"><div class="wrap grid g2">
 <div class="card"><div class="card-ico">{ico("shield-check")}</div><h3>ISO 9001:2015</h3><p>Σύστημα Διαχείρισης Ποιότητας ΕΛΟΤ EN ISO 9001:2015 για την <strong>παροχή υπηρεσιών εγκατάστασης, παραμετροποίησης και υποστήριξης συστημάτων μηχανογράφησης</strong>. Οι διεργασίες πιστοποιήθηκαν από τον ανεξάρτητο φορέα TÜV Hellas και αξιολογούνται διαρκώς.</p></div>
 <div class="card" id="vraveio"><div class="card-ico o">{ico("award")}</div><h3>Excellence in Customer Service</h3><p>Στις 10/10/2017, στην εκδήλωση της SoftOne για τη σειρά Soft1 Series 5 στο Ίδρυμα Σταύρος Νιάρχος, η Datalink βραβεύτηκε για την εξυπηρέτηση πελατών. Η διάκριση προήλθε από έρευνα της SoftOne σε όλη την εγκατεστημένη βάση πελατών της: <strong>95% συνολική ικανοποίηση</strong>.</p></div>

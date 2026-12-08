@@ -282,3 +282,18 @@ form.f{display:grid;gap:14px;background:#fff;border:1px solid var(--line);border
 .f button[disabled]{opacity:.6;cursor:wait}
 .hero-shot{display:block;border-radius:18px;overflow:hidden;border:1px solid var(--line);box-shadow:var(--shadow-lg);background:#fff}
 .hero-shot img{width:100%;height:auto}
+/* Πελάτες, μαρτυρίες, φωτογραφία ομάδας */
+.clients{padding:8px 0 clamp(40px,5vw,64px)}
+.clients-h{font-size:.82rem;text-transform:uppercase;letter-spacing:.09em;color:var(--muted);text-align:center;margin-bottom:22px;font-weight:700}
+.logos{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:28px 48px}
+.logos img{height:48px;width:auto;max-width:160px;object-fit:contain;filter:grayscale(1);opacity:.75;transition:filter .2s,opacity .2s}
+.logos li:hover img{filter:none;opacity:1}
+.quote{margin:0;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:26px;display:flex;flex-direction:column;gap:18px}
+.quote blockquote{margin:0;color:var(--ink-2);font-size:1.02rem}
+.quote blockquote p{margin:0}
+.quote blockquote p::before{content:"“";display:block;font-size:2.6rem;line-height:.8;color:var(--orange);font-weight:800}
+.quote figcaption{margin-top:auto;display:grid;gap:2px;font-size:.93rem}
+.quote figcaption b{color:var(--ink)}
+.quote figcaption span{color:var(--muted)}
+.team-photo{margin:0 0 44px;border-radius:20px;overflow:hidden;border:1px solid var(--line)}
+.team-photo img{width:100%;height:auto}
