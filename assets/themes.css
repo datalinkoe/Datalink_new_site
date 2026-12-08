@@ -1,0 +1,174 @@
+/* Παραγόμενο από το tools/build.py. Μην το αλλάζετε: αλλάξτε τα assets/themes/*.css */
+/* Θέμα: Εταιρικό. Προεπιλογή: σοβαρό navy, ήρεμο.
+ Κάθε κανόνας ξεκινά με [data-theme="..."]: έτσι το θέμα δεν επηρεάζει τα άλλα. Οδηγός: THEMES.md */
+[data-theme="corp"]{
+  --ink:#0f2340;--ink-2:#1d3557;--text:#283444;--muted:#5a6577;--line:#d8dee6;--line-2:#ebeff4;
+  --sand:#f4f6f9;--teal:#0a7f8c;--teal-d:#086b76;--teal-50:#e9f2f4;--teal-100:#cfe3e7;--field:#c3ccd7;
+  --r:8px;--r-sm:6px;--shadow:none;--shadow-lg:0 10px 30px rgba(15,35,64,.10);
+}
+[data-theme="corp"] h1,[data-theme="corp"] h2,[data-theme="corp"] h3{font-weight:700;letter-spacing:-.012em}
+[data-theme="corp"] h1{letter-spacing:-.02em}
+[data-theme="corp"] .hero{background:linear-gradient(180deg,var(--sand),#fff);border-bottom:1px solid var(--line-2)}
+[data-theme="corp"] .hero h1 .hl{background:none;color:var(--teal-d)}
+[data-theme="corp"] .page-hero{background:var(--sand)}
+[data-theme="corp"] .eyebrow{color:var(--muted);letter-spacing:.1em}
+[data-theme="corp"] .eyebrow::before{background:var(--orange);height:2px;border-radius:0}
+[data-theme="corp"] .btn{border-radius:6px;font-weight:650}
+[data-theme="corp"] .btn:hover,[data-theme="corp"] a.card:hover{transform:none}
+[data-theme="corp"] .btn-primary{background:var(--ink);color:#fff;box-shadow:none}
+[data-theme="corp"] .btn-primary:hover{background:var(--ink-2);color:#fff}
+[data-theme="corp"] .header-cta .btn-primary,[data-theme="corp"] .callbar .btn-primary{background:var(--orange);color:#1b1305}
+[data-theme="corp"] .facts{gap:0;border:1px solid var(--line);border-radius:var(--r);background:var(--surface)}
+[data-theme="corp"] .fact{border:0;border-radius:0;border-left:1px solid var(--line)}
+[data-theme="corp"] .fact:first-child{border-left:0}
+@media (max-width:900px){[data-theme="corp"] .fact:nth-child(odd){border-left:0}[data-theme="corp"] .fact:nth-child(n+3){border-top:1px solid var(--line)}}
+[data-theme="corp"] .facts-band{padding-top:clamp(28px,3vw,40px)}
+[data-theme="corp"] .card-ico{border-radius:6px}
+[data-theme="corp"] .card-ico.o{background:var(--teal-50);color:var(--teal-d)}
+[data-theme="corp"] .card.feature{background:var(--surface);border-top:3px solid var(--teal)}
+[data-theme="corp"] .bg-ink{background:var(--ink)}
+[data-theme="corp"] .mars::after,[data-theme="corp"] .cta::after{display:none}
+[data-theme="corp"] .stat,[data-theme="corp"] .mars-questions li{border-radius:6px}
+[data-theme="corp"] .chip{border-radius:6px}
+[data-theme="corp"] .cta{background:var(--ink);border-radius:var(--r);color:#cfd8e3}
+[data-theme="corp"] .cta p{color:#cfd8e3}
+[data-theme="corp"] .cta .btn-primary{background:var(--orange);color:#1b1305}
+[data-theme="corp"] .site-footer{background:#0b1b33}
+[data-theme="corp"] .steps li::before{border-radius:6px}
+
+[data-theme="corp"] .bg-ink .btn-primary{background:var(--orange);color:#1b1305}
+[data-theme="corp"] .bg-ink .btn-primary:hover{background:#ffa21f}
+
+/* Εποχικό: Πάσχα 2027. Μπαίνει ΠΑΝΩ από όποιο θέμα (Εταιρικό, Τεχνολογικό, Κλασικό) μόνο στις ημερομηνίες του SEASONS στο build.py.
+ Κάθε κανόνας ξεκινά με [data-season="pascha-2027"]. Κρατάμε την αλλαγή διακριτική: μήνυμα, ένα χρώμα, μια διακοσμητική εικόνα. Οδηγός: THEMES.md */
+[data-season="pascha-2027"]{--season:#b3261e;--season-2:#6b8e23}
+[data-season="pascha-2027"] .season-bar{background:#fdf1ec;color:#5a1712;border-bottom:1px solid #f3d6cc}
+[data-theme="tech"][data-season="pascha-2027"] .season-bar{background:#2a1513;color:#ffd9d2;border-color:#4a2420}
+[data-season="pascha-2027"] .eyebrow::before{background:linear-gradient(90deg,var(--season),var(--season-2))}
+[data-season="pascha-2027"] .hero{position:relative}
+[data-season="pascha-2027"] .hero::after{content:"";position:absolute;right:max(16px,calc(50% - 600px));bottom:18px;width:150px;height:96px;pointer-events:none;opacity:.9;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 150 96'%3E%3Cpath d='M6 70 C40 40 80 30 140 22' fill='none' stroke='%236b8e23' stroke-width='2.5' stroke-linecap='round'/%3E%3Cg fill='%236b8e23'%3E%3Cellipse cx='36' cy='46' rx='11' ry='4.5' transform='rotate(-40 36 46)'/%3E%3Cellipse cx='54' cy='52' rx='11' ry='4.5' transform='rotate(30 54 52)'/%3E%3Cellipse cx='76' cy='32' rx='11' ry='4.5' transform='rotate(-35 76 32)'/%3E%3Cellipse cx='96' cy='38' rx='11' ry='4.5' transform='rotate(25 96 38)'/%3E%3Cellipse cx='118' cy='20' rx='11' ry='4.5' transform='rotate(-30 118 20)'/%3E%3C/g%3E%3Cellipse cx='62' cy='78' rx='13' ry='17' fill='%23b3261e'/%3E%3Cellipse cx='90' cy='80' rx='12' ry='15.5' fill='%23c8382f'/%3E%3Cellipse cx='58' cy='72' rx='3' ry='5' fill='%23ffffff' opacity='.35'/%3E%3C/svg%3E") no-repeat center/contain}
+@media (max-width:900px){[data-season="pascha-2027"] .hero::after{display:none}}
+[data-season="pascha-2027"] .tab[aria-selected="true"]{border-bottom-color:var(--season)}
+
+/* Θέμα: Κλασικό. Λευκό, καθαρό, χωρίς στολίδια.
+ Κάθε κανόνας ξεκινά με [data-theme="..."]: έτσι το θέμα δεν επηρεάζει τα άλλα. Οδηγός: THEMES.md */
+[data-theme="simple"]{
+  --ink:#1a1a1a;--ink-2:#2b2b2b;--text:#2f2f2f;--muted:#5f6366;--line:#dcdcdc;--line-2:#eeeeee;
+  --sand:#fafafa;--teal:#0a7f8c;--teal-d:#07626c;--teal-50:#eef6f7;--teal-100:#d3e8eb;--field:#bdbdbd;
+  --r:4px;--r-sm:4px;--shadow:none;--shadow-lg:none;--wrap:1080px;
+  --serif:"Source Serif 4",Charter,"Bitstream Charter",Cambria,Georgia,"Times New Roman",serif;
+}
+[data-theme="simple"] h1,[data-theme="simple"] h2,[data-theme="simple"] h3{font-family:var(--serif);font-weight:600;letter-spacing:-.005em}
+[data-theme="simple"] h1{letter-spacing:-.01em}
+[data-theme="simple"] .site-header{backdrop-filter:none;-webkit-backdrop-filter:none;background:#fff;border-bottom-color:var(--line)}
+[data-theme="simple"] .eyebrow{color:var(--muted);font-weight:600}
+[data-theme="simple"] .eyebrow::before{display:none}
+[data-theme="simple"] a:not(.btn):not(.card):not(.chip):not(.brand):not(.lang-switch){text-decoration:underline}
+[data-theme="simple"] .nav a,[data-theme="simple"] .site-footer a,[data-theme="simple"] .crumbs a{text-decoration:none!important}
+[data-theme="simple"] .hero{background:#fff;text-align:center;border-bottom:1px solid var(--line)}
+[data-theme="simple"] .hero-grid{grid-template-columns:1fr;max-width:820px;margin:0 auto}
+[data-theme="simple"] .hero-art{display:none}
+[data-theme="simple"] .hero .lead{margin-left:auto;margin-right:auto}
+[data-theme="simple"] .hero .btn-row,[data-theme="simple"] .hero-points{justify-content:center}
+[data-theme="simple"] .hero h1 .hl{background:none;color:inherit}
+[data-theme="simple"] .page-hero{background:#fff}
+[data-theme="simple"] .btn{border-radius:4px;font-weight:600}
+[data-theme="simple"] .btn:hover,[data-theme="simple"] a.card:hover{transform:none;box-shadow:none}
+[data-theme="simple"] .btn-primary{background:var(--ink);color:#fff;box-shadow:none}
+[data-theme="simple"] .btn-primary:hover{background:#000;color:#fff}
+[data-theme="simple"] .bg-sand{background:#fff;border-top:1px solid var(--line)}
+[data-theme="simple"] .facts{gap:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+[data-theme="simple"] .fact{border:0;border-radius:0;background:none;text-align:center}
+[data-theme="simple"] .fact b{font-family:var(--serif);font-weight:600}
+[data-theme="simple"] .facts-band{padding-top:clamp(28px,3vw,40px)}
+[data-theme="simple"] .card{border:0;border-top:1px solid var(--line);border-radius:0;padding-left:0;padding-right:0;background:none}
+[data-theme="simple"] .card-ico{background:none;width:auto;height:auto;justify-content:start;color:var(--muted)}
+[data-theme="simple"] .card-ico.o{background:none;color:var(--muted)}
+[data-theme="simple"] .card.feature{background:none;border-top:2px solid var(--ink)}
+[data-theme="simple"] a.card:hover h3{text-decoration:underline}
+[data-theme="simple"] .tag{background:none;border:1px solid var(--line);color:var(--muted)}
+/* Το MARS και τα σκούρα κομμάτια γίνονται ανοιχτά */
+[data-theme="simple"] .bg-ink{background:#f5f5f3;color:var(--text);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+[data-theme="simple"] .bg-ink h2,[data-theme="simple"] .bg-ink h3{color:var(--ink)}
+[data-theme="simple"] .bg-ink .eyebrow{color:var(--muted)}
+[data-theme="simple"] .bg-ink .lead{color:var(--muted)}
+[data-theme="simple"] .bg-ink a:not(.btn){color:var(--teal-d)}
+[data-theme="simple"] .mars::after,[data-theme="simple"] .cta::after{display:none}
+[data-theme="simple"] .stat{background:#fff;border-color:var(--line);border-radius:4px}
+[data-theme="simple"] .stat b{color:var(--ink);font-family:var(--serif)}
+[data-theme="simple"] .stat span{color:var(--muted)}
+[data-theme="simple"] .mars-questions li{background:#fff;border-color:var(--line);color:var(--text);border-radius:4px}
+[data-theme="simple"] .btn-light{background:#fff;color:var(--ink);border-color:var(--line)}
+[data-theme="simple"] .btn-light:hover{color:var(--teal-d);border-color:var(--teal)}
+[data-theme="simple"] .box.dark{background:#f5f5f3;border-color:var(--line);color:var(--text)}
+[data-theme="simple"] .box.dark h3{color:var(--ink)}
+[data-theme="simple"] .cta{background:#fff;border:1px solid var(--ink);border-radius:4px;color:var(--text)}
+[data-theme="simple"] .cta h2{color:var(--ink)}
+[data-theme="simple"] .cta p{color:var(--muted)}
+[data-theme="simple"] .cta .btn-light{border-color:var(--ink)}
+[data-theme="simple"] .chip{border-radius:4px}
+[data-theme="simple"] .steps li::before{background:none;color:var(--ink);border:1px solid var(--ink);border-radius:50%;font-family:var(--serif)}
+[data-theme="simple"] .summary{background:#fafafa;border-left-color:var(--ink)}
+[data-theme="simple"] .site-footer{background:#f5f5f3;color:var(--muted);border-top:1px solid var(--line)}
+[data-theme="simple"] .site-footer a{color:var(--ink)}
+[data-theme="simple"] .site-footer a:hover{color:var(--teal-d)}
+[data-theme="simple"] .foot-grid h2{color:var(--ink);font-family:var(--font)}
+[data-theme="simple"] .foot-bottom{border-top-color:var(--line)}
+[data-theme="simple"] .foot-logo{padding:0;background:none}
+
+[data-theme="simple"] .site-header .wrap{max-width:1160px}
+
+/* Θέμα: Τεχνολογικό. Σκούρο, οι οθόνες μπροστά, αρχική σε καρτέλες.
+ Κάθε κανόνας ξεκινά με [data-theme="..."]: έτσι το θέμα δεν επηρεάζει τα άλλα. Οδηγός: THEMES.md */
+[data-theme="tech"]{
+  color-scheme:dark;
+  --ink:#eef4f7;--ink-2:#d3dee4;--text:#b9c7cf;--muted:#8796a0;--line:#223241;--line-2:#1a2733;
+  --bg:#0a1118;--surface:#101b25;--header-bg:rgba(10,17,24,.88);--sand:#0d1720;--field:#2c3e4e;
+  --teal:#27c0ce;--teal-d:#5fd6e1;--teal-50:rgba(39,192,206,.12);--teal-100:rgba(39,192,206,.35);
+  --orange-50:rgba(243,146,0,.14);--orange-d:#ffad3b;--grey:#5d6b75;
+  --r:10px;--r-sm:8px;--shadow:none;--shadow-lg:0 0 0 1px rgba(39,192,206,.25),0 18px 40px rgba(0,0,0,.45);
+  --mono:ui-monospace,"SF Mono","Cascadia Mono","Roboto Mono",Menlo,Consolas,monospace;
+}
+[data-theme="tech"] body{background:var(--bg)}
+[data-theme="tech"] .brand img{background:#fff;border-radius:6px;padding:4px 7px;height:36px}
+[data-theme="tech"] .eyebrow{font-family:var(--mono);text-transform:none;letter-spacing:0;font-weight:600;color:var(--teal)}
+[data-theme="tech"] .eyebrow::before{content:">";width:auto;height:auto;background:none;color:var(--orange)}
+[data-theme="tech"] h1,[data-theme="tech"] h2{letter-spacing:-.03em}
+[data-theme="tech"] .hero{background:
+  linear-gradient(rgba(39,192,206,.06) 1px,transparent 1px) 0 0/40px 40px,
+  linear-gradient(90deg,rgba(39,192,206,.06) 1px,transparent 1px) 0 0/40px 40px,
+  radial-gradient(900px 500px at 75% 0%,rgba(39,192,206,.16),transparent 65%),var(--bg)}
+[data-theme="tech"] .hero-grid{grid-template-columns:.95fr 1.05fr}
+[data-theme="tech"] .hero-art{order:2;transform:perspective(1400px) rotateY(-8deg);filter:drop-shadow(0 30px 50px rgba(0,0,0,.5))}
+[data-theme="tech"] .hero h1 .hl{background:linear-gradient(90deg,var(--teal),#8ae9f1);-webkit-background-clip:text;background-clip:text}
+[data-theme="tech"] .hero-points .ico{color:var(--teal)}
+[data-theme="tech"] .page-hero{background:radial-gradient(900px 380px at 90% -20%,rgba(39,192,206,.14),transparent 60%),var(--bg)}
+[data-theme="tech"] .bg-sand{background:var(--sand);border-top:1px solid var(--line-2);border-bottom:1px solid var(--line-2)}
+[data-theme="tech"] .bg-ink{background:#060b10;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+[data-theme="tech"] .btn-primary{background:var(--orange);color:#140d02;box-shadow:0 0 0 1px rgba(243,146,0,.5),0 8px 24px rgba(243,146,0,.2)}
+[data-theme="tech"] .btn-ghost{background:transparent;color:var(--ink);border-color:var(--field)}
+[data-theme="tech"] .btn-ghost:hover{border-color:var(--teal);color:var(--teal-d)}
+[data-theme="tech"] .btn-dark{background:#1b2a37;color:#fff}
+[data-theme="tech"] a.card:hover{border-color:var(--teal-100)}
+[data-theme="tech"] .card.feature{background:linear-gradient(180deg,var(--surface),rgba(39,192,206,.08))}
+[data-theme="tech"] .tag{color:#ffc56b}
+[data-theme="tech"] .fact b,[data-theme="tech"] .stat b{font-family:var(--mono);letter-spacing:-.04em;color:var(--teal-d)}
+[data-theme="tech"] .stat b{color:#fff}
+[data-theme="tech"] .steps li::before{background:var(--teal-50);color:var(--teal-d);font-family:var(--mono)}
+[data-theme="tech"] .timeline li::after{background:var(--bg)}
+[data-theme="tech"] .timeline time{font-family:var(--mono);color:var(--teal-d)}
+[data-theme="tech"] .summary{background:rgba(39,192,206,.08)}
+[data-theme="tech"] .post code{background:#16242f;color:#e7f3f6}
+[data-theme="tech"] .cta{background:linear-gradient(120deg,#0b3a44,#0d5560);border:1px solid rgba(39,192,206,.3)}
+[data-theme="tech"] .site-footer{background:#060b10;border-top:1px solid var(--line)}
+[data-theme="tech"] .nav{color-scheme:dark}
+[data-theme="tech"] .nav a:hover{background:#15222d}
+[data-theme="tech"] .nav a[aria-current="page"]{color:var(--teal-d)}
+[data-theme="tech"] .box.dark{background:#060b10;border-color:var(--line)}
+[data-theme="tech"] .logos img{filter:grayscale(1) invert(1);opacity:.6}
+[data-theme="tech"] .form-status.ok{color:#5ee09a}[data-theme="tech"] .form-status.err{color:#ff8a80}
+[data-theme="tech"] .preview-banner a{color:inherit}
+@media (max-width:900px){[data-theme="tech"] .hero-art{order:-1;transform:none}}
+
+[data-theme="tech"] .eyebrow{align-items:baseline}

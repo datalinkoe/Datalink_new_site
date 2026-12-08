@@ -170,6 +170,67 @@ def org_schema():
     }
 
 
+# ---------------------------------------------------------------- εμφάνιση (θέματα)
+# Οδηγός: THEMES.md. Ένα θέμα = μια γραμμή εδώ + ένα αρχείο assets/themes/<id>.css.
+# Ο επισκέπτης διαλέγει θέμα και μέγεθος από το «Aa». Η επιλογή μένει στον browser
+# (localStorage «dl-look»), δεν είναι cookie και δεν στέλνεται πουθενά.
+# Το μικρό script στο <head> τρέχει πριν το CSS, ώστε η σελίδα να ανοίγει κατευθείαν σωστά.
+#   id:     όνομα αρχείου CSS και τιμή του data-theme
+#   layout: "page" (μία σελίδα) ή "tabs" (η αρχική σε καρτέλες)
+#   color:  χρώμα της γραμμής του browser στο κινητό
+THEMES = [
+    dict(id="corp", el="Εταιρικό", en="Corporate", layout="page", color="#0f2340"),   # προεπιλογή (πρώτο)
+    dict(id="tech", el="Τεχνολογικό", en="Tech", layout="tabs", color="#0a1118"),
+    dict(id="simple", el="Κλασικό", en="Classic", layout="page", color="#ffffff"),
+]
+# Εποχικά: μπαίνουν από πάνω σε όποιο θέμα έχει διαλέξει ο επισκέπτης, μόνο μέσα στις ημερομηνίες
+# (ελέγχονται στον browser, άρα δεν χρειάζεται νέο build για να ξεκινήσουν ή να σταματήσουν).
+# Ο επισκέπτης μπορεί να τα κλείσει από το «Aa». Προεπισκόπηση οποτεδήποτε: ?season=<id>
+SEASONS = [
+    dict(id="pascha-2027", el="Πάσχα", en="Easter", start="2027-04-26", end="2027-05-05",
+         greet_el="Καλό Πάσχα και χρόνια πολλά από την ομάδα της Datalink.",
+         greet_en="Happy Easter from the Datalink team."),
+]
+DENSITY = [("compact", "Συμπαγές", "Compact"), ("normal", "Κανονικό", "Standard"), ("comfy", "Άνετο", "Large")]
+
+_look_cfg = json.dumps({
+    "t": [t["id"] for t in THEMES], "L": {t["id"]: t["layout"] for t in THEMES}, "C": {t["id"]: t["color"] for t in THEMES},
+    "S": [[x["id"], x["start"], x["end"]] for x in SEASONS],
+}, separators=(",", ":"))
+LOOK_HEAD_JS = ("(function(){var d=document.documentElement,c=window.DL_LOOK=" + _look_cfg + ",s={},q=location.search,m,"
+    "n=new Date(),p=function(x){return(x<10?'0':'')+x},today=n.getFullYear()+'-'+p(n.getMonth()+1)+'-'+p(n.getDate());"
+    "try{s=JSON.parse(localStorage.getItem('dl-look')||'{}')||{}}catch(e){}"
+    "m=q.match(/[?&]theme=([a-z0-9-]+)/);var t=m?m[1]:s.t;if(c.t.indexOf(t)>-1)d.setAttribute('data-theme',t);"
+    "if(/^(compact|normal|comfy)$/.test(s.d))d.setAttribute('data-density',s.d);"
+    "d.setAttribute('data-layout',c.L[d.getAttribute('data-theme')]||'page');"
+    "m=q.match(/[?&]season=([a-z0-9-]+)/);"
+    "c.S.forEach(function(x){if(m?m[1]===x[0]:(today>=x[1]&&today<=x[2]&&s.off!==x[0]))d.setAttribute('data-season',x[0])});})();")
+THEMES_CSS_FILES = sorted((ROOT / "assets" / "themes").glob("*.css"))
+
+
+def build_themes_css():
+    """Ενώνει τα assets/themes/*.css σε ένα αρχείο (ένα αίτημα στον browser)."""
+    out = "/* Παραγόμενο από το tools/build.py. Μην το αλλάζετε: αλλάξτε τα assets/themes/*.css */\n"
+    out += "\n".join(f.read_text(encoding="utf-8") for f in THEMES_CSS_FILES)
+    (ROOT / "assets" / "themes.css").write_text(out, encoding="utf-8")
+
+
+def look_html(lang):
+    en = lang == "en"
+    lbl = ("Appearance", "Theme", "Size", "Saved on this device only.", "Seasonal look") if en else \
+          ("Εμφάνιση", "Θέμα", "Μέγεθος", "Μένει μόνο σε αυτή τη συσκευή.", "Εορταστική εμφάνιση")
+    th = "".join(f'<label><input type="radio" name="dl-t" value="{t["id"]}"{" checked" if i == 0 else ""}> {t["en" if en else "el"]}</label>'
+                 for i, t in enumerate(THEMES))
+    de = "".join(f'<label><input type="radio" name="dl-d" value="{k}"{" checked" if k == "normal" else ""}> {e if en else g}</label>'
+                 for k, g, e in DENSITY)
+    se = "".join(f'<label class="look-season" data-season-opt="{x["id"]}" hidden><input type="checkbox" name="dl-s" value="{x["id"]}" checked> '
+                 f'{lbl[4]}: {x["en" if en else "el"]}</label>' for x in SEASONS)
+    greet = "".join(f'<p class="season-bar" data-season-bar="{x["id"]}" hidden>{esc(x["greet_en" if en else "greet_el"])}</p>' for x in SEASONS)
+    return (f'<details class="look"><summary title="{lbl[0]}"><span aria-hidden="true">Aa</span><span class="sr-only">{lbl[0]}</span></summary>'
+            f'<div class="look-pop"><fieldset><legend>{lbl[1]}</legend>{th}</fieldset>'
+            f'<fieldset><legend>{lbl[2]}</legend>{de}</fieldset>{se}<p class="look-note">{lbl[3]}</p></div></details>'), greet
+
+
 def page(path, title, desc, body, *, h1_hero=None, crumbs=None, schema=None, og_type="website", article_meta=None):
     lang = "en" if path.startswith("en/") else "el"
     T = UI[lang]
@@ -265,6 +326,7 @@ document.querySelectorAll('[data-cc-open]').forEach(function(b){{b.addEventListe
           <li><a href="{u("karriera/")}">Καριέρα</a></li>
           <li><a href="{u("aporrito/")}">Πολιτική απορρήτου &amp; cookies</a></li>{cookie_link}
         '''
+    look_sw, look_greet = look_html(lang)
     year = datetime.date.today().year
     article_tags = ""
     if article_meta:
@@ -274,9 +336,10 @@ document.querySelectorAll('[data-cc-open]').forEach(function(b){{b.addEventListe
                         f'\n<meta property="article:section" content="{esc(section)}">')
 
     return f'''<!DOCTYPE html>
-<html lang="{T["html"]}">
+<html lang="{T["html"]}" data-theme="corp" data-density="normal">
 <head>
 <meta charset="utf-8">
+<script>{LOOK_HEAD_JS}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{esc(title)}</title>
 <meta name="description" content="{esc(desc)}">
@@ -284,7 +347,7 @@ document.querySelectorAll('[data-cc-open]').forEach(function(b){{b.addEventListe
 {verify}
 <link rel="canonical" href="{canon}">
 {hreflang}
-<meta name="theme-color" content="#0d2329">
+<meta name="theme-color" content="#0f2340">
 <meta property="og:type" content="{og_type}">
 <meta property="og:locale" content="{T["locale"]}">
 <meta property="og:site_name" content="Datalink">
@@ -300,6 +363,7 @@ document.querySelectorAll('[data-cc-open]').forEach(function(b){{b.addEventListe
 <link rel="apple-touch-icon" href="{u("assets/apple-touch-icon.png")}">
 <link rel="preload" href="{u("assets/fonts/inter-greek-wght-normal.woff2")}" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{u("assets/site.css")}">
+<link rel="stylesheet" href="{u("assets/themes.css")}">
 <script type="application/ld+json">{ld}</script>
 </head>
 <body>
@@ -310,13 +374,15 @@ document.querySelectorAll('[data-cc-open]').forEach(function(b){{b.addEventListe
     <a class="brand" href="{u(home_path)}" aria-label="{T["brand"]}"><img src="{u("assets/datalink-logo.png")}" alt="Datalink" width="458" height="123"></a>
     <nav class="nav" id="nav" aria-label="{T["menu"]}">{nav_html}</nav>
     {switch_html}
+    {look_sw}
     <div class="header-cta">
       <a class="btn btn-primary btn-sm" href="tel:{PHONE_TEL}" aria-label="{T["call"]} {PHONE_DISPLAY}">{ico("phone")}<span class="btn-call-text">{PHONE_DISPLAY}</span></a>
     </div>
     <button class="burger" type="button" aria-controls="nav" aria-expanded="false" aria-label="{T["open_menu"]}">{ico("menu")}</button>
   </div>
 </header>
-<main id="main">
+{look_greet}
+<main id="main"{' data-page="home"' if path in ("", "en/") else ""}>
 {body}
 </main>
 <footer class="site-footer">
@@ -361,6 +427,7 @@ b.addEventListener('click',function(){{var o=document.body.classList.toggle('nav
 n.addEventListener('click',function(e){{if(e.target.tagName==='A'){{document.body.classList.remove('nav-open');b.setAttribute('aria-expanded','false');}}}});
 document.addEventListener('keydown',function(e){{if(e.key==='Escape'){{document.body.classList.remove('nav-open');b.setAttribute('aria-expanded','false');}}}});}})();
 </script>
+<script src="{u("assets/look.js")}" defer></script>
 {analytics}</body>
 </html>
 '''
@@ -1497,14 +1564,15 @@ if GA_ON:
         '<div class="table-wrap"><table class="small"><thead><tr><th>Όνομα</th><th>Ποιος</th><th>Σκοπός</th><th>Διάρκεια</th></tr></thead><tbody>'
         '<tr><td><code>_ga</code>, <code>_ga_*</code></td><td>Google Analytics</td><td>Μέτρηση επισκέψεων, μόνο αν πατήσετε «Αποδοχή»</td><td>έως 2 χρόνια</td></tr>'
         '<tr><td><code>dl-consent</code> (αποθήκευση στον browser, όχι cookie)</td><td>Datalink</td><td>Θυμάται την επιλογή σας, για να μη σας ξαναρωτάμε</td><td>μέχρι να την αλλάξετε</td></tr>'
+        '<tr><td><code>dl-look</code> (αποθήκευση στον browser, όχι cookie)</td><td>Datalink</td><td>Θυμάται την εμφάνιση που διαλέξατε (θέμα, μέγεθος), μόνο αν την αλλάξετε</td><td>μέχρι να την αλλάξετε</td></tr>'
         '</tbody></table></div>\n'
         '<p>Το Google Analytics καταγράφει ποιες σελίδες ανοίγετε, από πού ήρθατε, τη συσκευή και την κατά προσέγγιση περιοχή σας. Τα δεδομένα τα επεξεργάζεται η Google '
         '(<a href="https://policies.google.com/privacy" rel="noopener">πολιτική απορρήτου Google</a>) και μπορεί να μεταφερθούν εκτός ΕΕ, με τις εγγυήσεις του EU-US Data Privacy Framework. '
         'Δεν χρησιμοποιούμε τα δεδομένα για διαφημίσεις.</p>\n'
         '<p><button type="button" class="btn btn-ghost btn-sm" data-cc-open>Αλλαγή ρυθμίσεων cookies</button> Αν ανακαλέσετε τη συγκατάθεση, σβήνουμε τα cookies του Google Analytics.</p>\n')
 else:
-    COOKIES_SECTION = ('<h2 id="cookies">Cookies</h2>\n<p>Το site δεν βάζει cookies και δεν αποθηκεύει τίποτα στη συσκευή σας. Δεν έχει Google Analytics, Facebook Pixel ή διαφημίσεις.' + STATS_SENTENCE +
-        " Οι γραμματοσειρές και τα εικονίδια φορτώνουν από το ίδιο το site, όχι από Google ή άλλες υπηρεσίες. Γι' αυτό δεν εμφανίζουμε μήνυμα για cookies.</p>\n")
+    COOKIES_SECTION = ('<h2 id="cookies">Cookies</h2>\n<p>Το site δεν βάζει cookies. Αν αλλάξετε την εμφάνιση από το «Aa» (θέμα, μέγεθος), η επιλογή σας μένει μόνο στον browser σας (<code>dl-look</code>), για να τη βρίσκετε την επόμενη φορά. Δεν στέλνεται πουθενά. Δεν έχει Google Analytics, Facebook Pixel ή διαφημίσεις.' + STATS_SENTENCE +
+        " Οι γραμματοσειρές και τα εικονίδια φορτώνουν από το ίδιο το site, όχι από Google ή άλλες υπηρεσίες. Γι' αυτό δεν εμφανίζουμε μήνυμα για cookies: η αποθήκευση μιας προτίμησης που ζητήσατε εσείς δεν χρειάζεται συγκατάθεση.</p>\n")
 STATS_SECTION = ("<h2>Μέτρηση επισκεψιμότητας</h2>\n<p>Για να ξέρουμε ποιες σελίδες διαβάζονται, χρησιμοποιούμε το Cloudflare Web Analytics. "
     "Μετράει συνολικά τις επισκέψεις (σελίδα, χώρα, τύπος συσκευής, από πού ήρθατε) χωρίς cookies και χωρίς να σας αναγνωρίζει ή να σας ακολουθεί σε άλλα sites. "
     "Δείτε την <a href=\"https://www.cloudflare.com/privacypolicy/\" rel=\"noopener\">πολιτική απορρήτου της Cloudflare</a>."
@@ -1588,6 +1656,7 @@ def write(rel, content):
 
 
 def main():
+    build_themes_css()
     for path, d in pages.items():
         write(path + "index.html", page(path, d["title"], d["desc"], d["body"], crumbs=d.get("crumbs"), schema=d.get("schema"),
                                         og_type=d.get("og_type", "website"), article_meta=d.get("article_meta")))

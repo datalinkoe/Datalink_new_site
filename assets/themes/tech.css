@@ -1,0 +1,53 @@
+/* Θέμα: Τεχνολογικό. Σκούρο, οι οθόνες μπροστά, αρχική σε καρτέλες.
+ Κάθε κανόνας ξεκινά με [data-theme="..."]: έτσι το θέμα δεν επηρεάζει τα άλλα. Οδηγός: THEMES.md */
+[data-theme="tech"]{
+  color-scheme:dark;
+  --ink:#eef4f7;--ink-2:#d3dee4;--text:#b9c7cf;--muted:#8796a0;--line:#223241;--line-2:#1a2733;
+  --bg:#0a1118;--surface:#101b25;--header-bg:rgba(10,17,24,.88);--sand:#0d1720;--field:#2c3e4e;
+  --teal:#27c0ce;--teal-d:#5fd6e1;--teal-50:rgba(39,192,206,.12);--teal-100:rgba(39,192,206,.35);
+  --orange-50:rgba(243,146,0,.14);--orange-d:#ffad3b;--grey:#5d6b75;
+  --r:10px;--r-sm:8px;--shadow:none;--shadow-lg:0 0 0 1px rgba(39,192,206,.25),0 18px 40px rgba(0,0,0,.45);
+  --mono:ui-monospace,"SF Mono","Cascadia Mono","Roboto Mono",Menlo,Consolas,monospace;
+}
+[data-theme="tech"] body{background:var(--bg)}
+[data-theme="tech"] .brand img{background:#fff;border-radius:6px;padding:4px 7px;height:36px}
+[data-theme="tech"] .eyebrow{font-family:var(--mono);text-transform:none;letter-spacing:0;font-weight:600;color:var(--teal)}
+[data-theme="tech"] .eyebrow::before{content:">";width:auto;height:auto;background:none;color:var(--orange)}
+[data-theme="tech"] h1,[data-theme="tech"] h2{letter-spacing:-.03em}
+[data-theme="tech"] .hero{background:
+  linear-gradient(rgba(39,192,206,.06) 1px,transparent 1px) 0 0/40px 40px,
+  linear-gradient(90deg,rgba(39,192,206,.06) 1px,transparent 1px) 0 0/40px 40px,
+  radial-gradient(900px 500px at 75% 0%,rgba(39,192,206,.16),transparent 65%),var(--bg)}
+[data-theme="tech"] .hero-grid{grid-template-columns:.95fr 1.05fr}
+[data-theme="tech"] .hero-art{order:2;transform:perspective(1400px) rotateY(-8deg);filter:drop-shadow(0 30px 50px rgba(0,0,0,.5))}
+[data-theme="tech"] .hero h1 .hl{background:linear-gradient(90deg,var(--teal),#8ae9f1);-webkit-background-clip:text;background-clip:text}
+[data-theme="tech"] .hero-points .ico{color:var(--teal)}
+[data-theme="tech"] .page-hero{background:radial-gradient(900px 380px at 90% -20%,rgba(39,192,206,.14),transparent 60%),var(--bg)}
+[data-theme="tech"] .bg-sand{background:var(--sand);border-top:1px solid var(--line-2);border-bottom:1px solid var(--line-2)}
+[data-theme="tech"] .bg-ink{background:#060b10;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+[data-theme="tech"] .btn-primary{background:var(--orange);color:#140d02;box-shadow:0 0 0 1px rgba(243,146,0,.5),0 8px 24px rgba(243,146,0,.2)}
+[data-theme="tech"] .btn-ghost{background:transparent;color:var(--ink);border-color:var(--field)}
+[data-theme="tech"] .btn-ghost:hover{border-color:var(--teal);color:var(--teal-d)}
+[data-theme="tech"] .btn-dark{background:#1b2a37;color:#fff}
+[data-theme="tech"] a.card:hover{border-color:var(--teal-100)}
+[data-theme="tech"] .card.feature{background:linear-gradient(180deg,var(--surface),rgba(39,192,206,.08))}
+[data-theme="tech"] .tag{color:#ffc56b}
+[data-theme="tech"] .fact b,[data-theme="tech"] .stat b{font-family:var(--mono);letter-spacing:-.04em;color:var(--teal-d)}
+[data-theme="tech"] .stat b{color:#fff}
+[data-theme="tech"] .steps li::before{background:var(--teal-50);color:var(--teal-d);font-family:var(--mono)}
+[data-theme="tech"] .timeline li::after{background:var(--bg)}
+[data-theme="tech"] .timeline time{font-family:var(--mono);color:var(--teal-d)}
+[data-theme="tech"] .summary{background:rgba(39,192,206,.08)}
+[data-theme="tech"] .post code{background:#16242f;color:#e7f3f6}
+[data-theme="tech"] .cta{background:linear-gradient(120deg,#0b3a44,#0d5560);border:1px solid rgba(39,192,206,.3)}
+[data-theme="tech"] .site-footer{background:#060b10;border-top:1px solid var(--line)}
+[data-theme="tech"] .nav{color-scheme:dark}
+[data-theme="tech"] .nav a:hover{background:#15222d}
+[data-theme="tech"] .nav a[aria-current="page"]{color:var(--teal-d)}
+[data-theme="tech"] .box.dark{background:#060b10;border-color:var(--line)}
+[data-theme="tech"] .logos img{filter:grayscale(1) invert(1);opacity:.6}
+[data-theme="tech"] .form-status.ok{color:#5ee09a}[data-theme="tech"] .form-status.err{color:#ff8a80}
+[data-theme="tech"] .preview-banner a{color:inherit}
+@media (max-width:900px){[data-theme="tech"] .hero-art{order:-1;transform:none}}
+
+[data-theme="tech"] .eyebrow{align-items:baseline}
