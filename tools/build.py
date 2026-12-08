@@ -19,6 +19,10 @@ MARS_WIKI = "https://mars-wiki.datalink.com.gr/"
 # Βάλτε εδώ το token από dash.cloudflare.com > Web Analytics > Add a site. Ενεργό μόνο όταν PREVIEW = False.
 CF_ANALYTICS_TOKEN = ""
 ANALYTICS_ON = bool(CF_ANALYTICS_TOKEN) and not PREVIEW
+# Google Analytics 4: Measurement ID (G-XXXXXXXXXX). Φορτώνει ΜΟΝΟ αν ο επισκέπτης πατήσει «Αποδοχή»
+# στη μπάρα cookies. Με κενό ID ή PREVIEW = True δεν υπάρχει ούτε μπάρα ούτε cookies.
+GA4_ID = ""
+GA_ON = bool(GA4_ID) and not PREVIEW
 # Επαλήθευση ιδιοκτησίας στο Google Search Console και στο Bing Webmaster Tools (μόνο ο κωδικός του content="...").
 GOOGLE_SITE_VERIFICATION = ""
 BING_SITE_VERIFICATION = ""
@@ -177,6 +181,30 @@ def page(path, title, desc, body, *, h1_hero=None, crumbs=None, schema=None, og_
     verify = (f'<meta name="google-site-verification" content="{esc(GOOGLE_SITE_VERIFICATION)}">\n' if GOOGLE_SITE_VERIFICATION else "") + \
              (f'<meta name="msvalidate.01" content="{esc(BING_SITE_VERIFICATION)}">\n' if BING_SITE_VERIFICATION else "")
     analytics = (f"<script defer src=\"https://static.cloudflareinsights.com/beacon.min.js\" data-cf-beacon='{{\"token\": \"{esc(CF_ANALYTICS_TOKEN)}\"}}'></script>\n") if ANALYTICS_ON else ""
+    if GA_ON:
+        gid = esc(GA4_ID)
+        analytics += f'''<div id="cc" class="cc" role="dialog" aria-label="Cookies" hidden>
+<p>Με την άδειά σας χρησιμοποιούμε το Google Analytics, που βάζει cookies, για να βλέπουμε πώς χρησιμοποιείται το site. Αν το αρνηθείτε, το site δουλεύει κανονικά. <a href="{u("aporrito/")}#cookies">Περισσότερα</a></p>
+<div class="cc-btns"><button type="button" class="btn btn-dark btn-sm" data-cc="no">Απόρριψη</button><button type="button" class="btn btn-dark btn-sm" data-cc="yes">Αποδοχή</button></div>
+</div>
+<script>
+(function(){{var K='dl-consent',ID='{gid}',c=document.getElementById('cc'),v=null;
+window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}window.gtag=gtag;
+gtag('consent','default',{{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied'}});
+function load(){{gtag('consent','update',{{analytics_storage:'granted'}});if(window.__ga)return;window.__ga=1;
+var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+ID;document.head.appendChild(s);
+gtag('js',new Date());gtag('config',ID);}}
+function wipe(){{gtag('consent','update',{{analytics_storage:'denied'}});var h=location.hostname,ds=['',h,'.'+h,'.'+h.replace(/^www\\./,'')];
+document.cookie.split(';').forEach(function(x){{var n=x.split('=')[0].trim();if(/^_ga/.test(n))ds.forEach(function(d){{document.cookie=n+'=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/'+(d?';domain='+d:'');}});}});}}
+try{{v=localStorage.getItem(K);}}catch(e){{}}
+if(v==='yes')load();else if(v!=='no')c.hidden=false;
+c.addEventListener('click',function(e){{var a=e.target.getAttribute&&e.target.getAttribute('data-cc');if(!a)return;
+try{{localStorage.setItem(K,a);}}catch(x){{}}c.hidden=true;if(a==='yes')load();else wipe();}});
+document.querySelectorAll('[data-cc-open]').forEach(function(b){{b.addEventListener('click',function(){{c.hidden=false;c.querySelector('[data-cc=no]').focus();}});}});}})();
+</script>
+'''
+    cookie_link = '<li><button type="button" class="linkbtn" data-cc-open>Ρυθμίσεις cookies</button></li>' if GA_ON else ""
+    foot_note = "Google Analytics μόνο με τη συγκατάθεσή σας." if GA_ON else "Χωρίς cookies και χωρίς διαφημιστικά scripts."
     banner = ('<aside class="preview-banner" aria-label="Προεπισκόπηση">Προεπισκόπηση του νέου site της Datalink. Το επίσημο site παραμένει το '
               '<a href="https://datalink.com.gr" style="color:inherit">datalink.com.gr</a>.</aside>') if PREVIEW else ""
     sol_links = "".join(f'<li><a href="{u("luseis/" + s[0] + "/")}">{esc(s[2])}</a></li>' for s in SOLUTIONS if s[0] != "mars")
@@ -245,7 +273,7 @@ def page(path, title, desc, body, *, h1_hero=None, crumbs=None, schema=None, og_
           <li><a href="{u("kladoi/")}">Κλάδοι</a></li>
           <li><a href="{u("ypostiriksi/")}">Υποστήριξη</a></li>
           <li><a href="{u("epikoinonia/")}">Επικοινωνία</a></li>
-          <li><a href="{u("aporrito/")}">Πολιτική απορρήτου &amp; cookies</a></li>
+          <li><a href="{u("aporrito/")}">Πολιτική απορρήτου &amp; cookies</a></li>{cookie_link}
         </ul>
       </div>
       <div>
@@ -260,7 +288,7 @@ def page(path, title, desc, body, *, h1_hero=None, crumbs=None, schema=None, og_
     </div>
     <div class="foot-bottom">
       <span>© {year} Datalink · Αρ. ΓΕΜΗ {GEMI}</span>
-      <span>Χωρίς cookies και χωρίς διαφημιστικά scripts.</span>
+      <span>{foot_note}</span>
     </div>
   </div>
 </footer>
@@ -1037,10 +1065,26 @@ st.className='form-status ok';st.textContent='Άνοιξε το πρόγραμμ
 )
 
 # PRIVACY ------------------------------------------------------------------------
-STATS_SENTENCE = "" if ANALYTICS_ON else " Δεν έχει ούτε άλλα εργαλεία μέτρησης επισκεψιμότητας."
+STATS_SENTENCE = "" if (ANALYTICS_ON or GA_ON) else " Δεν έχει ούτε άλλα εργαλεία μέτρησης επισκεψιμότητας."
+PRIVACY_LEAD = ("Σύντομα και καθαρά: τι μετράμε, με ποια εργαλεία και τι επιλέγετε εσείς." if GA_ON else "Σύντομα και καθαρά: αυτό το site δεν σας παρακολουθεί.")
+if GA_ON:
+    COOKIES_SECTION = ('<h2 id="cookies">Cookies</h2>\n<p>Το site βάζει cookies μόνο αν τα αποδεχτείτε. Χωρίς την άδειά σας δεν φορτώνει καν το Google Analytics. '
+        'Δεν έχει Facebook Pixel ή διαφημίσεις. Οι γραμματοσειρές και τα εικονίδια φορτώνουν από το ίδιο το site.</p>\n'
+        '<div class="table-wrap"><table class="small"><thead><tr><th>Όνομα</th><th>Ποιος</th><th>Σκοπός</th><th>Διάρκεια</th></tr></thead><tbody>'
+        '<tr><td><code>_ga</code>, <code>_ga_*</code></td><td>Google Analytics</td><td>Μέτρηση επισκέψεων, μόνο αν πατήσετε «Αποδοχή»</td><td>έως 2 χρόνια</td></tr>'
+        '<tr><td><code>dl-consent</code> (αποθήκευση στον browser, όχι cookie)</td><td>Datalink</td><td>Θυμάται την επιλογή σας, για να μη σας ξαναρωτάμε</td><td>μέχρι να την αλλάξετε</td></tr>'
+        '</tbody></table></div>\n'
+        '<p>Το Google Analytics καταγράφει ποιες σελίδες ανοίγετε, από πού ήρθατε, τη συσκευή και την κατά προσέγγιση περιοχή σας. Τα δεδομένα τα επεξεργάζεται η Google '
+        '(<a href="https://policies.google.com/privacy" rel="noopener">πολιτική απορρήτου Google</a>) και μπορεί να μεταφερθούν εκτός ΕΕ, με τις εγγυήσεις του EU-US Data Privacy Framework. '
+        'Δεν χρησιμοποιούμε τα δεδομένα για διαφημίσεις.</p>\n'
+        '<p><button type="button" class="btn btn-ghost btn-sm" data-cc-open>Αλλαγή ρυθμίσεων cookies</button> Αν ανακαλέσετε τη συγκατάθεση, σβήνουμε τα cookies του Google Analytics.</p>\n')
+else:
+    COOKIES_SECTION = ('<h2 id="cookies">Cookies</h2>\n<p>Το site δεν βάζει cookies και δεν αποθηκεύει τίποτα στη συσκευή σας. Δεν έχει Google Analytics, Facebook Pixel ή διαφημίσεις.' + STATS_SENTENCE +
+        " Οι γραμματοσειρές και τα εικονίδια φορτώνουν από το ίδιο το site, όχι από Google ή άλλες υπηρεσίες. Γι' αυτό δεν εμφανίζουμε μήνυμα για cookies.</p>\n")
 STATS_SECTION = ("<h2>Μέτρηση επισκεψιμότητας</h2>\n<p>Για να ξέρουμε ποιες σελίδες διαβάζονται, χρησιμοποιούμε το Cloudflare Web Analytics. "
     "Μετράει συνολικά τις επισκέψεις (σελίδα, χώρα, τύπος συσκευής, από πού ήρθατε) χωρίς cookies και χωρίς να σας αναγνωρίζει ή να σας ακολουθεί σε άλλα sites. "
-    "Δείτε την <a href=\"https://www.cloudflare.com/privacypolicy/\" rel=\"noopener\">πολιτική απορρήτου της Cloudflare</a>.</p>\n") if ANALYTICS_ON else ""
+    "Δείτε την <a href=\"https://www.cloudflare.com/privacypolicy/\" rel=\"noopener\">πολιτική απορρήτου της Cloudflare</a>."
+    + (" Το Google Analytics, που βάζει cookies, λειτουργεί μόνο αν το αποδεχτείτε (δείτε παραπάνω)." if GA_ON else "") + "</p>\n") if ANALYTICS_ON else ""
 pages["aporrito/"] = dict(
     title="Πολιτική απορρήτου και cookies | Datalink",
     desc="Πολιτική απορρήτου της Datalink: το site δεν χρησιμοποιεί cookies, η φόρμα ανοίγει το δικό σας email και τα στοιχεία σας χρησιμοποιούνται μόνο για να σας απαντήσουμε.",
@@ -1048,14 +1092,12 @@ pages["aporrito/"] = dict(
     body=f'''
 <div class="page-hero"><div class="wrap">{{{{CRUMBS}}}}
 <h1>Πολιτική απορρήτου και cookies</h1>
-<p class="lead">Σύντομα και καθαρά: αυτό το site δεν σας παρακολουθεί.</p>
+<p class="lead">{PRIVACY_LEAD}</p>
 </div></div>
 <section><div class="wrap prose">
 <h2>Ποιος είναι υπεύθυνος</h2>
 <p>Υπεύθυνη για τα στοιχεία που μας στέλνετε είναι η Datalink, {ADDRESS}, ΓΕΜΗ {GEMI}. Για κάθε θέμα απορρήτου γράψτε στο <a href="mailto:{EMAIL}">{EMAIL}</a> ή καλέστε στο <a href="tel:{PHONE_TEL}">{PHONE_DISPLAY}</a>.</p>
-<h2>Cookies</h2>
-<p>Το site δεν βάζει cookies και δεν αποθηκεύει τίποτα στη συσκευή σας. Δεν έχει Google Analytics, Facebook Pixel ή διαφημίσεις.{STATS_SENTENCE} Οι γραμματοσειρές και τα εικονίδια φορτώνουν από το ίδιο το site, όχι από Google ή άλλες υπηρεσίες. Γι' αυτό δεν εμφανίζουμε μήνυμα για cookies.</p>
-{STATS_SECTION}<h2>Φόρμα επικοινωνίας</h2>
+{COOKIES_SECTION}{STATS_SECTION}<h2>Φόρμα επικοινωνίας</h2>
 <p>Η φόρμα δεν στέλνει τίποτα σε server. Όταν πατάτε «Αποστολή», ανοίγει το δικό σας πρόγραμμα email με το μήνυμα έτοιμο, και το στέλνετε εσείς. Μέχρι να το στείλετε, τα στοιχεία δεν φεύγουν από τη συσκευή σας.</p>
 <h2>Τι κάνουμε με τα στοιχεία σας</h2>
 <p>Όταν μας στέλνετε email ή μας καλείτε, χρησιμοποιούμε το όνομα, την εταιρεία, το email, το τηλέφωνο και το μήνυμά σας μόνο για να σας απαντήσουμε και, αν συνεργαστούμε, για την υποστήριξή σας. Δεν τα πουλάμε και δεν τα δίνουμε σε τρίτους για διαφήμιση. Τα κρατάμε όσο χρειάζεται για αυτόν τον σκοπό ή όσο ορίζει ο νόμος.</p>

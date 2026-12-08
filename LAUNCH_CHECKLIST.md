@@ -9,6 +9,7 @@
 - [ ] Πλήρες backup του παλιού WordPress (αρχεία και βάση).
 - [ ] Λίστα όλων των URL του παλιού site από το sitemap του (για τον έλεγχο των redirects).
 - [ ] Cloudflare Web Analytics (δωρεάν, χωρίς cookies): dash.cloudflare.com → Web Analytics → Add a site → `datalink.com.gr` → αντιγραφή του token στο `CF_ANALYTICS_TOKEN`. Δεν χρειάζεται να αλλάξει το DNS. Το script μπαίνει μόνο όταν `PREVIEW = False`, και η πολιτική απορρήτου προσθέτει μόνη της την παράγραφο για τη μέτρηση.
+- [ ] Google Analytics 4: analytics.google.com → Admin → Create property «Datalink» → Web stream `https://datalink.com.gr` → αντιγραφή του Measurement ID (`G-...`) στο `GA4_ID`. Με το ID εμφανίζεται αυτόματα η μπάρα cookies (Αποδοχή / Απόρριψη), το link «Ρυθμίσεις cookies» στο footer και ο πίνακας cookies στην πολιτική απορρήτου. Στο GA: Admin → Data settings → Data retention όπως θέλετε, και απενεργοποίηση του Google Signals (δεν χρειάζεται).
 - [ ] Google Search Console → Add property → «URL prefix» `https://datalink.com.gr/` → μέθοδος «HTML tag»: ο κωδικός του `content="..."` στο `GOOGLE_SITE_VERIFICATION`. (Εναλλακτικά «Domain» με εγγραφή TXT στο DNS.)
 - [ ] Bing Webmaster Tools (τροφοδοτεί και το ChatGPT search / Copilot): εισαγωγή από το Search Console, ή meta tag στο `BING_SITE_VERIFICATION`.
 
@@ -46,6 +47,7 @@
 
 - [ ] Google Search Console: «Verify» και υποβολή του νέου `sitemap.xml`. Το ίδιο στο Bing Webmaster Tools.
 - [ ] Cloudflare Web Analytics: την επόμενη μέρα εμφανίζονται επισκέψεις.
+- [ ] Google Analytics: Αποδοχή στη μπάρα και έλεγχος στο Realtime ότι μετράει. Μετά «Ρυθμίσεις cookies» → Απόρριψη: σβήνουν τα cookies `_ga`.
 - [ ] Αίτημα αφαίρεσης για τις παλιές spam σελίδες (καζίνο, forex κ.λπ.), το demo κατάστημα `/shop/` και τις δοκιμαστικές σελίδες.
 - [ ] Ενημέρωση του Google Business Profile (ωράριο, site).
 - [ ] Κλείσιμο του παλιού WordPress αφού όλα δουλεύουν.

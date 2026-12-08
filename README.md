@@ -40,7 +40,7 @@ python3 tools/build.py
 
 Μία ρύθμιση: `PREVIEW = False` στο `tools/build.py`. Όλα τα βήματα στο [LAUNCH_CHECKLIST.md](LAUNCH_CHECKLIST.md).
 
-Επισκεψιμότητα: Cloudflare Web Analytics, χωρίς cookies (`CF_ANALYTICS_TOKEN`). Επαλήθευση Search Console / Bing: `GOOGLE_SITE_VERIFICATION`, `BING_SITE_VERIFICATION`. Όλα μπαίνουν μόνο με `PREVIEW = False`.
+Επισκεψιμότητα: Cloudflare Web Analytics, χωρίς cookies (`CF_ANALYTICS_TOKEN`), και Google Analytics 4 μόνο μετά από «Αποδοχή» στη μπάρα cookies (`GA4_ID`, Consent Mode v2). Επαλήθευση Search Console / Bing: `GOOGLE_SITE_VERIFICATION`, `BING_SITE_VERIFICATION`. Όλα μπαίνουν μόνο με `PREVIEW = False`.
 
 ## Περιεχόμενο που προσθέτετε εσείς
 

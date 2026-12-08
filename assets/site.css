@@ -297,3 +297,15 @@ form.f{display:grid;gap:14px;background:#fff;border:1px solid var(--line);border
 .quote figcaption span{color:var(--muted)}
 .team-photo{margin:0 0 44px;border-radius:20px;overflow:hidden;border:1px solid var(--line)}
 .team-photo img{width:100%;height:auto}
+/* Cookies (μόνο όταν υπάρχει GA4_ID) */
+.cc{position:fixed;left:16px;right:16px;bottom:16px;z-index:70;max-width:720px;margin:0 auto;background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 12px 40px rgba(13,35,41,.18);padding:16px 18px;display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center}
+.cc[hidden]{display:none}
+.cc p{margin:0;flex:1 1 320px;font-size:.92rem;color:var(--text)}
+.cc-btns{display:flex;gap:10px}
+.cc-btns .btn{min-width:120px}
+@media (max-width:767px){.cc{bottom:calc(76px + env(safe-area-inset-bottom));left:10px;right:10px}.cc-btns{width:100%}.cc-btns .btn{flex:1}}
+.linkbtn{background:none;border:0;padding:0;font:inherit;color:inherit;text-decoration:underline;text-underline-offset:.18em;cursor:pointer}
+.table-wrap{overflow-x:auto;margin:0 0 1.2em}
+.table-wrap table{border-collapse:collapse;width:100%;min-width:520px}
+.table-wrap th,.table-wrap td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+.table-wrap th{color:var(--ink);font-weight:700}
