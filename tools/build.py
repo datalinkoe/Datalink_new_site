@@ -180,6 +180,7 @@ def org_schema():
 #   color:  χρώμα της γραμμής του browser στο κινητό
 THEMES = [
     dict(id="corp", el="Εταιρικό", en="Corporate", layout="page", color="#0f2340"),   # προεπιλογή (πρώτο)
+    dict(id="modern", el="Μοντέρνο", en="Modern", layout="page", color="#1b4fb8"),
     dict(id="tech", el="Τεχνολογικό", en="Tech", layout="tabs", color="#0a1118"),
     dict(id="simple", el="Κλασικό", en="Classic", layout="page", color="#ffffff"),
 ]
