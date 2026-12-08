@@ -109,7 +109,9 @@ section{padding:clamp(56px,6vw,96px) 0}
 /* Cards */
 .grid{display:grid;gap:18px}
 .g2{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
-@media (max-width:1000px){.g4{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:1200px){.g4{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:1000px){.g3{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:900px){.g4{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:640px){.g2,.g3,.g4{grid-template-columns:1fr}}
 .card{position:relative;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:24px;display:flex;flex-direction:column;gap:8px;transition:border-color .15s,box-shadow .15s,transform .15s}
 .card h3{margin:6px 0 2px}
@@ -262,7 +264,7 @@ form.f{display:grid;gap:14px;background:#fff;border:1px solid var(--line);border
 
 /* Mobile call bar */
 .callbar{display:none}
-@media (max-width:720px){
+@media (max-width:767px){
   .callbar{display:grid;grid-template-columns:1fr 1fr;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:60;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-top:1px solid var(--line)}
   .callbar .btn{min-height:46px;padding:10px}
   body{padding-bottom:70px}

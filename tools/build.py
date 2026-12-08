@@ -520,7 +520,7 @@ pages["luseis/"] = dict(
 <h1>Λύσεις μηχανογράφησης γύρω από το SoftOne</h1>
 <p class="lead">Ένα ERP στο κέντρο, και γύρω του ό,τι χρειάζεται η επιχείρηση: πελάτες, cloud, ΑΑΔΕ, ηλεκτρονικό κατάστημα, ταμεία, κινητό και αναφορές.</p>
 </div></div>
-<section><div class="wrap"><div class="grid g3">{sol_cards()}</div></div></section>
+<section><div class="wrap"><div class="grid g4">{sol_cards()}</div></div></section>
 <section class="bg-sand"><div class="wrap two-col">
 <div class="prose">
 <h2>Τι κάνει η Datalink σε κάθε λύση</h2>
