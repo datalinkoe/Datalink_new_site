@@ -28,6 +28,10 @@ EMAIL = "info@datalink.com.gr"
 ADDRESS = "Κουρτίου 11-15, Γαλάτσι"
 MAPS = "https://www.google.com/maps/search/?api=1&query=" + "%CE%9A%CE%BF%CF%85%CF%81%CF%84%CE%AF%CE%BF%CF%85+11-15+%CE%93%CE%B1%CE%BB%CE%AC%CF%84%CF%83%CE%B9"
 GEMI = "0009322001000"
+# Ωράριο: αλλάζει μόνο εδώ (κείμενο για τις σελίδες, και η ίδια πληροφορία για το Google)
+HOURS = "Δευτέρα έως Παρασκευή, 09:00–17:00"
+HOURS_DAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"]
+HOURS_OPEN, HOURS_CLOSE = "09:00", "17:00"
 SOCIAL = {
     "LinkedIn": "https://www.linkedin.com/company/datalink-oe",
     "Facebook": "https://www.facebook.com/DataLink-1638858983042199",
@@ -104,7 +108,7 @@ NAV = [
 
 def org_schema():
     return {
-        "@type": ["Organization", "ProfessionalService"],
+        "@type": ["Organization", "LocalBusiness", "ProfessionalService"],
         "@id": FINAL_URL + "/#org",
         "name": "Datalink",
         "alternateName": "DataLink",
@@ -115,6 +119,8 @@ def org_schema():
         "foundingDate": "2002-05",
         "telephone": PHONE_TEL,
         "email": EMAIL,
+        "openingHours": "Mo-Fr " + HOURS_OPEN + "-" + HOURS_CLOSE,
+        "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": HOURS_DAYS, "opens": HOURS_OPEN, "closes": HOURS_CLOSE}],
         "address": {"@type": "PostalAddress", "streetAddress": "Κουρτίου 11-15", "addressLocality": "Γαλάτσι", "addressRegion": "Αττική", "addressCountry": "GR"},
         "areaServed": {"@type": "Country", "name": "Ελλάδα"},
         "knowsAbout": ["SoftOne", "Soft1 ERP", "ERP", "CRM", "Cloud ERP", "Microsoft Azure", "myDATA", "Ηλεκτρονική τιμολόγηση", "Business Intelligence", "WooCommerce", "B2B", "Μηχανογράφηση επιχειρήσεων"],
@@ -239,7 +245,7 @@ def page(path, title, desc, body, *, h1_hero=None, crumbs=None, schema=None, og_
           <li><a href="tel:{PHONE_TEL}">{PHONE_DISPLAY}</a></li>
           <li><a href="mailto:{EMAIL}">{EMAIL}</a></li>
           <li><a href="{MAPS}" rel="noopener">{ADDRESS}</a></li>
-          <li>Δευτέρα έως Παρασκευή</li>
+          <li>{HOURS}</li>
         </ul>
       </div>
     </div>
@@ -873,7 +879,7 @@ pages["ypostiriksi/"] = dict(
 <li><a href="https://demo.oncloud.gr/s360/touch/" rel="noopener">S360 Touch Report demo</a></li>
 <li><a href="{MARS_WIKI}manual/index.html" rel="noopener">Οδηγίες MARS</a></li>
 </ul></div>
-<div class="box"><h3>Ώρες</h3><p class="small" style="margin:0">Δευτέρα έως Παρασκευή.</p></div>
+<div class="box"><h3>Ώρες</h3><p class="small" style="margin:0">{HOURS}</p></div>
 </aside>
 </div></section>
 ''',
@@ -940,7 +946,7 @@ pages["epikoinonia/"] = dict(
 <li><div class="card-ico">{ico("phone")}</div><div><b>Τηλέφωνο</b><a href="tel:{PHONE_TEL}">{PHONE_DISPLAY}</a></div></li>
 <li><div class="card-ico">{ico("mail")}</div><div><b>Email</b><a href="mailto:{EMAIL}">{EMAIL}</a></div></li>
 <li><div class="card-ico">{ico("map-pin")}</div><div><b>Διεύθυνση</b><span>{ADDRESS}, Αθήνα</span><br><a class="small" href="{MAPS}" rel="noopener">Άνοιγμα στον χάρτη {ico("external-link")}</a></div></li>
-<li><div class="card-ico">{ico("clock")}</div><div><b>Ώρες</b><span>Δευτέρα έως Παρασκευή</span></div></li>
+<li><div class="card-ico">{ico("clock")}</div><div><b>Ώρες</b><span>{HOURS}</span></div></li>
 <li><div class="card-ico o">{ico("chart-column")}</div><div><b>MARS</b><a href="mailto:mars@datalink.com.gr">mars@datalink.com.gr</a></div></li>
 </ul>
 </div>
@@ -1075,6 +1081,7 @@ def main():
 - Διεύθυνση: Κουρτίου 11-15, Γαλάτσι, Αττική
 - Τηλέφωνο: {PHONE_DISPLAY} ({PHONE_TEL})
 - Email: {EMAIL}
+- Ωράριο: {HOURS}
 - Αρ. ΓΕΜΗ: {GEMI}
 - Site: {FINAL_URL}
 - MARS Wiki: {MARS_WIKI}
