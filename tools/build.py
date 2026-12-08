@@ -250,6 +250,22 @@ def look_html(lang):
             f'<fieldset><legend>{lbl[2]}</legend>{de}</fieldset>{se}<p class="look-note">{lbl[3]}</p></div></details>'), greet
 
 
+# Σημαίες για την αλλαγή γλώσσας (inline SVG: τα emoji σημαίας δεν φαίνονται στα Windows)
+FLAGS = {
+    "el": '<svg class="flag" viewBox="0 0 27 18" width="21" height="14" preserveAspectRatio="xMidYMid slice" focusable="false">'
+          '<rect width="27" height="18" fill="#0d5eaf"/>'
+          '<path d="M0 3h27M0 7h27M0 11h27M0 15h27" stroke="#fff" stroke-width="2"/>'
+          '<rect width="10" height="10" fill="#0d5eaf"/>'
+          '<path d="M5 0v10M0 5h10" stroke="#fff" stroke-width="2"/></svg>',
+    "en": '<svg class="flag" viewBox="0 0 60 30" width="21" height="14" preserveAspectRatio="xMidYMid slice" focusable="false">'
+          '<clipPath id="fl-uk-t"><path d="M30 15h30v15zv15H0zH0V0zV0h30z"/></clipPath>'
+          '<rect width="60" height="30" fill="#012169"/>'
+          '<path d="M0 0l60 30m0-30L0 30" stroke="#fff" stroke-width="6"/>'
+          '<path d="M0 0l60 30m0-30L0 30" clip-path="url(#fl-uk-t)" stroke="#c8102e" stroke-width="4"/>'
+          '<path d="M30 0v30M0 15h60" stroke="#fff" stroke-width="10"/>'
+          '<path d="M30 0v30M0 15h60" stroke="#c8102e" stroke-width="6"/></svg>',
+}
+
 def page(path, title, desc, body, *, h1_hero=None, crumbs=None, schema=None, og_type="website", article_meta=None):
     lang = "en" if path.startswith("en/") else "el"
     T = UI[lang]
@@ -268,7 +284,7 @@ def page(path, title, desc, body, *, h1_hero=None, crumbs=None, schema=None, og_
     )
     # διακόπτης γλώσσας και hreflang
     other = (EL_MAP.get(path, "") if lang == "en" else EN_MAP.get(path, "en/"))
-    switch_html = f'<a class="lang-switch" href="{u(other)}" hreflang="{T["switch_lang"]}" lang="{T["switch_lang"]}" title="{T["switch_label"]}"><span aria-hidden="true">{T["switch_short"]}</span><span class="sr-only">{T["switch_label"]}</span></a>'
+    switch_html = f'<a class="lang-switch" href="{u(other)}" hreflang="{T["switch_lang"]}" lang="{T["switch_lang"]}" title="{T["switch_label"]}"><span aria-hidden="true">{FLAGS[T["switch_lang"]]}{T["switch_short"]}</span><span class="sr-only">{T["switch_label"]}</span></a>'
     pair = (EL_MAP.get(path), path) if lang == "en" else (path, EN_MAP.get(path))
     hreflang = ""
     if pair[0] is not None and pair[1] is not None:

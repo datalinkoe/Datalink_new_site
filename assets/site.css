@@ -326,6 +326,7 @@ form.f{display:grid;gap:14px;background:var(--surface);border:1px solid var(--li
 .table-wrap th{color:var(--ink);font-weight:700}
 /* Διακόπτης γλώσσας */
 .lang-switch{font-weight:700;font-size:.85rem;color:var(--ink-2);text-decoration:none;border:1px solid var(--line);border-radius:8px;padding:6px 9px;margin-left:8px;line-height:1}
+.lang-switch>span[aria-hidden]{display:inline-flex;align-items:center;gap:6px}.lang-switch .flag{display:block;width:21px;height:14px;border-radius:2px;box-shadow:0 0 0 1px rgba(0,0,0,.15);flex:none}
 .lang-switch:hover{background:var(--sand);color:var(--ink)}
 @media (max-width:1020px){.lang-switch{margin-left:auto;margin-right:10px;padding:10px 11px}.lang-switch+.header-cta+.burger,.lang-switch~.burger{margin-left:0}}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
