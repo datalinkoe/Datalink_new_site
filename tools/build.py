@@ -1,0 +1,1079 @@
+#!/usr/bin/env python3
+"""Χτίζει το στατικό site της Datalink.
+
+Τρέξιμο:  python3 tools/build.py
+Γράφει τα HTML, sitemap.xml, robots.txt και llms.txt στη ρίζα του repo.
+
+Πριν το site πάει στο datalink.com.gr:
+  PREVIEW = False   (βγάζει το noindex και τη μπάρα προεπισκόπησης)
+  SITE_URL = "https://datalink.com.gr"
+  και πρόσθεσε αρχείο CNAME με το domain.
+"""
+import json, os, html, datetime, pathlib, re
+
+PREVIEW = True
+SITE_URL = "https://datalinkoe.github.io/Datalink_new_site"
+FINAL_URL = "https://datalink.com.gr"
+MARS_WIKI = "https://mars-wiki.datalink.com.gr/"
+TODAY = datetime.date.today().isoformat()
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+ICONS = json.loads((ROOT / "tools" / "icons.json").read_text(encoding="utf-8"))
+
+PHONE_DISPLAY = "210 213 6377"
+PHONE_TEL = "+302102136377"
+EMAIL = "info@datalink.com.gr"
+ADDRESS = "Κουρτίου 11-15, Γαλάτσι"
+MAPS = "https://www.google.com/maps/search/?api=1&query=" + "%CE%9A%CE%BF%CF%85%CF%81%CF%84%CE%AF%CE%BF%CF%85+11-15+%CE%93%CE%B1%CE%BB%CE%AC%CF%84%CF%83%CE%B9"
+GEMI = "0009322001000"
+SOCIAL = {
+    "LinkedIn": "https://www.linkedin.com/company/datalink-oe",
+    "Facebook": "https://www.facebook.com/DataLink-1638858983042199",
+    "YouTube": "https://www.youtube.com/channel/UC_vsM9tHXE74BGXLa-86OfQ",
+}
+
+
+def ico(name, cls="ico"):
+    return f'<svg class="{cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{ICONS[name]}</svg>'
+
+
+def esc(s):
+    return html.escape(s, quote=True)
+
+
+# ---------------------------------------------------------------- content
+SOLUTIONS = [
+    # slug, icon, title, short, card text
+    ("erp", "layers", "ERP SoftOne", "Εμπορική διαχείριση, λογιστική και μισθοδοσία σε ένα σύστημα.",
+     "Εμπορική και οικονομική διαχείριση, αποθήκη, παραγωγή, λογιστική και μισθοδοσία στο Soft1 ERP."),
+    ("crm", "users", "CRM", "Πελάτες, ευκαιρίες, προσφορές και ενέργειες σε ένα σημείο.",
+     "Επαφές, ενέργειες πωλήσεων, προσφορές, υπενθυμίσεις και σύνδεση με το τηλεφωνικό κέντρο."),
+    ("cloud", "cloud", "Cloud ERP", "Το Soft1 Cloud ERP σε Microsoft Azure, χωρίς δικό σας server.",
+     "Το Soft1 Cloud ERP τρέχει στα data centers της Microsoft. Δουλεύετε από παντού, χωρίς server στο γραφείο."),
+    ("mydata-ilektroniki-timologisi", "file-check", "myDATA & ηλεκτρονική τιμολόγηση", "Σύνδεση με την ΑΑΔΕ και ηλεκτρονικά τιμολόγια.",
+     "Διαβίβαση στο myDATA με το ECOS myDATA της SoftOne και υπηρεσία ηλεκτρονικής τιμολόγησης."),
+    ("mars", "chart-column", "MARS: αναφορές για SoftOne", "Το δικό μας σύστημα αναφορών, πάνω στα δεδομένα του SoftOne.",
+     "Το σύστημα αναφορών που φτιάξαμε εμείς. Φέτος δίπλα στο πέρυσι, drill-down, Excel, PDF και AI Assistant."),
+    ("eshop-b2b", "shopping-cart", "E-shop & B2B", "Σύνδεση e-shop με το SoftOne και B2B για χονδρική.",
+     "Γέφυρα WooCommerce με Soft1 για απόθεμα, παραγγελίες και πελάτες, και B2B καταστήματα για χονδρική."),
+    ("lianiki", "store", "Λιανική & ταμεία", "Ταμεία, καταστήματα και κεντρικό, συγχρονισμένα με το ERP.",
+     "Ταμεία που μιλούν με το Soft1 ERP, ανταλλαγή δεδομένων μεταξύ καταστημάτων και κάρτα πελάτη."),
+    ("web-mobile", "monitor-smartphone", "Web & mobile εφαρμογές", "Πρόσβαση στο Soft1 από browser, κινητό και tablet.",
+     "Web και mobile εφαρμογές για όσους δουλεύουν εκτός γραφείου, και κατασκευή ιστοσελίδων."),
+]
+SOL = {s[0]: s for s in SOLUTIONS}
+
+INDUSTRIES = [
+    ("viomihania", "factory", "Βιομηχανία & φαρμακοβιομηχανία"),
+    ("trofima", "croissant", "Τρόφιμα, κρέατα, αρτοποιεία & ζαχαροπλαστεία"),
+    ("lianiki", "shopping-basket", "Λιανική, supermarket & βιβλιοπωλεία"),
+    ("service", "wrench", "Service, ανταλλακτικά & συντήρηση εγκαταστάσεων"),
+]
+
+FAQ_HOME = [
+    ("Τι κάνει η Datalink;",
+     "Η Datalink είναι εταιρεία μηχανογράφησης επιχειρήσεων στην Αθήνα (Γαλάτσι), ενεργή από το 2002. Εγκαθιστά, παραμετροποιεί και υποστηρίζει το ERP της SoftOne (Soft1) και τις εφαρμογές γύρω του: CRM, cloud, myDATA και ηλεκτρονική τιμολόγηση, e-shop και B2B, λιανική. Έχει φτιάξει και το δικό της σύστημα αναφορών για SoftOne, το MARS."),
+    ("Με ποιο ERP δουλεύετε;",
+     "Με το ERP της SoftOne (Soft1). Η Datalink είναι συνεργάτης της SoftOne από το 2005 και ήταν από τους πρώτους της συνεργάτες."),
+    ("Μπορώ να έχω το ERP στο cloud;",
+     "Ναι. Το Soft1 Cloud ERP τρέχει στα data centers της Microsoft (Azure), οπότε δεν χρειάζεστε δικό σας server και δουλεύετε από οπουδήποτε με σύνδεση στο internet."),
+    ("Βοηθάτε με το myDATA και την ηλεκτρονική τιμολόγηση;",
+     "Ναι. Συνδέουμε την επιχείρησή σας με την ΑΑΔΕ μέσω των υπηρεσιών της SoftOne (ECOS myDATA και ηλεκτρονική τιμολόγηση) και ρυθμίζουμε το ERP ώστε τα παραστατικά να διαβιβάζονται σωστά."),
+    ("Τι είναι το MARS;",
+     "Το MARS (My Advanced Reporting System) είναι σύστημα αναφορών για το SoftOne που ανέπτυξε η Datalink. Φτιάχνετε και αλλάζετε μόνοι σας αναφορές, βλέπετε φέτος δίπλα στο πέρυσι, κάνετε drill-down και βγάζετε Excel ή PDF, από τον browser."),
+    ("Πώς γίνεται η υποστήριξη;",
+     "Με τηλέφωνο και με απομακρυσμένη σύνδεση (AnyDesk ή TeamViewer). Ο τεχνικός λύνει το πρόβλημα χωρίς να χρειάζεται επίσκεψη στο γραφείο σας."),
+    ("Είστε πιστοποιημένοι;",
+     "Ναι. Η Datalink έχει σύστημα διαχείρισης ποιότητας ISO 9001:2015, πιστοποιημένο από την TÜV Hellas, για εγκατάσταση, παραμετροποίηση και υποστήριξη συστημάτων μηχανογράφησης."),
+]
+
+
+# ---------------------------------------------------------------- layout
+NAV = [
+    ("", "Αρχική"),
+    ("luseis/", "Λύσεις"),
+    ("kladoi/", "Κλάδοι"),
+    ("mars/", "MARS"),
+    ("ypostiriksi/", "Υποστήριξη"),
+    ("etaireia/", "Η εταιρεία"),
+    ("epikoinonia/", "Επικοινωνία"),
+]
+
+
+def org_schema():
+    return {
+        "@type": ["Organization", "ProfessionalService"],
+        "@id": FINAL_URL + "/#org",
+        "name": "Datalink",
+        "alternateName": "DataLink",
+        "url": FINAL_URL + "/",
+        "logo": SITE_URL + "/assets/datalink-logo.png",
+        "image": SITE_URL + "/assets/og-image.png",
+        "description": "Μηχανογράφηση επιχειρήσεων από το 2002. Εγκατάσταση, παραμετροποίηση και υποστήριξη SoftOne ERP, CRM, Cloud, myDATA, e-shop/B2B, και το σύστημα αναφορών MARS.",
+        "foundingDate": "2002-05",
+        "telephone": PHONE_TEL,
+        "email": EMAIL,
+        "address": {"@type": "PostalAddress", "streetAddress": "Κουρτίου 11-15", "addressLocality": "Γαλάτσι", "addressRegion": "Αττική", "addressCountry": "GR"},
+        "areaServed": {"@type": "Country", "name": "Ελλάδα"},
+        "knowsAbout": ["SoftOne", "Soft1 ERP", "ERP", "CRM", "Cloud ERP", "Microsoft Azure", "myDATA", "Ηλεκτρονική τιμολόγηση", "Business Intelligence", "WooCommerce", "B2B", "Μηχανογράφηση επιχειρήσεων"],
+        "award": "Excellence in Customer Service, SoftOne, 2017",
+        "hasCredential": {"@type": "EducationalOccupationalCredential", "credentialCategory": "certification", "name": "ISO 9001:2015", "recognizedBy": {"@type": "Organization", "name": "TÜV Hellas"}},
+        "identifier": {"@type": "PropertyValue", "propertyID": "ΓΕΜΗ", "value": GEMI},
+        "sameAs": list(SOCIAL.values()),
+        "owns": {"@id": "https://mars-wiki.datalink.com.gr/#mars"},
+    }
+
+
+def page(path, title, desc, body, *, h1_hero=None, crumbs=None, schema=None, og_type="website"):
+    """path: '' for home, 'luseis/erp/' etc."""
+    depth = path.count("/")
+    pre = "../" * depth if depth else ""
+    canon = SITE_URL + "/" + path
+
+    def u(p):
+        return (pre + p) or "./"
+
+    nav_html = "".join(
+        f'<a href="{u(p)}"{" aria-current=\"page\"" if (p == path or (p and path.startswith(p))) else ""}>{esc(t)}</a>'
+        for p, t in NAV[1:]
+    )
+    graph = [org_schema(), {
+        "@type": "WebSite", "@id": FINAL_URL + "/#site", "url": FINAL_URL + "/", "name": "Datalink", "inLanguage": "el", "publisher": {"@id": FINAL_URL + "/#org"}
+    }, {
+        "@type": "WebPage", "@id": canon + "#page", "url": canon, "name": title, "description": desc, "inLanguage": "el",
+        "isPartOf": {"@id": FINAL_URL + "/#site"}, "about": {"@id": FINAL_URL + "/#org"}, "dateModified": TODAY,
+    }]
+    if crumbs:
+        items = [{"@type": "ListItem", "position": 1, "name": "Αρχική", "item": SITE_URL + "/"}]
+        for i, (p, t) in enumerate(crumbs, start=2):
+            items.append({"@type": "ListItem", "position": i, "name": t, "item": SITE_URL + "/" + p})
+        graph.append({"@type": "BreadcrumbList", "itemListElement": items})
+    if schema:
+        graph.extend(schema)
+    ld = json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False, separators=(",", ":"))
+
+    crumbs_html = ""
+    if crumbs:
+        lis = f'<li><a href="{u("")}">Αρχική</a></li>' + "".join(
+            (f'<li><a href="{u(p)}">{esc(t)}</a></li>' if i < len(crumbs) - 1 else f'<li aria-current="page">{esc(t)}</li>')
+            for i, (p, t) in enumerate(crumbs))
+        crumbs_html = f'<nav class="crumbs" aria-label="Διαδρομή"><ol>{lis}</ol></nav>'
+
+    body = body.replace("{{ROOT}}", pre).replace("{{CRUMBS}}", crumbs_html)
+    robots = "noindex, follow" if PREVIEW else "index, follow, max-image-preview:large"
+    banner = ('<div class="preview-banner">Προεπισκόπηση του νέου site της Datalink. Το επίσημο site παραμένει το '
+              '<a href="https://datalink.com.gr" style="color:inherit">datalink.com.gr</a>.</div>') if PREVIEW else ""
+    sol_links = "".join(f'<li><a href="{u("luseis/" + s[0] + "/")}">{esc(s[2])}</a></li>' for s in SOLUTIONS if s[0] != "mars")
+    year = datetime.date.today().year
+
+    return f'''<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{esc(title)}</title>
+<meta name="description" content="{esc(desc)}">
+<meta name="robots" content="{robots}">
+<link rel="canonical" href="{canon}">
+<meta name="theme-color" content="#0d2329">
+<meta property="og:type" content="{og_type}">
+<meta property="og:locale" content="el_GR">
+<meta property="og:site_name" content="Datalink">
+<meta property="og:title" content="{esc(title)}">
+<meta property="og:description" content="{esc(desc)}">
+<meta property="og:url" content="{canon}">
+<meta property="og:image" content="{SITE_URL}/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="{u("assets/favicon.svg")}" type="image/svg+xml">
+<link rel="icon" href="{u("assets/favicon-32.png")}" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="{u("assets/apple-touch-icon.png")}">
+<link rel="preload" href="{u("assets/fonts/inter-greek-wght-normal.woff2")}" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{u("assets/site.css")}">
+<script type="application/ld+json">{ld}</script>
+</head>
+<body>
+<a class="skip" href="#main">Μετάβαση στο περιεχόμενο</a>
+{banner}
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="{u("")}" aria-label="Datalink, αρχική σελίδα"><img src="{u("assets/datalink-logo.png")}" alt="Datalink" width="458" height="123"></a>
+    <nav class="nav" id="nav" aria-label="Κύριο μενού">{nav_html}</nav>
+    <div class="header-cta">
+      <a class="btn btn-primary btn-sm" href="tel:{PHONE_TEL}" aria-label="Καλέστε μας στο {PHONE_DISPLAY}">{ico("phone")}<span class="btn-call-text">{PHONE_DISPLAY}</span></a>
+    </div>
+    <button class="burger" type="button" aria-controls="nav" aria-expanded="false" aria-label="Άνοιγμα μενού">{ico("menu")}</button>
+  </div>
+</header>
+<main id="main">
+{body}
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="foot-logo" href="{u("")}"><img src="{u("assets/datalink-logo.png")}" alt="Datalink" width="458" height="123" loading="lazy"></a>
+        <p>Μηχανογράφηση επιχειρήσεων από το 2002. Συνεργάτης της SoftOne, με πιστοποίηση ISO 9001:2015.</p>
+        <div class="social">{"".join(f'<a href="{v}" rel="noopener">{k}</a>' for k, v in SOCIAL.items())}</div>
+      </div>
+      <div>
+        <h2>Λύσεις</h2>
+        <ul>{sol_links}<li><a href="{u("mars/")}">MARS</a></li></ul>
+      </div>
+      <div>
+        <h2>Datalink</h2>
+        <ul>
+          <li><a href="{u("etaireia/")}">Η εταιρεία</a></li>
+          <li><a href="{u("kladoi/")}">Κλάδοι</a></li>
+          <li><a href="{u("ypostiriksi/")}">Υποστήριξη</a></li>
+          <li><a href="{u("epikoinonia/")}">Επικοινωνία</a></li>
+          <li><a href="{u("aporrito/")}">Απόρρητο &amp; cookies</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Επικοινωνία</h2>
+        <ul>
+          <li><a href="tel:{PHONE_TEL}">{PHONE_DISPLAY}</a></li>
+          <li><a href="mailto:{EMAIL}">{EMAIL}</a></li>
+          <li><a href="{MAPS}" rel="noopener">{ADDRESS}</a></li>
+          <li>Δευτέρα έως Παρασκευή</li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© {year} Datalink · Αρ. ΓΕΜΗ {GEMI}</span>
+      <span>Χωρίς cookies και χωρίς διαφημιστικά scripts.</span>
+    </div>
+  </div>
+</footer>
+<div class="callbar" role="navigation" aria-label="Γρήγορη επικοινωνία">
+  <a class="btn btn-primary" href="tel:{PHONE_TEL}">{ico("phone")} Κλήση</a>
+  <a class="btn btn-dark" href="{u("epikoinonia/")}">{ico("mail")} Μήνυμα</a>
+</div>
+<script>
+(function(){{var b=document.querySelector('.burger'),n=document.getElementById('nav');if(!b)return;
+b.addEventListener('click',function(){{var o=document.body.classList.toggle('nav-open');b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'Κλείσιμο μενού':'Άνοιγμα μενού');}});
+n.addEventListener('click',function(e){{if(e.target.tagName==='A'){{document.body.classList.remove('nav-open');b.setAttribute('aria-expanded','false');}}}});
+document.addEventListener('keydown',function(e){{if(e.key==='Escape'){{document.body.classList.remove('nav-open');b.setAttribute('aria-expanded','false');}}}});}})();
+</script>
+</body>
+</html>
+'''
+
+
+def cta_band(title="Ας δούμε τι χρειάζεται η επιχείρησή σας",
+             text="Πείτε μας πώς δουλεύετε σήμερα. Θα σας δείξουμε στην πράξη τι αλλάζει με το SoftOne και το MARS."):
+    return f'''<section><div class="wrap"><div class="cta">
+<div><h2>{title}</h2><p>{text}</p></div>
+<div class="btn-row"><a class="btn btn-primary" href="tel:{PHONE_TEL}">{ico("phone")} {PHONE_DISPLAY}</a><a class="btn btn-light" href="{{{{ROOT}}}}epikoinonia/">Γράψτε μας {ico("arrow-right")}</a></div>
+</div></div></section>'''
+
+
+def faq_html(items):
+    return '<div class="faq">' + "".join(
+        f'<details><summary>{esc(q)}</summary><p>{esc(a)}</p></details>' for q, a in items) + "</div>"
+
+
+def faq_schema(items):
+    return {"@type": "FAQPage", "mainEntity": [
+        {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in items]}
+
+
+def sol_cards(exclude=None, root="{{ROOT}}"):
+    out = []
+    for slug, icon, title, short, text in SOLUTIONS:
+        if slug == exclude:
+            continue
+        href = f"{root}mars/" if slug == "mars" else f"{root}luseis/{slug}/"
+        feat = " feature" if slug == "mars" else ""
+        tag = '<span class="tag">Δικό μας προϊόν</span>' if slug == "mars" else ""
+        out.append(f'<a class="card{feat}" href="{href}"><div class="card-ico{" o" if slug == "mars" else ""}">{ico(icon)}</div>{tag}<h3>{esc(title)}</h3><p>{esc(text)}</p><span class="more">Περισσότερα {ico("arrow-right")}</span></a>')
+    return "".join(out)
+
+
+HERO_ART = '''<svg viewBox="0 0 460 400" role="img" aria-label="Δεδομένα που συνδέονται: το σύμβολο της Datalink πάνω σε οθόνη αναφορών">
+<defs>
+ <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#eef7f8"/></linearGradient>
+ <filter id="sh" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="14" stdDeviation="16" flood-color="#0d2329" flood-opacity=".14"/></filter>
+</defs>
+<g filter="url(#sh)">
+ <rect x="40" y="40" width="380" height="270" rx="18" fill="url(#g1)" stroke="#dfe7e8"/>
+ <rect x="40" y="40" width="380" height="40" rx="18" fill="#0d2329"/><rect x="40" y="62" width="380" height="18" fill="#0d2329"/>
+ <circle cx="64" cy="60" r="5" fill="#f39200"/><circle cx="82" cy="60" r="5" fill="#ffc21a"/><circle cx="100" cy="60" r="5" fill="#0a8f9c"/>
+ <rect x="66" y="104" width="120" height="10" rx="5" fill="#c9d4d6"/><rect x="66" y="122" width="80" height="8" rx="4" fill="#e3eaeb"/>
+ <g transform="translate(66 150)">
+  <rect x="0" y="80" width="22" height="50" rx="5" fill="#c9ebee"/><rect x="32" y="56" width="22" height="74" rx="5" fill="#0a8f9c"/>
+  <rect x="64" y="66" width="22" height="64" rx="5" fill="#c9ebee"/><rect x="96" y="30" width="22" height="100" rx="5" fill="#0a8f9c"/>
+  <rect x="128" y="46" width="22" height="84" rx="5" fill="#c9ebee"/><rect x="160" y="10" width="22" height="120" rx="5" fill="#f39200"/>
+  <path d="M11 70 L43 48 L75 58 L107 22 L139 36 L171 2" fill="none" stroke="#0d2329" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 6"/>
+ </g>
+ <rect x="276" y="104" width="118" height="54" rx="12" fill="#fff" stroke="#dfe7e8"/><rect x="290" y="118" width="54" height="8" rx="4" fill="#c9d4d6"/><rect x="290" y="134" width="84" height="12" rx="6" fill="#0a8f9c"/>
+ <rect x="276" y="170" width="118" height="54" rx="12" fill="#fff" stroke="#dfe7e8"/><rect x="290" y="184" width="54" height="8" rx="4" fill="#c9d4d6"/><rect x="290" y="200" width="64" height="12" rx="6" fill="#f39200"/>
+ <rect x="276" y="236" width="118" height="54" rx="12" fill="#fff" stroke="#dfe7e8"/><rect x="290" y="250" width="54" height="8" rx="4" fill="#c9d4d6"/><rect x="290" y="266" width="92" height="12" rx="6" fill="#0d2329"/>
+</g>
+<g transform="translate(0 286)">
+ <path d="M10 0 L58 0 L86 32 L58 64 L10 64 L38 32 Z" fill="#6b7577"/>
+ <path d="M62 0 L110 0 L138 32 L110 64 L62 64 L90 32 Z" fill="#0a8f9c"/>
+ <path d="M114 0 L162 0 L190 32 L162 64 L114 64 L142 32 Z" fill="#f39200"/>
+ <path d="M166 14 L196 14 L214 32 L196 50 L166 50 L184 32 Z" fill="#ffc21a"/>
+</g>
+</svg>'''
+
+
+# ---------------------------------------------------------------- pages
+pages = {}
+
+# HOME --------------------------------------------------------------
+home_body = f'''
+<section class="hero">
+ <div class="wrap hero-grid">
+  <div>
+   <span class="eyebrow">Datalink · Συνεργάτης SoftOne από το 2005</span>
+   <h1>Μηχανογράφηση επιχειρήσεων με <span class="hl">SoftOne</span>, από το 2002.</h1>
+   <p class="lead">Η Datalink εγκαθιστά, παραμετροποιεί και υποστηρίζει το ERP της SoftOne και ό,τι το συνδέει με την καθημερινή δουλειά σας: CRM, cloud, myDATA, e-shop και B2B. Και με το δικό μας MARS βλέπετε τα νούμερά σας όπως τα θέλετε.</p>
+   <div class="btn-row">
+    <a class="btn btn-primary" href="epikoinonia/?thema=demo">Ζητήστε επίδειξη {ico("arrow-right")}</a>
+    <a class="btn btn-ghost" href="tel:{PHONE_TEL}">{ico("phone")} {PHONE_DISPLAY}</a>
+   </div>
+   <ul class="hero-points">
+    <li>{ico("shield-check")} ISO 9001:2015</li>
+    <li>{ico("award")} Excellence in Customer Service</li>
+    <li>{ico("headset")} Απομακρυσμένη υποστήριξη</li>
+   </ul>
+  </div>
+  <div class="hero-art">{HERO_ART}</div>
+ </div>
+</section>
+
+<div class="facts-band"><div class="wrap">
+ <div class="facts" role="list">
+  <div class="fact" role="listitem"><b>2002</b><span>Από τότε στη μηχανογράφηση ελληνικών επιχειρήσεων.</span></div>
+  <div class="fact" role="listitem"><b>2005</b><span>Από τους πρώτους συνεργάτες της SoftOne.</span></div>
+  <div class="fact" role="listitem"><b>95%</b><span>Ικανοποίηση πελατών στην έρευνα της SoftOne. Βραβείο το 2017.</span></div>
+  <div class="fact" role="listitem"><b>ISO 9001</b><span>Πιστοποίηση ποιότητας από την TÜV Hellas.</span></div>
+ </div>
+</div></div>
+
+<section class="bg-sand" id="luseis">
+ <div class="wrap">
+  <div class="section-head">
+   <span class="eyebrow">Λύσεις</span>
+   <h2>Ό,τι χρειάζεται η επιχείρηση, γύρω από ένα ERP</h2>
+   <p class="lead">Ξεκινάμε από το Soft1 ERP και το στήνουμε πάνω στη δική σας δουλειά. Μετά το συνδέουμε με όσα χρειάζεστε.</p>
+  </div>
+  <div class="grid g4">{sol_cards()}</div>
+ </div>
+</section>
+
+<section class="bg-ink mars" id="mars">
+ <div class="wrap mars-grid">
+  <div>
+   <span class="eyebrow">MARS · My Advanced Reporting System</span>
+   <h2>Κάθε μέρα προκύπτει μια νέα ερώτηση. Το MARS την απαντά από τα δεδομένα του SoftOne.</h2>
+   <p class="lead">Το MARS είναι το σύστημα αναφορών που φτιάξαμε εμείς για το SoftOne. Διαλέγετε τι θα δείτε, για ποια περίοδο και με ποια φίλτρα, χωρίς να περιμένετε νέα εκτύπωση από κάποιον άλλο.</p>
+   <ul class="mars-questions">
+    <li>Πώς πάμε σε σχέση με πέρυσι τέτοια μέρα;</li>
+    <li>Ποιοι πελάτες φέρνουν το 80% του τζίρου;</li>
+    <li>Ποιος πωλητής έπεσε, και σε ποιους πελάτες;</li>
+   </ul>
+   <div class="btn-row">
+    <a class="btn btn-primary" href="mars/">Γνωρίστε το MARS {ico("arrow-right")}</a>
+    <a class="btn btn-light" href="{MARS_WIKI}" rel="noopener">MARS Wiki {ico("external-link")}</a>
+   </div>
+  </div>
+  <div class="stats">
+   <div class="stat"><b>650+</b><span>αθροιστές: πωλήσεις, αγορές, εισπράξεις, αποθήκη, λογιστική, μισθοδοσία, CRM</span></div>
+   <div class="stat"><b>~1.000</b><span>έτοιμες λειτουργίες επιχειρηματικής λογικής</span></div>
+   <div class="stat"><b>10 λεπτά</b><span>για να είναι live, εκεί που ένα έργο BI θέλει μήνες</span></div>
+   <div class="stat"><b>5 χρόνια</b><span>ανάπτυξης και δοκιμής σε πραγματικές επιχειρήσεις</span></div>
+  </div>
+ </div>
+</section>
+
+<section id="kladoi">
+ <div class="wrap">
+  <div class="section-head">
+   <span class="eyebrow">Κλάδοι</span>
+   <h2>Λύσεις για τον τρόπο που δουλεύει ο κλάδος σας</h2>
+   <p class="lead">Κοστολόγηση παραγωγής, παρτίδες και ιχνηλασιμότητα, ταμεία καταστημάτων, κάρτες επισκευών. Κάθε κλάδος έχει τις δικές του ανάγκες.</p>
+  </div>
+  <div class="chips">{"".join(f'<a class="chip" href="kladoi/#{k}">{ico(i)} {esc(t)}</a>' for k, i, t in INDUSTRIES)}</div>
+ </div>
+</section>
+
+<section class="bg-sand">
+ <div class="wrap">
+  <div class="section-head">
+   <span class="eyebrow">Πώς δουλεύουμε</span>
+   <h2>Από την πρώτη συζήτηση μέχρι την καθημερινή υποστήριξη</h2>
+  </div>
+  <ol class="steps">
+   <li><h3>Καταγραφή</h3><p>Μαθαίνουμε πώς δουλεύει η επιχείρησή σας και τι θέλετε να βλέπετε.</p></li>
+   <li><h3>Εγκατάσταση</h3><p>Στήνουμε το Soft1 στον server σας ή στο cloud της Microsoft.</p></li>
+   <li><h3>Παραμετροποίηση</h3><p>Προσαρμόζουμε παραστατικά, ροές και αναφορές στις δικές σας ανάγκες.</p></li>
+   <li><h3>Υποστήριξη</h3><p>Άμεση βοήθεια με τηλέφωνο και απομακρυσμένη σύνδεση, χωρίς επίσκεψη.</p></li>
+  </ol>
+ </div>
+</section>
+
+<section>
+ <div class="wrap two-col">
+  <div>
+   <span class="eyebrow">Συχνές ερωτήσεις</span>
+   <h2>Η Datalink με λίγα λόγια</h2>
+   {faq_html(FAQ_HOME)}
+  </div>
+  <aside class="aside">
+   <div class="box">
+    <h3>Η Datalink με μια ματιά</h3>
+    <dl class="kv">
+     <dt>Από</dt><dd>Μάιος 2002</dd>
+     <dt>Έδρα</dt><dd>{ADDRESS}, Αθήνα</dd>
+     <dt>ERP</dt><dd>SoftOne (Soft1), συνεργάτης από το 2005</dd>
+     <dt>Ποιότητα</dt><dd>ISO 9001:2015, TÜV Hellas</dd>
+     <dt>Διάκριση</dt><dd>Excellence in Customer Service, SoftOne 2017</dd>
+     <dt>Προϊόν</dt><dd><a href="mars/">MARS</a>, αναφορές για SoftOne</dd>
+    </dl>
+   </div>
+  </aside>
+ </div>
+</section>
+''' + cta_band()
+
+pages[""] = dict(
+    title="Datalink | Μηχανογράφηση επιχειρήσεων & SoftOne ERP από το 2002",
+    desc="Η Datalink εγκαθιστά και υποστηρίζει SoftOne ERP, CRM, Cloud, myDATA και e-shop/B2B από το 2002. ISO 9001:2015. Δημιουργός του MARS για αναφορές στο SoftOne.",
+    body=home_body,
+    schema=[faq_schema(FAQ_HOME)],
+)
+
+# SOLUTIONS OVERVIEW ----------------------------------------------------
+pages["luseis/"] = dict(
+    title="Λύσεις μηχανογράφησης: ERP, CRM, Cloud, myDATA, B2B | Datalink",
+    desc="Όλες οι λύσεις της Datalink γύρω από το SoftOne: ERP, CRM, Cloud ERP σε Azure, myDATA και ηλεκτρονική τιμολόγηση, e-shop και B2B, λιανική, web/mobile και MARS.",
+    crumbs=[("luseis/", "Λύσεις")],
+    body=f'''
+<div class="page-hero"><div class="wrap">{{{{CRUMBS}}}}
+<span class="eyebrow">Λύσεις</span>
+<h1>Λύσεις μηχανογράφησης γύρω από το SoftOne</h1>
+<p class="lead">Ένα ERP στο κέντρο, και γύρω του ό,τι χρειάζεται η επιχείρηση: πελάτες, cloud, ΑΑΔΕ, ηλεκτρονικό κατάστημα, ταμεία, κινητό και αναφορές.</p>
+</div></div>
+<section><div class="wrap"><div class="grid g3">{sol_cards()}</div></div></section>
+<section class="bg-sand"><div class="wrap two-col">
+<div class="prose">
+<h2>Τι κάνει η Datalink σε κάθε λύση</h2>
+<p>Η πιστοποίηση ISO 9001:2015 της Datalink καλύπτει την <strong>εγκατάσταση, την παραμετροποίηση και την υποστήριξη συστημάτων μηχανογράφησης</strong>. Αυτά κάνουμε σε κάθε έργο:</p>
+<ul class="checks">
+<li>Εγκατάσταση του λογισμικού, στον server σας ή στο cloud.</li>
+<li>Παραμετροποίηση στις ροές, στα παραστατικά και στις αναφορές της επιχείρησης.</li>
+<li>Υποστήριξη πρώτου, δεύτερου και τρίτου επιπέδου, διορθωτική και εξελικτική συντήρηση.</li>
+</ul>
+<h2>Τρόποι απόκτησης του Soft1</h2>
+<p>Οι εφαρμογές της SoftOne διατίθενται μέσω του δικτύου συνεργατών της με τρεις τρόπους:</p>
+<table class="t"><thead><tr><th>Τρόπος</th><th>Τι σημαίνει</th></tr></thead><tbody>
+<tr><td><strong>Cloud</strong></td><td>Το λογισμικό και τα δεδομένα βρίσκονται σε data center. Δουλεύετε μέσω internet, χωρίς επένδυση σε hardware.</td></tr>
+<tr><td><strong>Άδεια χρήσης</strong></td><td>Αποκτάτε δικαίωμα χρήσης αορίστου χρόνου. Το λογισμικό εγκαθίσταται στους δικούς σας υπολογιστές.</td></tr>
+<tr><td><strong>Συνδρομή</strong></td><td>Πληρώνετε για όσο χρόνο το χρησιμοποιείτε, και παίρνετε μαζί τις νέες εκδόσεις.</td></tr>
+</tbody></table>
+<p class="note">Τα πακέτα και οι τιμές ορίζονται από τη SoftOne και αλλάζουν. Ρωτήστε μας για ό,τι ισχύει σήμερα.</p>
+</div>
+<aside class="aside"><div class="box dark"><h3>Δεν ξέρετε από πού να ξεκινήσετε;</h3><p>Πείτε μας τι σας δυσκολεύει σήμερα. Θα σας προτείνουμε τι χρειάζεστε και τι όχι.</p><a class="btn btn-primary" href="{{{{ROOT}}}}epikoinonia/">Επικοινωνία {ico("arrow-right")}</a></div></aside>
+</div></section>
+''' + cta_band(),
+)
+
+
+def sol_page(slug, h1, lead, summary, content, faq=None, aside_extra="", service_type=None):
+    s = SOL[slug]
+    schema = [{
+        "@type": "Service", "@id": SITE_URL + f"/luseis/{slug}/#service", "name": s[2], "description": s[3],
+        "serviceType": service_type or s[2], "provider": {"@id": FINAL_URL + "/#org"},
+        "areaServed": {"@type": "Country", "name": "Ελλάδα"}, "inLanguage": "el",
+    }]
+    if faq:
+        schema.append(faq_schema(faq))
+    others = "".join(
+        f'<li><a href="{{{{ROOT}}}}{"mars/" if o[0] == "mars" else "luseis/" + o[0] + "/"}">{esc(o[2])}</a></li>'
+        for o in SOLUTIONS if o[0] != slug)
+    body = f'''
+<div class="page-hero"><div class="wrap">{{{{CRUMBS}}}}
+<span class="eyebrow">{ico(s[1])} Λύσεις</span>
+<h1>{h1}</h1>
+<p class="lead">{lead}</p>
+<div class="btn-row" style="margin-top:22px"><a class="btn btn-primary" href="{{{{ROOT}}}}epikoinonia/?thema={slug}">Ζητήστε επίδειξη {ico("arrow-right")}</a><a class="btn btn-ghost" href="tel:{PHONE_TEL}">{ico("phone")} {PHONE_DISPLAY}</a></div>
+</div></div>
+<section><div class="wrap two-col">
+<article class="prose">
+<p class="summary">{summary}</p>
+{content}
+{"<h2>Συχνές ερωτήσεις</h2>" + faq_html(faq) if faq else ""}
+</article>
+<aside class="aside">
+{aside_extra}
+<div class="box"><h3>Η Datalink</h3><ul class="checks small"><li>Από το 2002 στη μηχανογράφηση</li><li>Συνεργάτης SoftOne από το 2005</li><li>ISO 9001:2015, TÜV Hellas</li><li>Βραβείο Excellence in Customer Service 2017</li></ul></div>
+<div class="box"><h3>Άλλες λύσεις</h3><ul class="small" style="margin:0;padding-left:1.1em">{others}</ul></div>
+</aside>
+</div></section>
+''' + cta_band()
+    pages[f"luseis/{slug}/"] = dict(body=body, crumbs=[("luseis/", "Λύσεις"), (f"luseis/{slug}/", s[2])], schema=schema)
+
+
+sol_page("erp",
+    "ERP SoftOne: εμπορική διαχείριση, λογιστική και μισθοδοσία",
+    "Το Soft1 ERP συγκεντρώνει πωλήσεις, αγορές, αποθήκη, παραγωγή, λογιστική και ανθρώπινο δυναμικό σε ένα σύστημα, σε πραγματικό χρόνο. Η Datalink το εγκαθιστά και το προσαρμόζει στη δουλειά σας.",
+    "<strong>Με λίγα λόγια:</strong> Ένα ERP (Enterprise Resource Planning) είναι το κεντρικό σύστημα της επιχείρησης. Η Datalink υλοποιεί το <strong>Soft1 ERP της SoftOne</strong> από το 2005: εγκατάσταση, παραμετροποίηση, υποστήριξη.",
+    '''
+<h2>Τι καλύπτει</h2>
+<ul class="checks cols">
+<li>Οικονομική και λογιστική διαχείριση</li><li>Πωλήσεις, αγορές και προμήθειες</li>
+<li>Αποθήκη και αποθέματα</li><li>Προγραμματισμός και κοστολόγηση παραγωγής</li>
+<li>Ανθρώπινο δυναμικό και μισθοδοσία</li><li>Διαχείριση ποιότητας και ροής εργασιών</li>
+</ul>
+<h2 id="logistiki">Λογιστική</h2>
+<p>Για επιχειρήσεις και λογιστικά γραφεία που παλεύουν καθημερινά με προθεσμίες, αλλαγές στη νομοθεσία και καταχωρήσεις.</p>
+<ul class="checks cols">
+<li>Έσοδα - έξοδα και γενική λογιστική</li><li>Πάγια</li>
+<li>Ταμεία, τράπεζες και εμβάσματα</li><li>Εισπράξεις, πληρωμές και αξιόγραφα</li>
+<li>Έργα</li><li>Ενημερώσεις σύμφωνα με τις φορολογικές και ασφαλιστικές διατάξεις</li>
+</ul>
+<h2 id="misthodosia">Μισθοδοσία</h2>
+<p>Η μισθοδοσία θέλει ακρίβεια: λάθη, καθυστερήσεις και αλλαγές νομοθεσίας κοστίζουν. Η μισθοδοσία της SoftOne δουλεύει αυτόνομα ή συνδεδεμένη με το ERP.</p>
+<ul class="checks">
+<li>Πλήρες αρχείο εργαζομένων</li>
+<li>Αυτόματες υποβολές εντύπων και δηλώσεων μέσω internet, από την εφαρμογή</li>
+<li>Λειτουργία και στο cloud, με πρόσβαση από παντού</li>
+</ul>
+<h2>Τι κερδίζετε</h2>
+<ul class="checks">
+<li><strong>Ταχύτητα:</strong> οι εργασίες γίνονται πιο γρήγορα και πιο σωστά, με έλεγχο της ροής τους.</li>
+<li><strong>Πληροφόρηση:</strong> κάθε θέση εργασίας βλέπει όσα χρειάζεται, έγκαιρα.</li>
+<li><strong>Οργάνωση:</strong> ενιαίες διαδικασίες για όλα τα τμήματα.</li>
+<li><strong>Συνεργασία:</strong> καλύτερη επικοινωνία με πελάτες και συνεργάτες.</li>
+</ul>
+<p>Θέλετε αναφορές που αλλάζετε μόνοι σας; Δείτε το <a href="{{ROOT}}mars/">MARS</a>, το σύστημα αναφορών μας για το SoftOne.</p>
+''',
+    faq=[("Το Soft1 ERP μπαίνει στο cloud;", "Ναι. Μπορεί να εγκατασταθεί στον δικό σας server ή να λειτουργεί ως Soft1 Cloud ERP στο Microsoft Azure."),
+         ("Μπορεί να προσαρμοστεί στις διαδικασίες μας;", "Ναι. Η παραμετροποίηση στις ροές, τα παραστατικά και τις αναφορές της επιχείρησης είναι βασικό μέρος κάθε έργου της Datalink.")],
+    service_type="Υλοποίηση και υποστήριξη ERP SoftOne")
+pages["luseis/erp/"].update(
+    title="ERP SoftOne (Soft1): εγκατάσταση & υποστήριξη | Datalink",
+    desc="Soft1 ERP για εμπορική διαχείριση, λογιστική, αποθήκη, παραγωγή και μισθοδοσία. Η Datalink το εγκαθιστά, το παραμετροποιεί και το υποστηρίζει από το 2005.")
+
+sol_page("crm",
+    "CRM: όλη η σχέση με τον πελάτη σε ένα σημείο",
+    "Ραντεβού, κλήσεις, email, προσφορές και παράπονα καταγράφονται στο ίδιο σύστημα με το ERP. Η ομάδα ξέρει τι έγινε και τι ακολουθεί.",
+    "<strong>Με λίγα λόγια:</strong> Το CRM (Customer Relationship Management) οργανώνει τις επαφές και τις ενέργειες πωλήσεων. Με το CRM της SoftOne όλα συνδέονται με τα εμπορικά δεδομένα του ERP.",
+    '''
+<h2>Τι καλύπτει</h2>
+<ul class="checks">
+<li>Διαχείριση επαφών και λογαριασμών</li>
+<li>Ενέργειες πωλήσεων: ευκαιρίες, προσφορές, παραγγελίες, προωθήσεις</li>
+<li>Αυτόματες ειδοποιήσεις, υπενθυμίσεις και απαγορεύσεις</li>
+<li>Ανάλυση ενεργειών με business intelligence</li>
+<li>Σύνδεση με τηλεφωνικά κέντρα</li>
+</ul>
+<h2>Τι κερδίζετε</h2>
+<ul class="checks">
+<li><strong>Απλούστερες διαδικασίες:</strong> κάθε ραντεβού, email, κλήση ή ευκαιρία καταγράφεται και βρίσκεται αμέσως.</li>
+<li><strong>Καλύτερη συνεργασία:</strong> η επικοινωνία με πελάτες και συνεργάτες γίνεται πιο γρήγορη.</li>
+<li><strong>Εικόνα:</strong> βλέπετε πού χάνονται ευκαιρίες και πού υπάρχει περιθώριο.</li>
+</ul>
+''', service_type="Υλοποίηση CRM SoftOne")
+pages["luseis/crm/"].update(
+    title="CRM SoftOne για πωλήσεις και πελάτες | Datalink",
+    desc="CRM της SoftOne με επαφές, ευκαιρίες, προσφορές, υπενθυμίσεις και σύνδεση με τηλεφωνικό κέντρο, συνδεδεμένο με το ERP. Υλοποίηση από τη Datalink.")
+
+sol_page("cloud",
+    "Cloud ERP: το Soft1 στο Microsoft Azure",
+    "Το Soft1 Cloud ERP τρέχει στα data centers της Microsoft. Δεν αγοράζετε server, δεν ανησυχείτε για backup, και δουλεύετε από όπου βρίσκεστε.",
+    "<strong>Με λίγα λόγια:</strong> Το <strong>Soft1 Cloud ERP</strong> είναι η συνδρομητική υπηρεσία της SoftOne για ERP στο cloud, πάνω στην πλατφόρμα <strong>Microsoft Azure</strong>. Η Datalink κάνει τη μετάβαση και την υποστήριξη.",
+    '''
+<h2>Γιατί cloud</h2>
+<ul class="checks">
+<li><strong>Χαμηλό κόστος επένδυσης:</strong> δεν χρειάζεται να αγοράσετε hardware.</li>
+<li><strong>Χωρίς συντήρηση server:</strong> δεν πληρώνετε για συντήρηση συστημάτων και εξωτερικών δίσκων.</li>
+<li><strong>Αντίγραφα ασφαλείας:</strong> τα δεδομένα σας έχουν πάντα αντίγραφο στο cloud.</li>
+<li><strong>Πρόσβαση από παντού:</strong> από γραφείο, σπίτι ή κινητό.</li>
+</ul>
+<h2>Τι μπορείτε να έχετε στο cloud</h2>
+<ul class="checks">
+<li><strong>Soft1 Cloud ERP:</strong> ολοκληρωμένο σύστημα μηχανογράφησης στο cloud.</li>
+<li><strong>Web εφαρμογές:</strong> πρόσβαση εξωτερικών χρηστών (π.χ. πελατών ή συνεργατών) στη μηχανογράφηση, σε ελεγχόμενο περιβάλλον.</li>
+<li><strong>Ηλεκτρονική τιμολόγηση:</strong> αποστολή και αρχειοθέτηση παραστατικών με ένα κλικ. Δείτε <a href="{{ROOT}}luseis/mydata-ilektroniki-timologisi/">myDATA & ηλεκτρονική τιμολόγηση</a>.</li>
+</ul>
+<p>Η διαχείριση της υπηρεσίας γίνεται από το Soft1 Azure Hypervisor της SoftOne, που αυτοματοποιεί τις λειτουργίες του cloud.</p>
+''',
+    faq=[("Πού φυλάσσονται τα δεδομένα;", "Στα data centers της Microsoft, στην πλατφόρμα Azure, μέσω της υπηρεσίας Soft1 Cloud της SoftOne."),
+         ("Μπορώ να περάσω στο cloud από εγκατάσταση σε δικό μου server;", "Ναι. Η Datalink αναλαμβάνει τη μετάβαση. Επικοινωνήστε μαζί μας για τα βήματα και το κόστος στη δική σας περίπτωση.")],
+    service_type="Cloud ERP")
+pages["luseis/cloud/"].update(
+    title="Soft1 Cloud ERP σε Microsoft Azure | Datalink",
+    desc="ERP στο cloud με Soft1 Cloud ERP στο Microsoft Azure: χωρίς server, με αντίγραφα ασφαλείας και πρόσβαση από παντού. Μετάβαση και υποστήριξη από τη Datalink.")
+
+sol_page("mydata-ilektroniki-timologisi",
+    "myDATA και ηλεκτρονική τιμολόγηση, χωρίς άγχος",
+    "Τα παραστατικά σας πρέπει να φτάνουν στην ΑΑΔΕ σωστά και έγκαιρα. Ρυθμίζουμε το ERP σας και τη σύνδεση μέσω των υπηρεσιών της SoftOne.",
+    "<strong>Με λίγα λόγια:</strong> Το <strong>myDATA</strong> είναι η πλατφόρμα της ΑΑΔΕ για τα ηλεκτρονικά βιβλία. Η <strong>ηλεκτρονική τιμολόγηση</strong> στις συναλλαγές μεταξύ επιχειρήσεων γίνεται σταδιακά υποχρεωτική μέσα στο 2026. Η Datalink συνδέει την επιχείρησή σας με την ΑΑΔΕ μέσω της SoftOne.",
+    '''
+<h2>Τι είναι το myDATA</h2>
+<p>Τα ηλεκτρονικά βιβλία είναι τα «online λογιστικά βιβλία» των επιχειρήσεων, στους servers της ΑΑΔΕ. Στην πλατφόρμα <strong>myDATA</strong> (my Digital Accounting and Tax Application) διαβιβάζονται τα παραστατικά εσόδων και εξόδων και οι λογιστικές εγγραφές.</p>
+<h2>ECOS myDATA της SoftOne</h2>
+<p>Η cloud υπηρεσία της SoftOne που συνδέει την επιχείρηση με την ΑΑΔΕ. Λειτουργεί με κάθε ERP της αγοράς.</p>
+<ul class="checks">
+<li>Χωρίς αλλαγές στη μηχανογράφηση της επιχείρησης</li>
+<li>Εναρμονισμένο με την ΑΑΔΕ και την εκάστοτε νομοθεσία</li>
+<li>Απλή κονσόλα που δεν θέλει εκπαίδευση</li>
+<li>Πιστοποιημένο με ISO και σύγχρονα πρωτόκολλα ασφαλείας</li>
+</ul>
+<h2>Ηλεκτρονική τιμολόγηση</h2>
+<p>Η υπηρεσία ηλεκτρονικής τιμολόγησης της SoftOne αυτοματοποιεί την αποστολή και την αρχειοθέτηση των παραστατικών. Στέλνετε τιμολόγια στους πελάτες σας με ένα κλικ.</p>
+<p>Για τις υποχρεώσεις και τις προθεσμίες που ισχύουν, δείτε την ενημέρωση της ΑΑΔΕ για την <a href="https://aade.gr/node/15728" rel="noopener">υποχρεωτική ηλεκτρονική τιμολόγηση</a>.</p>
+''',
+    faq=[("Χρειάζεται να αλλάξω ERP για το myDATA;", "Όχι. Το ECOS myDATA της SoftOne λειτουργεί με κάθε ERP της αγοράς, χωρίς αλλαγές στη μηχανογράφηση."),
+         ("Ποιος ρυθμίζει τη σύνδεση με την ΑΑΔΕ;", "Η Datalink ρυθμίζει τη σύνδεση και τα παραστατικά στο ERP σας και σας υποστηρίζει όταν κάτι δεν διαβιβάζεται.")],
+    service_type="myDATA και ηλεκτρονική τιμολόγηση")
+pages["luseis/mydata-ilektroniki-timologisi/"].update(
+    title="myDATA & ηλεκτρονική τιμολόγηση με SoftOne | Datalink",
+    desc="Σύνδεση με την ΑΑΔΕ για myDATA και ηλεκτρονική τιμολόγηση μέσω ECOS myDATA και eINVOICE της SoftOne. Ρύθμιση και υποστήριξη από τη Datalink.")
+
+sol_page("eshop-b2b",
+    "E-shop και B2B, συνδεδεμένα με το SoftOne",
+    "Απόθεμα, παραγγελίες και πελάτες συγχρονίζονται αυτόματα ανάμεσα στο ηλεκτρονικό κατάστημα και το ERP. Και για χονδρική, B2B κατάστημα για τους πελάτες σας.",
+    "<strong>Με λίγα λόγια:</strong> Η <strong>γέφυρα WooCommerce – Soft1</strong> της Datalink συγχρονίζει αποθήκη, παραγγελίες, πελάτες, είδη και κατηγορίες. Για εταιρείες χονδρικής φτιάχνουμε <strong>B2B</strong> κατάστημα.",
+    '''
+<h2>Διασύνδεση e-shop με το SoftOne</h2>
+<p>Κάθε πώληση στο e-shop δημιουργεί αυτόματα νέα παραγγελία στο SoftOne, με τα στοιχεία αποστολής και πληρωμής. Αντίστροφα, πώληση στο φυσικό κατάστημα ενημερώνει αμέσως τη διαθεσιμότητα στο e-shop.</p>
+<ul class="checks cols">
+<li><strong>Συγχρονισμός αποθέματος</strong> σε πραγματικό χρόνο</li>
+<li><strong>Συγχρονισμός ειδών</strong> με πληροφορίες και παραλλαγές</li>
+<li><strong>Νέοι πελάτες</strong> δημιουργούνται αυτόματα στο ERP</li>
+<li><strong>Παραγγελίες</strong> περνούν στο ERP με αποστολή και πληρωμή</li>
+<li><strong>Κατηγορίες</strong> ενημερώνονται από το ERP</li>
+<li><strong>Αμφίδρομη ή μονόδρομη</strong>, όπως ταιριάζει στην επιχείρηση</li>
+</ul>
+<h2>B2B για εταιρείες χονδρικής</h2>
+<p>Ένα B2B κατάστημα αφήνει τους επαγγελματίες πελάτες σας να παραγγέλνουν μόνοι τους, όποτε θέλουν. Το στήνουμε με βάση τις ανάγκες της επιχείρησής σας, πάνω στα δεδομένα του SoftOne.</p>
+''',
+    aside_extra='<div class="box"><h3>Δείτε demo</h3><p class="small">Soft1 My Customer / B2B, demo της SoftOne.</p><a class="btn btn-ghost btn-sm" href="https://webdemo.oncloud.gr/customer/Login.html?lang=el" rel="noopener">Άνοιγμα demo ' + ico("external-link") + '</a></div>',
+    service_type="Διασύνδεση e-shop και B2B με SoftOne")
+pages["luseis/eshop-b2b/"].update(
+    title="Διασύνδεση e-shop (WooCommerce) με SoftOne & B2B | Datalink",
+    desc="Γέφυρα WooCommerce με Soft1 ERP για απόθεμα, παραγγελίες, πελάτες και είδη σε πραγματικό χρόνο, και B2B καταστήματα για χονδρική. Από τη Datalink.")
+
+sol_page("lianiki",
+    "Λιανική: ταμεία και καταστήματα που μιλούν με το ERP",
+    "Γρήγορο ταμείο, σωστές τιμές σε όλα τα καταστήματα και κάρτα πελάτη. Όλα ενημερώνουν αυτόματα το Soft1 ERP.",
+    "<strong>Με λίγα λόγια:</strong> Συστήματα διαχείρισης λιανικής συνδεδεμένα με το <strong>Soft1 ERP</strong>, για καταστήματα, αλυσίδες και supermarket.",
+    '''
+<h2>Τι καλύπτει</h2>
+<ul class="checks cols">
+<li>Εύκολη διασύνδεση με το Soft1 ERP</li><li>Συμβατότητα με τον υπάρχοντα εξοπλισμό</li>
+<li>Όλοι οι τρόποι πληρωμής</li><li>Αυτόματη ενημέρωση τιμών</li>
+<li>Online, offline ή μικτή λειτουργία</li><li>Ανταλλαγή δεδομένων μεταξύ καταστημάτων</li>
+<li>Κάρτα πελάτη (loyalty)</li><li>Καταγραφή συναλλαγών σε video</li>
+</ul>
+<h2>Για αλυσίδες και supermarket</h2>
+<ul class="checks">
+<li><strong>Κεντρικό (head office):</strong> συνολική και αναλυτική εικόνα όλων των καταστημάτων σε μία βάση.</li>
+<li><strong>Φορητά τερματικά:</strong> απογραφή, παραλαβές, επιστροφές, έλεγχος τιμών και ετικέτες.</li>
+<li><strong>SMS και email:</strong> καμπάνιες προς τους πελάτες σας.</li>
+</ul>
+<p>Δείτε και τις λύσεις ανά <a href="{{ROOT}}kladoi/#lianiki">κλάδο λιανικής</a>.</p>
+''', service_type="Διαχείριση λιανικής")
+pages["luseis/lianiki/"].update(
+    title="Διαχείριση λιανικής & ταμεία συνδεδεμένα με Soft1 | Datalink",
+    desc="Ταμεία και καταστήματα συνδεδεμένα με το Soft1 ERP: τιμές, πληρωμές, κάρτα πελάτη, offline λειτουργία, κεντρικό και φορητά τερματικά. Από τη Datalink.")
+
+sol_page("web-mobile",
+    "Web και mobile εφαρμογές για όσους δουλεύουν εκτός γραφείου",
+    "Πωλητές, τεχνικοί και στελέχη βλέπουν και ενημερώνουν τα δεδομένα του Soft1 από browser, κινητό ή tablet.",
+    "<strong>Με λίγα λόγια:</strong> Web και mobile εφαρμογές (Android, iOS) με πρόσβαση στη μηχανογράφηση <strong>Soft1</strong>, και κατασκευή ιστοσελίδων για την επιχείρησή σας.",
+    '''
+<h2>Web εφαρμογές</h2>
+<p>Εξωτερικοί χρήστες, όπως πελάτες, συνεργάτες ή συνάδελφοι εκτός γραφείου, μπαίνουν στη μηχανογράφηση Soft1 από οποιονδήποτε browser, σε ασφαλές και ελεγχόμενο περιβάλλον.</p>
+<h2>Mobile εφαρμογές</h2>
+<p>Εφαρμογές για Android και iOS. Τα στελέχη σας βλέπουν τα δεδομένα της μηχανογράφησης από κινητό ή tablet, ακόμη και μακριά από το γραφείο.</p>
+<h2>Ιστοσελίδες</h2>
+<p>Κατασκευάζουμε εταιρικές ιστοσελίδες και ηλεκτρονικά καταστήματα, που μπορούν να συνδεθούν με το SoftOne. Δείτε <a href="{{ROOT}}luseis/eshop-b2b/">e-shop & B2B</a>.</p>
+''',
+    aside_extra='<div class="box"><h3>Δείτε demo</h3><ul class="small" style="margin:0;padding-left:1.1em"><li><a href="https://demo.oncloud.gr/s360/web/Login.html" rel="noopener">S360 Web demo</a></li><li><a href="https://demo.oncloud.gr/s360/touch/" rel="noopener">S360 Touch Report demo</a></li></ul></div>',
+    service_type="Web και mobile εφαρμογές")
+pages["luseis/web-mobile/"].update(
+    title="Web & mobile εφαρμογές για Soft1, ιστοσελίδες | Datalink",
+    desc="Πρόσβαση στο Soft1 ERP από browser, Android και iOS για πωλητές, τεχνικούς και στελέχη, και κατασκευή ιστοσελίδων. Από τη Datalink.")
+
+# MARS (top level for visibility) ------------------------------------------
+MARS_FAQ = [
+    ("Τι είναι το MARS;", "Το MARS (My Advanced Reporting System) είναι σύστημα αναφορών για το SoftOne, που ανέπτυξε η Datalink. Φτιάχνετε και αλλάζετε μόνοι σας αναφορές από τα δεδομένα του SoftOne."),
+    ("Με ποιο ERP λειτουργεί;", "Με το SoftOne."),
+    ("Χρειάζεται εγκατάσταση στον υπολογιστή μου;", "Όχι. Το MARS ανοίγει από τον browser, σε υπολογιστή και κινητό."),
+    ("Πρέπει να ξεκινήσω από το μηδέν;", "Όχι. Υπάρχουν έτοιμες Αναφορές Συστήματος, που τις τρέχετε όπως είναι ή τις αλλάζετε."),
+    ("Μπορώ να έχω υπολογισμούς με τους κανόνες της εταιρείας μου;", "Ναι, με εταιρικούς αθροιστές και διαστάσεις που ορίζει η Datalink για εσάς."),
+]
+pages["mars/"] = dict(
+    title="MARS: σύστημα αναφορών για SoftOne από τη Datalink",
+    desc="Το MARS (My Advanced Reporting System) της Datalink: αναφορές στο SoftOne που αλλάζετε μόνοι σας. Φέτος vs πέρυσι, drill-down, Pareto, Excel, PDF, AI Assistant.",
+    crumbs=[("mars/", "MARS")],
+    schema=[{
+        "@type": "SoftwareApplication", "@id": "https://mars-wiki.datalink.com.gr/#mars", "name": "MARS (My Advanced Reporting System)",
+        "alternateName": "M.A.R.S.", "applicationCategory": "BusinessApplication", "operatingSystem": "Web browser",
+        "description": "Σύστημα αναφορών για το SoftOne ERP. Αναφορές που αλλάζετε μόνοι σας, συγκρίσεις με πέρυσι, drill-down, Excel, PDF και AI Assistant.",
+        "url": MARS_WIKI, "inLanguage": ["el", "en"], "publisher": {"@id": FINAL_URL + "/#org"}, "creator": {"@id": FINAL_URL + "/#org"},
+        "sameAs": [MARS_WIKI],
+    }, faq_schema(MARS_FAQ)],
+    body=f'''
+<div class="page-hero"><div class="wrap">{{{{CRUMBS}}}}
+<span class="eyebrow">Δικό μας προϊόν</span>
+<h1>MARS: οι αναφορές του SoftOne, όπως τις θέλετε εσείς</h1>
+<p class="lead">Το MARS (My Advanced Reporting System) είναι το σύστημα αναφορών που ανέπτυξε η Datalink για το SoftOne. Διαλέγετε τι θα δείτε, για ποια περίοδο και με ποια φίλτρα. Το MARS απαντά από τα δεδομένα σας.</p>
+<div class="btn-row" style="margin-top:22px"><a class="btn btn-primary" href="{MARS_WIKI}#demo" rel="noopener">Ζητήστε επίδειξη {ico("arrow-right")}</a><a class="btn btn-ghost" href="{MARS_WIKI}" rel="noopener">MARS Wiki: οδηγίες & τιμές {ico("external-link")}</a></div>
+</div></div>
+<section class="bg-ink mars"><div class="wrap mars-grid">
+<div>
+<h2>Στο MARS δεν περιμένετε νέα εκτύπωση. Αλλάζετε την αναφορά.</h2>
+<ul class="mars-questions">
+<li>Πώς πάμε σε σχέση με πέρυσι τέτοια μέρα;</li>
+<li>Την ίδια αναφορά ανά πωλητή, ανά μήνα ή μόνο για έναν πελάτη;</li>
+<li>Ποιοι πελάτες φέρνουν το 80% του τζίρου;</li>
+<li>Ποιος πωλητής έπεσε, και σε ποιους πελάτες;</li>
+<li>Πόσο πουλήσαμε χωρίς αυτές τις ομάδες ειδών;</li>
+</ul>
+</div>
+<div class="stats">
+<div class="stat"><b>650+</b><span>αθροιστές</span></div>
+<div class="stat"><b>~1.000</b><span>έτοιμες λειτουργίες</span></div>
+<div class="stat"><b>10 λεπτά</b><span>για να είναι live</span></div>
+<div class="stat"><b>5 χρόνια</b><span>ανάπτυξης σε πραγματικές επιχειρήσεις</span></div>
+</div>
+</div></section>
+<section><div class="wrap">
+<div class="section-head"><span class="eyebrow">Τι κάνει</span><h2>Όλα όσα χρειάζεστε για να διαβάσετε τα νούμερα</h2></div>
+<div class="grid g3">
+<div class="card"><div class="card-ico">{ico("search-check")}</div><h3>Εκατοντάδες διαστάσεις και φίλτρα</h3><p>Πελάτες, είδη, πωλητές, μήνες, κατηγορίες, σε όποιο συνδυασμό θέλετε.</p></div>
+<div class="card"><div class="card-ico">{ico("chart-column")}</div><h3>Φέτος δίπλα στο πέρυσι</h3><p>Περίοδοι που υπολογίζονται μόνες τους, με διαφορά και ποσοστό μεταβολής στην ίδια αναφορά.</p></div>
+<div class="card"><div class="card-ico">{ico("layers")}</div><h3>Drill-down</h3><p>Σύνοψη ανά διάσταση. Με ένα πάτημα ανοίγει η επόμενη, στην ίδια οθόνη.</p></div>
+<div class="card"><div class="card-ico">{ico("gauge")}</div><h3>Θέση, ποσοστό, Pareto</h3><p>Ποιοι ανεβαίνουν, ποιοι πέφτουν, ποιοι πελάτες ή είδη φέρνουν τον τζίρο.</p></div>
+<div class="card"><div class="card-ico">{ico("shield-check")}</div><h3>Ο καθένας βλέπει όσα πρέπει</h3><p>Ο διαχειριστής ορίζει εταιρείες, αθροιστές και αυτόματα φίλτρα ανά χρήστη.</p></div>
+<div class="card"><div class="card-ico o">{ico("sparkles")}</div><h3>AI Assistant</h3><p>Ρωτάτε την ανοιχτή αναφορά σε απλά ελληνικά και παίρνετε κείμενο, πίνακα ή γράφημα.</p></div>
+</div>
+</div></section>
+<section class="bg-sand"><div class="wrap two-col">
+<div class="prose">
+<h2>Για ποιον είναι</h2>
+<p>Η ίδια αναφορά για όλους, με άλλα δεδομένα για τον καθένα: διοίκηση, διεύθυνση πωλήσεων, πωλητές, οικονομική διεύθυνση και IT.</p>
+<ul class="checks">
+<li>Ανοίγει από τον browser, σε υπολογιστή και κινητό, χωρίς εγκατάσταση.</li>
+<li>Έτοιμες αναφορές από την πρώτη μέρα, που τις αλλάζετε και τις κρατάτε δικές σας.</li>
+<li>Εξαγωγή σε Excel και PDF, και σύνδεσμοι για τον συνάδελφο.</li>
+</ul>
+<h2>Συχνές ερωτήσεις</h2>
+{faq_html(MARS_FAQ)}
+</div>
+<aside class="aside">
+<div class="box dark"><h3>MARS Wiki</h3><p>Οδηγίες χρήσης, «Οι 10 πληγές του CEO», MARS & AI, τιμοκατάλογος και σύγκριση με εργαλεία BI.</p><a class="btn btn-primary" href="{MARS_WIKI}" rel="noopener">mars-wiki.datalink.com.gr {ico("external-link")}</a></div>
+<div class="box"><h3>Επίδειξη με τις δικές σας ερωτήσεις</h3><p class="small">Φέρτε τρεις ερωτήσεις της επιχείρησής σας και δείτε τις απαντήσεις στο MARS.</p><a href="mailto:mars@datalink.com.gr">mars@datalink.com.gr</a></div>
+</aside>
+</div></section>
+''' + cta_band("Δείτε το MARS με τα δικά σας δεδομένα", "Μια επίδειξη αρκεί για να δείτε τι αλλάζει στις αναφορές σας."),
+)
+
+# INDUSTRIES ---------------------------------------------------------------
+def feat(items):
+    return '<div class="feat">' + "".join(f'<div><h3>{esc(t)}</h3><p>{esc(d)}</p></div>' for t, d in items) + "</div>"
+
+IND_CONTENT = {
+    "viomihania": ("Κόστος, ιχνηλασιμότητα και αναλυτική λογιστική για τη σωστή εικόνα της παραγωγής.", [
+        ("Κοστολόγηση παραγωγής", "Κόστος ετοίμων, συμπαράγωγων και υποπροϊόντων στην ίδια εργασία, για όποια περίοδο ορίσετε."),
+        ("Ιχνηλασιμότητα προϊόντος", "Παρακολούθηση των προϊόντων σε όλες τις φάσεις της παραγωγής."),
+        ("Αναλυτική λογιστική", "Αυτόματη ενημέρωση αναλυτικής λογιστικής, αποθήκης και κοστολογικών στοιχείων σε κάθε στάδιο."),
+        ("Διαχείριση έργων", "Παρακολούθηση των έργων των πελατών σας μέσα από το ERP."),
+    ]),
+    "trofima": ("Παρτίδες, ημερομηνίες λήξης, ζύγιση και ασφάλεια τροφίμων.", [
+        ("Παρτίδες και λήξεις", "Παρακολούθηση παρτίδων (lot numbers) με άμεση συσχέτιση της ημερομηνίας λήξης."),
+        ("Ιχνηλασιμότητα", "Από την πρώτη ύλη μέχρι τον πελάτη, σε όλα τα στάδια."),
+        ("Ζύγιση και καταγραφή", "Έλεγχος αποθεμάτων και τμηματοποίηση προϊόντων σε όλα τα στάδια της επεξεργασίας."),
+        ("Προγραμματισμός αγορών", "Παραγγελίες αγορών (QuickOrder) σύμφωνα με την εποχικότητα και τις πωλήσεις σας. Υποστήριξη HACCP."),
+    ]),
+    "lianiki": ("Γρήγορο ταμείο, σωστό απόθεμα και πελάτες που επιστρέφουν.", [
+        ("Απόθεμα σε πολλές αποθήκες", "Εναλλακτικοί κωδικοί, κατηγορίες ειδών, απογραφή και FIFO/LIFO."),
+        ("Ταχύτητα στο ταμείο", "Ευρετήρια αναζήτησης ειδών σε πραγματικό χρόνο, πολλοί τρόποι πληρωμής."),
+        ("Κάρτα πελάτη", "Σενάρια επιβράβευσης, πόντοι και προνόμια, αυτόματα."),
+        ("Αυτόματες ανατιμήσεις", "Ομαδικές ή μεμονωμένες αλλαγές τιμών, για βιβλιοπωλεία και καταστήματα με πολλά είδη."),
+    ]),
+    "service": ("Εγγυήσεις, σειριακοί αριθμοί, κάρτες επισκευών και τεχνικοί στο πεδίο.", [
+        ("Έλεγχος εγγύησης", "Αυτόματος έλεγχος για συσκευές, ανταλλακτικά και εργασίες που είναι στο σύστημα."),
+        ("Serial numbers και εντολές εργασίας", "Παρακολούθηση σειριακών αριθμών και πλήρης διαδικασία service πάγκου."),
+        ("Κάρτες επισκευών", "Κάρτα για κάθε επισκευή, με υπηρεσίες και ανταλλακτικά, χωρίς χαρτάκια."),
+        ("Τεχνικοί στο πεδίο", "Ανάθεση εργασιών, ηλεκτρονικό δελτίο επίσκεψης από tablet ή κινητό, προγραμματισμένες συντηρήσεις και ενοικιάσεις."),
+    ]),
+}
+ind_html = "".join(
+    f'''<div class="ind" id="{k}"><div class="ind-head"><div class="card-ico">{ico(i)}</div><h2>{esc(t)}</h2><p class="muted">{esc(IND_CONTENT[k][0])}</p></div>{feat(IND_CONTENT[k][1])}</div>'''
+    for k, i, t in INDUSTRIES)
+pages["kladoi/"] = dict(
+    title="Λύσεις ERP ανά κλάδο: βιομηχανία, τρόφιμα, λιανική, service | Datalink",
+    desc="Λύσεις SoftOne ανά κλάδο: κοστολόγηση και ιχνηλασιμότητα για βιομηχανία, παρτίδες για τρόφιμα, ταμεία για λιανική, εγγυήσεις και επισκευές για service.",
+    crumbs=[("kladoi/", "Κλάδοι")],
+    body=f'''
+<div class="page-hero"><div class="wrap">{{{{CRUMBS}}}}
+<span class="eyebrow">Κλάδοι</span>
+<h1>Λύσεις για τον τρόπο που δουλεύει ο κλάδος σας</h1>
+<p class="lead">Το Soft1 ERP έχει εξειδικευμένες λειτουργίες για κάθε κλάδο. Εμείς διαλέγουμε όσες χρειάζεστε και τις στήνουμε σωστά.</p>
+<div class="chips" style="margin-top:22px">{"".join(f'<a class="chip" href="#{k}">{ico(i)} {esc(t)}</a>' for k, i, t in INDUSTRIES)}</div>
+</div></div>
+<section><div class="wrap">{ind_html}</div></section>
+''' + cta_band("Ο κλάδος σας δεν είναι εδώ;", "Πείτε μας πώς δουλεύετε. Το Soft1 καλύπτει πολύ περισσότερους κλάδους."),
+)
+
+# SUPPORT -------------------------------------------------------------------
+pages["ypostiriksi/"] = dict(
+    title="Υποστήριξη πελατών SoftOne: τηλέφωνο & απομακρυσμένη βοήθεια | Datalink",
+    desc="Υποστήριξη για πελάτες της Datalink: τηλέφωνο 210 213 6377, απομακρυσμένη σύνδεση με AnyDesk ή TeamViewer, B2B, demos και επίπεδα υποστήριξης.",
+    crumbs=[("ypostiriksi/", "Υποστήριξη")],
+    body=f'''
+<div class="page-hero"><div class="wrap">{{{{CRUMBS}}}}
+<span class="eyebrow">Για πελάτες</span>
+<h1>Υποστήριξη: λύνουμε το πρόβλημα χωρίς να έρθουμε στο γραφείο σας</h1>
+<p class="lead">Καλέστε μας και ένας τεχνικός συνδέεται στον υπολογιστή σας με ασφάλεια, για να δει και να λύσει το θέμα.</p>
+<div class="btn-row" style="margin-top:22px"><a class="btn btn-primary" href="tel:{PHONE_TEL}">{ico("phone")} {PHONE_DISPLAY}</a><a class="btn btn-ghost" href="mailto:{EMAIL}">{ico("mail")} {EMAIL}</a></div>
+</div></div>
+<section><div class="wrap">
+<div class="section-head"><h2>Απομακρυσμένη σύνδεση σε 3 βήματα</h2></div>
+<ol class="steps" style="grid-template-columns:repeat(3,1fr)">
+<li><h3>Καλέστε μας</h3><p>Στο {PHONE_DISPLAY}. Ο τεχνικός σας λέει ποιο πρόγραμμα να ανοίξετε.</p></li>
+<li><h3>Κατεβάστε το πρόγραμμα</h3><p>AnyDesk ή TeamViewer, από τα κουμπιά παρακάτω. Ανοίγει χωρίς εγκατάσταση.</p></li>
+<li><h3>Δώστε τον κωδικό</h3><p>Λέτε στον τεχνικό τον αριθμό που βλέπετε στην οθόνη και εγκρίνετε τη σύνδεση.</p></li>
+</ol>
+<div class="grid g2" style="margin-top:22px">
+<div class="card"><div class="card-ico">{ico("monitor-down")}</div><h3>Datalink AnyDesk</h3><p>Το πρόγραμμα απομακρυσμένης σύνδεσης της Datalink για Windows.</p><a class="btn btn-dark btn-sm" style="margin-top:12px;align-self:flex-start" href="https://my.anydesk.com/v2/api/v2/custom-clients/downloads/public/PZMPAWZ6ICTC/AnyDeskClient.exe" rel="noopener">Λήψη AnyDesk</a></div>
+<div class="card"><div class="card-ico">{ico("monitor-down")}</div><h3>Datalink TeamViewer</h3><p>Εναλλακτικά, το TeamViewer QuickSupport της Datalink.</p><a class="btn btn-dark btn-sm" style="margin-top:12px;align-self:flex-start" href="https://get.teamviewer.com/6j7eqz7" rel="noopener">Λήψη TeamViewer</a></div>
+</div>
+<p class="note" style="margin-top:16px">Για την ασφάλειά σας: δίνετε πρόσβαση μόνο όταν μιλάτε με τεχνικό της Datalink στο {PHONE_DISPLAY}. Η σύνδεση κλείνει όταν κλείσετε το πρόγραμμα.</p>
+</div></section>
+<section class="bg-sand"><div class="wrap two-col">
+<div class="prose">
+<h2>Τι καλύπτει η υποστήριξη</h2>
+<table class="t"><thead><tr><th>Υπηρεσία</th><th>Τι σημαίνει</th></tr></thead><tbody>
+<tr><td>1ο επίπεδο</td><td>Ερωτήσεις χρήσης και καθημερινά θέματα.</td></tr>
+<tr><td>2ο επίπεδο</td><td>Ρυθμίσεις, παραμετροποίηση και πιο σύνθετα προβλήματα.</td></tr>
+<tr><td>3ο επίπεδο</td><td>Εξειδικευμένα τεχνικά θέματα, σε συνεργασία με τη SoftOne όπου χρειάζεται.</td></tr>
+<tr><td>Διορθωτική συντήρηση</td><td>Διόρθωση όταν κάτι δεν λειτουργεί όπως πρέπει.</td></tr>
+<tr><td>Εξελικτική συντήρηση</td><td>Αλλαγές και βελτιώσεις καθώς αλλάζει η επιχείρησή σας.</td></tr>
+</tbody></table>
+<p class="note">Οι περιγραφές των επιπέδων είναι σύντομη απόδοση. Οι όροι κάθε σύμβασης υποστήριξης συμφωνούνται μαζί σας.</p>
+</div>
+<aside class="aside">
+<div class="box"><h3>Χρήσιμοι σύνδεσμοι</h3><ul class="small" style="margin:0;padding-left:1.1em">
+<li><a href="https://datalink.oncloud.gr/b2b/Login.html?lang=el" rel="noopener">Datalink B2B (είσοδος πελατών)</a></li>
+<li><a href="https://webdemo.oncloud.gr/customer/Login.html?lang=el" rel="noopener">Soft1 My Customer / B2B demo</a></li>
+<li><a href="https://demo.oncloud.gr/s360/web/Login.html" rel="noopener">S360 Web demo</a></li>
+<li><a href="https://demo.oncloud.gr/s360/touch/" rel="noopener">S360 Touch Report demo</a></li>
+<li><a href="{MARS_WIKI}manual/index.html" rel="noopener">Οδηγίες MARS</a></li>
+</ul></div>
+<div class="box"><h3>Ώρες</h3><p class="small" style="margin:0">Δευτέρα έως Παρασκευή.</p></div>
+</aside>
+</div></section>
+''',
+)
+
+# COMPANY --------------------------------------------------------------------
+TIMELINE = [
+    ("2002", "Το ξεκίνημα", "Τον Μάιο του 2002 ιδρύεται η DataLink: Data όπως δεδομένα, Link όπως σύνδεση. Ξεκινά αμέσως συνεργασία με τη Singular."),
+    ("2004", "Νέα γραφεία στο Γαλάτσι", "Δύο χρόνια μετά, η εταιρεία μεγαλώνει και μεταφέρεται σε νέα γραφεία με νέο εξοπλισμό."),
+    ("2005", "Συνεργασία με τη SoftOne", "Η DataLink γίνεται από τους πρώτους συνεργάτες της SoftOne Technologies και μεγαλώνει την ομάδα της."),
+    ("2010", "Σύμπραξη δυνάμεων", "Νέα σύμπραξη και μεταφορά σε μεγαλύτερο χώρο."),
+    ("2013", "Στην πρώτη πεντάδα", "Από τους κορυφαίους συνεργάτες της SoftOne, στην πρώτη πεντάδα πανελλαδικά σε πιστοποιήσεις."),
+    ("2015", "Ανάπτυξη", "Νέοι πελάτες και νέα μέλη στην ομάδα."),
+    ("2016", "Δεύτερη θέση", "Δεύτερη θέση στις πιστοποιήσεις συνεργατών της SoftOne."),
+    ("2017", "Excellence in Customer Service", "Βράβευση από τη SoftOne στο Ίδρυμα Σταύρος Νιάρχος, με 95% ικανοποίηση πελατών."),
+    ("Σήμερα", "Κουρτίου 11-15, Γαλάτσι", "Στα νέα γραφεία μας, με ISO 9001:2015 και το δικό μας σύστημα αναφορών, το MARS."),
+]
+pages["etaireia/"] = dict(
+    title="Η εταιρεία: Datalink, μηχανογράφηση από το 2002 | Datalink",
+    desc="Η Datalink δραστηριοποιείται στη μηχανογράφηση επιχειρήσεων από το 2002. Συνεργάτης SoftOne από το 2005, ISO 9001:2015, βραβείο Excellence in Customer Service 2017.",
+    crumbs=[("etaireia/", "Η εταιρεία")],
+    schema=[{"@type": "AboutPage", "@id": SITE_URL + "/etaireia/#about", "about": {"@id": FINAL_URL + "/#org"}}],
+    body=f'''
+<div class="page-hero"><div class="wrap">{{{{CRUMBS}}}}
+<span class="eyebrow">Η εταιρεία</span>
+<h1>Είμαστε η Datalink. Από το 2002 στη μηχανογράφηση επιχειρήσεων.</h1>
+<p class="lead">Παρέχουμε αξιόπιστες και ολοκληρωμένες λύσεις πληροφορικής, ώστε οι επιχειρήσεις να αξιοποιούν σωστά τα μηχανογραφικά τους συστήματα. Με εξειδικευμένο προσωπικό στις εφαρμογές της SoftOne.</p>
+</div></div>
+<section><div class="wrap two-col">
+<div>
+<h2>Η ιστορία μας</h2>
+<ol class="timeline">{"".join(f'<li><time>{y}</time><div><h3>{esc(t)}</h3><p>{esc(d)}</p></div></li>' for y, t, d in TIMELINE)}</ol>
+</div>
+<aside class="aside">
+<div class="box"><h3>Γιατί εμάς</h3><ul class="checks small"><li>Εμπειρία από το 2002</li><li>Ποιότητα με ISO 9001:2015</li><li>Αξιοπιστία</li><li>Άμεση εξυπηρέτηση, και από απόσταση</li><li>Εξειδίκευση στη SoftOne</li><li>Ευελιξία στις ανάγκες σας</li></ul></div>
+<div class="box"><h3>Στοιχεία</h3><dl class="kv small"><dt>Έδρα</dt><dd>{ADDRESS}</dd><dt>ΓΕΜΗ</dt><dd>{GEMI}</dd><dt>Τηλ.</dt><dd><a href="tel:{PHONE_TEL}">{PHONE_DISPLAY}</a></dd><dt>Email</dt><dd><a href="mailto:{EMAIL}">{EMAIL}</a></dd></dl></div>
+</aside>
+</div></section>
+<section class="bg-sand" id="poiotita"><div class="wrap grid g2">
+<div class="card"><div class="card-ico">{ico("shield-check")}</div><h3>ISO 9001:2015</h3><p>Σύστημα Διαχείρισης Ποιότητας ΕΛΟΤ EN ISO 9001:2015 για την <strong>παροχή υπηρεσιών εγκατάστασης, παραμετροποίησης και υποστήριξης συστημάτων μηχανογράφησης</strong>. Οι διεργασίες πιστοποιήθηκαν από τον ανεξάρτητο φορέα TÜV Hellas και αξιολογούνται διαρκώς.</p></div>
+<div class="card" id="vraveio"><div class="card-ico o">{ico("award")}</div><h3>Excellence in Customer Service</h3><p>Στις 10/10/2017, στην εκδήλωση της SoftOne για τη σειρά Soft1 Series 5 στο Ίδρυμα Σταύρος Νιάρχος, η Datalink βραβεύτηκε για την εξυπηρέτηση πελατών. Η διάκριση προήλθε από έρευνα της SoftOne σε όλη την εγκατεστημένη βάση πελατών της: <strong>95% συνολική ικανοποίηση</strong>.</p></div>
+</div></section>
+''' + cta_band(),
+)
+
+# CONTACT ----------------------------------------------------------------------
+TOPICS = [("", "Γενική ερώτηση"), ("demo", "Επίδειξη"), ("erp", "ERP SoftOne"), ("crm", "CRM"), ("cloud", "Cloud ERP"),
+          ("mydata-ilektroniki-timologisi", "myDATA / ηλεκτρονική τιμολόγηση"), ("mars", "MARS"), ("eshop-b2b", "E-shop / B2B"),
+          ("lianiki", "Λιανική"), ("web-mobile", "Web / mobile"), ("ypostiriksi", "Υποστήριξη")]
+pages["epikoinonia/"] = dict(
+    title="Επικοινωνία: 210 213 6377, Γαλάτσι | Datalink",
+    desc="Επικοινωνήστε με τη Datalink: τηλέφωνο 210 213 6377, email info@datalink.com.gr, Κουρτίου 11-15, Γαλάτσι. Ζητήστε επίδειξη SoftOne ή MARS.",
+    crumbs=[("epikoinonia/", "Επικοινωνία")],
+    schema=[{"@type": "ContactPage", "@id": SITE_URL + "/epikoinonia/#contact", "about": {"@id": FINAL_URL + "/#org"}}],
+    body=f'''
+<div class="page-hero"><div class="wrap">{{{{CRUMBS}}}}
+<span class="eyebrow">Επικοινωνία</span>
+<h1>Μιλήστε μαζί μας</h1>
+<p class="lead">Τηλεφωνήστε, στείλτε email ή γράψτε μας παρακάτω. Θα σας απαντήσει άνθρωπος που ξέρει το SoftOne.</p>
+</div></div>
+<section><div class="wrap contact-grid">
+<div>
+<ul class="contact-list">
+<li><div class="card-ico">{ico("phone")}</div><div><b>Τηλέφωνο</b><a href="tel:{PHONE_TEL}">{PHONE_DISPLAY}</a></div></li>
+<li><div class="card-ico">{ico("mail")}</div><div><b>Email</b><a href="mailto:{EMAIL}">{EMAIL}</a></div></li>
+<li><div class="card-ico">{ico("map-pin")}</div><div><b>Διεύθυνση</b><span>{ADDRESS}, Αθήνα</span><br><a class="small" href="{MAPS}" rel="noopener">Άνοιγμα στον χάρτη {ico("external-link")}</a></div></li>
+<li><div class="card-ico">{ico("clock")}</div><div><b>Ώρες</b><span>Δευτέρα έως Παρασκευή</span></div></li>
+<li><div class="card-ico o">{ico("chart-column")}</div><div><b>MARS</b><a href="mailto:mars@datalink.com.gr">mars@datalink.com.gr</a></div></li>
+</ul>
+</div>
+<form class="f" id="contact-form" action="mailto:{EMAIL}" method="post" enctype="text/plain">
+<h2 style="font-size:1.4rem;margin:0">Στείλτε μας μήνυμα</h2>
+<div class="row2"><label>Ονοματεπώνυμο *<input name="name" autocomplete="name" required></label><label>Εταιρεία<input name="company" autocomplete="organization"></label></div>
+<div class="row2"><label>Email *<input type="email" name="email" autocomplete="email" required></label><label>Τηλέφωνο<input type="tel" name="phone" autocomplete="tel"></label></div>
+<label>Θέμα<select name="topic" id="topic">{"".join(f'<option value="{v}">{esc(t)}</option>' for v, t in TOPICS)}</select></label>
+<label>Μήνυμα *<textarea name="message" required placeholder="Πείτε μας τι χρειάζεστε"></textarea></label>
+<label class="consent"><input type="checkbox" required> <span>Συμφωνώ να χρησιμοποιηθούν τα στοιχεία μου για να μου απαντήσει η Datalink, όπως περιγράφει η <a href="../aporrito/">πολιτική απορρήτου</a>.</span></label>
+<button class="btn btn-primary" type="submit">Ετοιμασία email {ico("arrow-right")}</button>
+<p class="small muted" style="margin:0">Το κουμπί ανοίγει το πρόγραμμα email σας με έτοιμο μήνυμα προς {EMAIL}. Το στέλνετε εσείς.</p>
+</form>
+</div></section>
+<script>
+(function(){{var f=document.getElementById('contact-form'),t=document.getElementById('topic');
+var q=new URLSearchParams(location.search).get('thema');if(q){{for(var i=0;i<t.options.length;i++)if(t.options[i].value===q)t.selectedIndex=i;}}
+f.addEventListener('submit',function(e){{e.preventDefault();if(!f.reportValidity())return;var d=new FormData(f);
+var subj='Επικοινωνία από το site: '+t.options[t.selectedIndex].text;
+var b='Όνομα: '+d.get('name')+'\\nΕταιρεία: '+(d.get('company')||'-')+'\\nEmail: '+d.get('email')+'\\nΤηλέφωνο: '+(d.get('phone')||'-')+'\\n\\n'+d.get('message');
+location.href='mailto:{EMAIL}?subject='+encodeURIComponent(subj)+'&body='+encodeURIComponent(b);}});}})();
+</script>
+''',
+)
+
+# PRIVACY ------------------------------------------------------------------------
+pages["aporrito/"] = dict(
+    title="Απόρρητο και cookies | Datalink",
+    desc="Πώς χειρίζεται η Datalink τα προσωπικά δεδομένα στο site: χωρίς cookies, χωρίς analytics, η φόρμα ανοίγει το δικό σας email.",
+    crumbs=[("aporrito/", "Απόρρητο & cookies")],
+    body=f'''
+<div class="page-hero"><div class="wrap">{{{{CRUMBS}}}}
+<h1>Απόρρητο και cookies</h1>
+<p class="lead">Σύντομα και καθαρά: αυτό το site δεν σας παρακολουθεί.</p>
+</div></div>
+<section><div class="wrap prose">
+<h2>Cookies</h2>
+<p>Το site δεν χρησιμοποιεί cookies, εργαλεία analytics ή διαφημιστικά scripts. Γι' αυτό δεν σας ζητάμε συγκατάθεση.</p>
+<h2>Φόρμα επικοινωνίας</h2>
+<p>Η φόρμα δεν στέλνει τίποτα σε δικό μας server. Ανοίγει το πρόγραμμα email σας με έτοιμο μήνυμα, και εσείς αποφασίζετε αν θα το στείλετε. Αν το στείλετε, η Datalink χρησιμοποιεί τα στοιχεία σας μόνο για να σας απαντήσει.</p>
+<h2>Φιλοξενία</h2>
+<p>Το site φιλοξενείται στο GitHub Pages. Όπως κάθε web server, μπορεί να καταγράφει τεχνικά στοιχεία της επίσκεψης, όπως τη διεύθυνση IP, για λόγους ασφάλειας.</p>
+<h2>Τα δικαιώματά σας</h2>
+<p>Μπορείτε να ζητήσετε πρόσβαση, διόρθωση ή διαγραφή των στοιχείων σας στο <a href="mailto:{EMAIL}">{EMAIL}</a>.</p>
+<p class="note">Κείμενο σε αναθεώρηση. Τελευταία ενημέρωση: {TODAY}.</p>
+</div></section>
+''',
+)
+
+# 404 ------------------------------------------------------------------------------
+NOT_FOUND = f'''
+<div class="page-hero"><div class="wrap">
+<span class="eyebrow">Σφάλμα 404</span>
+<h1>Αυτή η σελίδα δεν υπάρχει πια</h1>
+<p class="lead">Το site της Datalink ανανεώθηκε και κάποιες διευθύνσεις άλλαξαν. Δοκιμάστε από εδώ:</p>
+<div class="btn-row" style="margin-top:22px"><a class="btn btn-primary" href="{SITE_URL}/">Αρχική</a><a class="btn btn-ghost" href="{SITE_URL}/luseis/">Λύσεις</a><a class="btn btn-ghost" href="{SITE_URL}/epikoinonia/">Επικοινωνία</a></div>
+</div></div>
+<section><div class="wrap"><div class="grid g4">{sol_cards(root=SITE_URL + "/")}</div></div></section>
+'''
+
+# ------------------------------------------------------------------ redirects
+REDIRECTS = {
+    "εμεις/": "etaireia/", "timelineselida/": "etaireia/", "διασφάλιση-ποιότητας/": "etaireia/#poiotita",
+    "βραβευση/": "etaireia/#vraveio", "επικοινωνια/": "epikoinonia/", "privacypolicy/": "aporrito/",
+    "συστηματα-erp/": "luseis/erp/", "συστηματα-crm/": "luseis/crm/", "εφαρμογεσ-λογιστικησ/": "luseis/erp/#logistiki",
+    "μισθοδοσια/": "luseis/erp/#misthodosia", "διαχειριση-λιανικησ/": "luseis/lianiki/", "cloud/": "luseis/cloud/",
+    "my-data/": "luseis/mydata-ilektroniki-timologisi/", "κατασκευή-b2b/": "luseis/eshop-b2b/",
+    "διασύνδεση-e-shop-softone/": "luseis/eshop-b2b/", "web-mobile-apps/": "luseis/web-mobile/",
+    "web-design-development/": "luseis/web-mobile/", "mars.html": "mars/",
+    "βιομηχανιεσ/": "kladoi/#viomihania", "φαρμακοβιομηχανιεσ/": "kladoi/#viomihania", "security/": "kladoi/",
+    "security-2/": "kladoi/", "supermarket/": "kladoi/#lianiki", "supermarket-2/": "kladoi/#lianiki", "λιανικη/": "kladoi/#lianiki",
+    "βιβλιοπωλεια/": "kladoi/#lianiki", "αρτοποιεια-ζαχαροπλαστεια/": "kladoi/#trofima", "εμπόριο-τροφίμων-κρεάτων/": "kladoi/#trofima",
+    "service/": "kladoi/#service", "service-2/": "kladoi/#service", "εμποριο-ανταλλακτικων/": "kladoi/#service",
+    "συντηρηση-εγκαταστασεων/": "kladoi/#service",
+}
+
+
+def redirect_html(target):
+    url = SITE_URL + "/" + target
+    return f'''<!DOCTYPE html><html lang="el"><head><meta charset="utf-8"><title>Η σελίδα μεταφέρθηκε | Datalink</title>
+<meta name="robots" content="noindex"><link rel="canonical" href="{url}"><meta http-equiv="refresh" content="0; url={url}">
+</head><body><p>Η σελίδα μεταφέρθηκε. <a href="{url}">Συνέχεια</a>.</p></body></html>
+'''
+
+
+# ------------------------------------------------------------------ write
+def write(rel, content):
+    p = ROOT / rel
+    p.parent.mkdir(parents=True, exist_ok=True)
+    p.write_text(content, encoding="utf-8")
+
+
+def main():
+    for path, d in pages.items():
+        write(path + "index.html", page(path, d["title"], d["desc"], d["body"], crumbs=d.get("crumbs"), schema=d.get("schema")))
+    write("404.html", page("", "Η σελίδα δεν βρέθηκε | Datalink", "Η σελίδα δεν βρέθηκε.", NOT_FOUND)
+          .replace('content="index, follow, max-image-preview:large"', 'content="noindex"'))
+    for src, dst in REDIRECTS.items():
+        write(src if src.endswith(".html") else src + "index.html", redirect_html(dst))
+
+    urls = "".join(f"<url><loc>{SITE_URL}/{p}</loc><lastmod>{TODAY}</lastmod></url>\n" for p in pages)
+    write("sitemap.xml", f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{urls}</urlset>\n')
+    if PREVIEW:
+        robots = "# Προεπισκόπηση: οι σελίδες έχουν noindex μέχρι να μεταφερθεί το domain.\nUser-agent: *\nAllow: /\n"
+    else:
+        robots = "User-agent: *\nAllow: /\n"
+    write("robots.txt", robots + f"\nSitemap: {SITE_URL}/sitemap.xml\n")
+
+    sol_lines = "\n".join(
+        f"- [{s[2]}]({SITE_URL}/{'mars/' if s[0] == 'mars' else 'luseis/' + s[0] + '/'}): {s[3]}" for s in SOLUTIONS)
+    faq_lines = "\n".join(f"### {q}\n{a}\n" for q, a in FAQ_HOME)
+    write("llms.txt", f"""# Datalink
+
+> Η Datalink είναι ελληνική εταιρεία μηχανογράφησης επιχειρήσεων στο Γαλάτσι Αθήνας, ενεργή από τον Μάιο του 2002. Είναι συνεργάτης της SoftOne από το 2005 και εγκαθιστά, παραμετροποιεί και υποστηρίζει το Soft1 ERP και τις εφαρμογές του. Έχει ISO 9001:2015 (TÜV Hellas) και το βραβείο Excellence in Customer Service της SoftOne (2017, 95% ικανοποίηση). Ανέπτυξε το MARS, σύστημα αναφορών για το SoftOne.
+
+## Βασικά στοιχεία
+- Επωνυμία: Datalink (DataLink)
+- Διεύθυνση: Κουρτίου 11-15, Γαλάτσι, Αττική
+- Τηλέφωνο: {PHONE_DISPLAY} ({PHONE_TEL})
+- Email: {EMAIL}
+- Αρ. ΓΕΜΗ: {GEMI}
+- Site: {FINAL_URL}
+- MARS Wiki: {MARS_WIKI}
+
+## Λύσεις
+{sol_lines}
+- [Λύσεις ανά κλάδο]({SITE_URL}/kladoi/): βιομηχανία, τρόφιμα, λιανική, service.
+- [Υποστήριξη]({SITE_URL}/ypostiriksi/): τηλέφωνο και απομακρυσμένη σύνδεση (AnyDesk, TeamViewer).
+- [Η εταιρεία]({SITE_URL}/etaireia/): ιστορία από το 2002, ISO, βραβεία.
+- [Επικοινωνία]({SITE_URL}/epikoinonia/)
+
+## Συχνές ερωτήσεις
+{faq_lines}""")
+    print(f"OK: {len(pages)} pages, {len(REDIRECTS)} redirects")
+
+
+if __name__ == "__main__":
+    main()

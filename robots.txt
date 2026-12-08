@@ -1,0 +1,5 @@
+# Προεπισκόπηση: οι σελίδες έχουν noindex μέχρι να μεταφερθεί το domain.
+User-agent: *
+Allow: /
+
+Sitemap: https://datalinkoe.github.io/Datalink_new_site/sitemap.xml
