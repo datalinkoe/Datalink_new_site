@@ -324,6 +324,11 @@ form.f{display:grid;gap:14px;background:#fff;border:1px solid var(--line);border
 .table-wrap table{border-collapse:collapse;width:100%;min-width:520px}
 .table-wrap th,.table-wrap td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
 .table-wrap th{color:var(--ink);font-weight:700}
+/* Διακόπτης γλώσσας */
+.lang-switch{font-weight:700;font-size:.85rem;color:var(--ink-2);text-decoration:none;border:1px solid var(--line);border-radius:8px;padding:6px 9px;margin-left:8px;line-height:1}
+.lang-switch:hover{background:var(--sand);color:var(--ink)}
+@media (max-width:1020px){.lang-switch{margin-left:auto;margin-right:10px;padding:10px 11px}.lang-switch+.header-cta+.burger,.lang-switch~.burger{margin-left:0}}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 .steps.v{grid-template-columns:1fr;gap:10px;margin:0 0 1.2em}.steps.v li{padding:16px 18px 16px 64px}.steps.v li::before{position:absolute;left:18px;top:16px;margin:0}.steps.v h3{font-size:1.05rem;margin:0 0 4px}.steps.v p{margin:0}
 /* Επιλογές σε φόρμες (demo, καριέρα) */
 .f fieldset.choices{border:0;margin:0;padding:0;min-width:0}
