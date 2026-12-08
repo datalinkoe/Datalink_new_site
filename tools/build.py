@@ -329,6 +329,15 @@ HERO_ART = '''<svg viewBox="0 0 460 400" role="img" aria-label="Δεδομένα
 </svg>'''
 
 
+def hero_art():
+    """Αν υπάρχει assets/img/mars-hero.webp, δείχνει το screenshot του MARS. Αλλιώς την εικόνα SVG."""
+    img = ROOT / "assets" / "img" / "mars-hero.webp"
+    if img.exists():
+        return ('<a class="hero-shot" href="mars/"><img src="assets/img/mars-hero.webp" width="1200" height="800" '
+                'alt="Οθόνη αναφοράς στο MARS: πωλήσεις φέτος δίπλα στο πέρυσι" fetchpriority="high"></a>')
+    return HERO_ART
+
+
 # ---------------------------------------------------------------- pages
 pages = {}
 
@@ -343,6 +352,7 @@ home_body = f'''
    <div class="btn-row">
     <a class="btn btn-primary" href="epikoinonia/?thema=demo">Ζητήστε επίδειξη {ico("arrow-right")}</a>
     <a class="btn btn-ghost" href="tel:{PHONE_TEL}">{ico("phone")} {PHONE_DISPLAY}</a>
+    <a class="btn btn-ghost" href="mars/">{ico("chart-column")} Δείτε το MARS</a>
    </div>
    <ul class="hero-points">
     <li>{ico("shield-check")} ISO 9001:2015</li>
@@ -350,7 +360,7 @@ home_body = f'''
     <li>{ico("headset")} Απομακρυσμένη υποστήριξη</li>
    </ul>
   </div>
-  <div class="hero-art">{HERO_ART}</div>
+  <div class="hero-art">{hero_art()}</div>
  </div>
 </section>
 
