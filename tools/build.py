@@ -11,7 +11,7 @@ import blog  # tools/blog.py: άρθρα του blog
 
 # ΜΙΑ ρύθμιση για το launch. True = προεπισκόπηση (noindex, URLs του GitHub Pages).
 # False = κανονικό site: χωρίς noindex, canonical/sitemap στο datalink.com.gr, αρχείο CNAME.
-PREVIEW = True
+PREVIEW = False
 # Κίτρινη μπάρα «Προεπισκόπηση» στην κορυφή. Ο Thanos ζήτησε να φύγει (8/12/2026). Το noindex μένει μέχρι το launch.
 SHOW_PREVIEW_BANNER = False
 PREVIEW_URL = "https://datalinkoe.github.io/Datalink_new_site"

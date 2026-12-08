@@ -13,25 +13,25 @@
 - MARS Wiki: https://mars-wiki.datalink.com.gr/
 
 ## Λύσεις
-- [ERP SoftOne](https://datalinkoe.github.io/Datalink_new_site/luseis/erp/): Εμπορική διαχείριση, λογιστική και μισθοδοσία σε ένα σύστημα.
-- [CRM](https://datalinkoe.github.io/Datalink_new_site/luseis/crm/): Πελάτες, ευκαιρίες, προσφορές και ενέργειες σε ένα σημείο.
-- [Cloud ERP](https://datalinkoe.github.io/Datalink_new_site/luseis/cloud/): Το SoftOne Cloud ERP σε Microsoft Azure, χωρίς δικό σας server.
-- [myDATA & ηλεκτρονική τιμολόγηση](https://datalinkoe.github.io/Datalink_new_site/luseis/mydata-ilektroniki-timologisi/): Σύνδεση με την ΑΑΔΕ και ηλεκτρονικά τιμολόγια.
-- [MARS: αναφορές για SoftOne](https://datalinkoe.github.io/Datalink_new_site/mars/): Το δικό μας σύστημα αναφορών, πάνω στα δεδομένα του SoftOne.
-- [E-shop & B2B](https://datalinkoe.github.io/Datalink_new_site/luseis/eshop-b2b/): Σύνδεση e-shop με το SoftOne και B2B για χονδρική.
-- [Λιανική & ταμεία](https://datalinkoe.github.io/Datalink_new_site/luseis/lianiki/): Ταμεία, καταστήματα και κεντρικό, συγχρονισμένα με το ERP.
-- [Web & mobile εφαρμογές](https://datalinkoe.github.io/Datalink_new_site/luseis/web-mobile/): Πρόσβαση στο SoftOne από browser, κινητό και tablet.
-- [Λύσεις ανά κλάδο](https://datalinkoe.github.io/Datalink_new_site/kladoi/): βιομηχανία, τρόφιμα, λιανική, service.
-- [Υποστήριξη](https://datalinkoe.github.io/Datalink_new_site/ypostiriksi/): τηλέφωνο και απομακρυσμένη σύνδεση (AnyDesk, TeamViewer).
-- [Η εταιρεία](https://datalinkoe.github.io/Datalink_new_site/etaireia/): ιστορία από το 2002, ISO, βραβεία.
-- [Επικοινωνία](https://datalinkoe.github.io/Datalink_new_site/epikoinonia/)
+- [ERP SoftOne](https://datalink.com.gr/luseis/erp/): Εμπορική διαχείριση, λογιστική και μισθοδοσία σε ένα σύστημα.
+- [CRM](https://datalink.com.gr/luseis/crm/): Πελάτες, ευκαιρίες, προσφορές και ενέργειες σε ένα σημείο.
+- [Cloud ERP](https://datalink.com.gr/luseis/cloud/): Το SoftOne Cloud ERP σε Microsoft Azure, χωρίς δικό σας server.
+- [myDATA & ηλεκτρονική τιμολόγηση](https://datalink.com.gr/luseis/mydata-ilektroniki-timologisi/): Σύνδεση με την ΑΑΔΕ και ηλεκτρονικά τιμολόγια.
+- [MARS: αναφορές για SoftOne](https://datalink.com.gr/mars/): Το δικό μας σύστημα αναφορών, πάνω στα δεδομένα του SoftOne.
+- [E-shop & B2B](https://datalink.com.gr/luseis/eshop-b2b/): Σύνδεση e-shop με το SoftOne και B2B για χονδρική.
+- [Λιανική & ταμεία](https://datalink.com.gr/luseis/lianiki/): Ταμεία, καταστήματα και κεντρικό, συγχρονισμένα με το ERP.
+- [Web & mobile εφαρμογές](https://datalink.com.gr/luseis/web-mobile/): Πρόσβαση στο SoftOne από browser, κινητό και tablet.
+- [Λύσεις ανά κλάδο](https://datalink.com.gr/kladoi/): βιομηχανία, τρόφιμα, λιανική, service.
+- [Υποστήριξη](https://datalink.com.gr/ypostiriksi/): τηλέφωνο και απομακρυσμένη σύνδεση (AnyDesk, TeamViewer).
+- [Η εταιρεία](https://datalink.com.gr/etaireia/): ιστορία από το 2002, ISO, βραβεία.
+- [Επικοινωνία](https://datalink.com.gr/epikoinonia/)
 
 ## Άρθρα (blog)
-- [Όλα τα άρθρα](https://datalinkoe.github.io/Datalink_new_site/blog/)
-- [Ηλεκτρονική τιμολόγηση B2B: τι ισχύει και πώς προετοιμάζεστε](https://datalinkoe.github.io/Datalink_new_site/blog/ilektroniki-timologisi-b2b/): Ποιες επιχειρήσεις έχουν υποχρέωση ηλεκτρονικής τιμολόγησης, τι αλλάζει από 1/2/2027, τι είναι ο πάροχος και τι πρέπει να ελέγξετε στο ERP σας.
-- [Φέτος ή πέρυσι; Πώς διαβάζετε τις πωλήσεις σας στο SoftOne με το MARS](https://datalinkoe.github.io/Datalink_new_site/blog/fetos-perysi-poliseis-softone-mars/): Πώς στήνετε στο MARS μια αναφορά πωλήσεων SoftOne που συγκρίνει φέτος με πέρυσι την ίδια μέρα, με ποσοστό μεταβολής, και ενημερώνεται μόνη της κάθε μέρα.
-- [Cloud ERP ή server στο γραφείο; Πώς διαλέγετε](https://datalinkoe.github.io/Datalink_new_site/blog/cloud-erp-i-server/): SoftOne Cloud ERP στο Microsoft Azure ή εγκατάσταση σε δικό σας server; Τα κριτήρια που μετράνε: πρόσβαση, υποδομή, αντίγραφα ασφαλείας, σύνδεση internet, κόστος.
-- [Αλλαγή ERP χωρίς άγχος: τα βήματα μιας σωστής μετάβασης](https://datalinkoe.github.io/Datalink_new_site/blog/metavasi-se-neo-erp/): Πρακτικός οδηγός για επιχειρήσεις που αλλάζουν ERP: καταγραφή, καθαρισμός δεδομένων, παραμετροποίηση, δοκιμές, εκπαίδευση, ημέρα έναρξης και μετά.
+- [Όλα τα άρθρα](https://datalink.com.gr/blog/)
+- [Ηλεκτρονική τιμολόγηση B2B: τι ισχύει και πώς προετοιμάζεστε](https://datalink.com.gr/blog/ilektroniki-timologisi-b2b/): Ποιες επιχειρήσεις έχουν υποχρέωση ηλεκτρονικής τιμολόγησης, τι αλλάζει από 1/2/2027, τι είναι ο πάροχος και τι πρέπει να ελέγξετε στο ERP σας.
+- [Φέτος ή πέρυσι; Πώς διαβάζετε τις πωλήσεις σας στο SoftOne με το MARS](https://datalink.com.gr/blog/fetos-perysi-poliseis-softone-mars/): Πώς στήνετε στο MARS μια αναφορά πωλήσεων SoftOne που συγκρίνει φέτος με πέρυσι την ίδια μέρα, με ποσοστό μεταβολής, και ενημερώνεται μόνη της κάθε μέρα.
+- [Cloud ERP ή server στο γραφείο; Πώς διαλέγετε](https://datalink.com.gr/blog/cloud-erp-i-server/): SoftOne Cloud ERP στο Microsoft Azure ή εγκατάσταση σε δικό σας server; Τα κριτήρια που μετράνε: πρόσβαση, υποδομή, αντίγραφα ασφαλείας, σύνδεση internet, κόστος.
+- [Αλλαγή ERP χωρίς άγχος: τα βήματα μιας σωστής μετάβασης](https://datalink.com.gr/blog/metavasi-se-neo-erp/): Πρακτικός οδηγός για επιχειρήσεις που αλλάζουν ERP: καταγραφή, καθαρισμός δεδομένων, παραμετροποίηση, δοκιμές, εκπαίδευση, ημέρα έναρξης και μετά.
 
 ## Συχνές ερωτήσεις
 ### Τι κάνει η Datalink;

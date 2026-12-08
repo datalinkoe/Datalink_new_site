@@ -15,7 +15,7 @@
 
 ## 2. Ενεργοποίηση
 
-- [ ] Στο `tools/build.py`: `PREVIEW = False`.
+- [x] Στο `tools/build.py`: `PREVIEW = False` (launch PR).
 - [ ] `python3 tools/build.py`. Με `PREVIEW = False` αυτόματα:
   - φεύγει το `noindex` από όλες τις σελίδες,
   - τα canonical URLs, το Open Graph και το JSON-LD δείχνουν στο `https://datalink.com.gr/...`,
@@ -24,13 +24,25 @@
   - δημιουργείται το αρχείο `CNAME` με `datalink.com.gr`.
 - [ ] Commit και push στο `main`.
 
-## 3. Domain και DNS
+## 3. Domain και DNS (TopHost)
 
-- [ ] GitHub → Settings → Pages → Custom domain: `datalink.com.gr`.
-- [ ] Στον πάροχο DNS: εγγραφές A για το `datalink.com.gr` προς τις IP του GitHub Pages (185.199.108.153, 185.199.109.153, 185.199.110.153, 185.199.111.153) και CNAME για το `www` προς `datalinkoe.github.io`. Επιβεβαιώστε τις IP στις [οδηγίες του GitHub](https://docs.github.com/pages/configuring-a-custom-domain-for-your-github-pages-site).
-- [ ] Μην αλλάξετε τις εγγραφές MX: το email πρέπει να συνεχίσει να δουλεύει.
-- [ ] Μόλις βγει το πιστοποιητικό: «Enforce HTTPS».
-- [ ] Το subdomain `mars-wiki.datalink.com.gr` πρέπει να μείνει όπως είναι.
+Τρέχουσα κατάσταση (έλεγχος 8/12/2026): nameservers `ns403/ns404.grserver.gr` (TopHost). Το `datalink.com.gr` και το `mail.datalink.com.gr` δείχνουν στον ίδιο server της TopHost (213.158.90.196). Το email (MX → `mail.datalink.com.gr`) μένει εκεί.
+
+**Σειρά:** πρώτα merge του launch PR (ορίζει το custom domain στο GitHub μέσω του `CNAME`), αμέσως μετά οι αλλαγές DNS.
+
+Στο TopHost: Πίνακας ελέγχου → Domains → datalink.com.gr → Διαχείριση DNS (DNS Zone Editor):
+
+| Όνομα | Τύπος | Τώρα | Νέα τιμή |
+|---|---|---|---|
+| `datalink.com.gr` | A | 213.158.90.196 | **4 εγγραφές:** 185.199.108.153, 185.199.109.153, 185.199.110.153, 185.199.111.153 |
+| `datalink.com.gr` | AAAA | 2a00:1c98:1010:1::ba | **4 εγγραφές:** 2606:50c0:8000::153, 2606:50c0:8001::153, 2606:50c0:8002::153, 2606:50c0:8003::153 (ή διαγραφή της AAAA) |
+| `www` | CNAME | datalink.com.gr | **datalinkoe.github.io** |
+
+**ΜΗΝ αλλάξετε:** `mail` (A 213.158.90.196), MX, TXT/SPF, `mars-wiki`, ούτε άλλες εγγραφές email (autodiscover, DKIM). **ΜΗΝ ακυρώσετε το hosting στην TopHost**: εκεί είναι το email.
+
+- [ ] GitHub → Settings → Pages: το Custom domain γράφει `datalink.com.gr` και ο έλεγχος DNS περνάει.
+- [ ] Μόλις βγει το πιστοποιητικό (λίγα λεπτά έως 1 ώρα): «Enforce HTTPS».
+- [ ] Προαιρετικά: GitHub → Settings (λογαριασμού) → Pages → «Add a verified domain», για προστασία από κατάληψη του domain.
 
 ## 4. Έλεγχος μετά το launch
 
