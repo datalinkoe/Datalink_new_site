@@ -1,0 +1,4 @@
+/* Εποχικό: Φθινόπωρο (1/9 έως 30/11). Μόνο μεταβλητές: το πώς εφαρμόζονται είναι στο assets/site.css. Οδηγός: THEMES.md */
+[data-season="autumn"]{--season:#d35400;--season-tint:rgba(211,84,0,0.15);
+  --season-art:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 150 96'%3E%3Cpath d='M60 20 C80 30 84 56 64 74 C44 56 40 30 60 20Z' fill='%23d35400' transform='rotate(-25 62 48)'/%3E%3Cpath d='M62 24 L64 80' stroke='%238e3b0b' stroke-width='1.8' transform='rotate(-25 62 48)'/%3E%3Cpath d='M108 36 C124 44 126 64 110 78 C94 64 92 44 108 36Z' fill='%23e6a23c' transform='rotate(30 110 58)'/%3E%3Cpath d='M109 40 L110 84' stroke='%239a6a14' stroke-width='1.6' transform='rotate(30 110 58)'/%3E%3Ccircle cx='30' cy='78' r='5' fill='%23a04000'/%3E%3Cpath d='M30 73 l2 -5' stroke='%236e3b16' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E")}
+[data-theme="tech"][data-season="autumn"]{--season-tint:rgba(211,84,0,0.35)}

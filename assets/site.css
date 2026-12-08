@@ -426,11 +426,20 @@ form.f{display:grid;gap:14px;background:var(--surface);border:1px solid var(--li
 .nav a,.header-cta .btn{white-space:nowrap}
 @media (max-width:1600px){[data-density="comfy"] .header-cta .btn-call-text{display:none}[data-density="comfy"] .nav a{padding:10px 10px}}
 .look label[hidden],.season-bar[hidden]{display:none}
-.look-season{border-top:1px solid var(--line-2);border-radius:0!important;padding-top:10px!important}
-.look-season input{accent-color:var(--teal-d)}
+.look-select{width:100%;font:inherit;font-size:.92rem;padding:7px 9px;border:1px solid var(--field);border-radius:6px;background:var(--surface);color:var(--text)}
 
-/* Εποχικό μήνυμα (μόνο όταν ισχύει εποχικό θέμα) */
-.season-bar{margin:0;padding:8px 16px;text-align:center;font-size:.9rem;font-weight:600;background:var(--teal-50);color:var(--ink)}
+/* Εποχικά (data-season): κάθε assets/themes/season-*.css ορίζει μόνο μεταβλητές:
+   --season (χρώμα τόνου), --season-tint (απαλό φόντο στην κορυφή), --season-art (μικρή διακοσμητική εικόνα). */
+[data-season] .hero,[data-season] .page-hero{position:relative}
+[data-season] .hero>.wrap,[data-season] .page-hero>.wrap{position:relative;z-index:1}
+[data-season] .hero::before,[data-season] .page-hero::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(900px 420px at 85% 0%,var(--season-tint,transparent),transparent 75%)}
+[data-season] .hero::after{content:"";position:absolute;right:max(16px,calc(50% - 600px));top:14px;width:170px;height:108px;pointer-events:none;background:var(--season-art,none) no-repeat center/contain}
+[data-season] .page-hero::after{content:"";position:absolute;right:max(16px,calc(50% - 600px));bottom:12px;width:110px;height:70px;pointer-events:none;opacity:.85;background:var(--season-art,none) no-repeat center/contain}
+@media (max-width:900px){[data-season] .hero::after,[data-season] .page-hero::after{display:none}}
+html[data-season] .eyebrow::before{background:var(--season)}
+html[data-season] .tab[aria-selected="true"]{border-bottom-color:var(--season)}
+/* Μήνυμα γιορτής (μόνο στις γιορτές) */
+.season-bar{margin:0;padding:8px 16px;text-align:center;font-size:.9rem;font-weight:600;background:var(--season-bar,var(--teal-50));color:var(--ink);border-bottom:1px solid var(--line-2)}
 
 /* Καρτέλες στην αρχική (θέματα με layout "tabs"): ενεργοποιούνται από το assets/look.js */
 .tabbar{position:sticky;top:var(--header);z-index:40;background:var(--header-bg);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
