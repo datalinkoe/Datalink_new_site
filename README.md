@@ -36,11 +36,17 @@ python3 tools/build.py
 - `llms.txt` με τα βασικά στοιχεία της εταιρείας για μηχανές AI.
 - Χωρίς cookies, analytics ή διαφημιστικά scripts.
 
-## Πριν μπει στο datalink.com.gr
+## Launch στο datalink.com.gr
 
-1. Στο `tools/build.py`: `PREVIEW = False` και `SITE_URL = "https://datalink.com.gr"`, μετά `python3 tools/build.py`.
-2. Αρχείο `CNAME` με `datalink.com.gr` και ρύθμιση DNS.
-3. Google Search Console: νέο sitemap και αίτημα αφαίρεσης των spam σελίδων του παλιού site.
+Μία ρύθμιση: `PREVIEW = False` στο `tools/build.py`. Όλα τα βήματα στο [LAUNCH_CHECKLIST.md](LAUNCH_CHECKLIST.md).
+
+## Περιεχόμενο που προσθέτετε εσείς
+
+- Λογότυπα πελατών: `assets/clients/`
+- Μαρτυρίες: `data/testimonials.json`
+- Screenshot MARS και φωτογραφία ομάδας: `assets/img/`
+
+Κάθε ενότητα εμφανίζεται μόνο όταν υπάρχει το υλικό.
 
 ## Άδειες
 

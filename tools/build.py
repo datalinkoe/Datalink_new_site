@@ -4,16 +4,16 @@
 Τρέξιμο:  python3 tools/build.py
 Γράφει τα HTML, sitemap.xml, robots.txt και llms.txt στη ρίζα του repo.
 
-Πριν το site πάει στο datalink.com.gr:
-  PREVIEW = False   (βγάζει το noindex και τη μπάρα προεπισκόπησης)
-  SITE_URL = "https://datalink.com.gr"
-  και πρόσθεσε αρχείο CNAME με το domain.
+Για το launch: PREVIEW = False (δείτε LAUNCH_CHECKLIST.md).
 """
 import json, os, html, datetime, pathlib, re
 
+# ΜΙΑ ρύθμιση για το launch. True = προεπισκόπηση (noindex + κίτρινη μπάρα, URLs του GitHub Pages).
+# False = κανονικό site: χωρίς noindex και μπάρα, canonical/sitemap στο datalink.com.gr, αρχείο CNAME.
 PREVIEW = True
-SITE_URL = "https://datalinkoe.github.io/Datalink_new_site"
+PREVIEW_URL = "https://datalinkoe.github.io/Datalink_new_site"
 FINAL_URL = "https://datalink.com.gr"
+SITE_URL = PREVIEW_URL if PREVIEW else FINAL_URL
 MARS_WIKI = "https://mars-wiki.datalink.com.gr/"
 # Κλειδί Web3Forms (δημόσιο, ασφαλές να φαίνεται). Κενό = η φόρμα ανοίγει το email του επισκέπτη.
 WEB3FORMS_KEY = ""
@@ -1120,6 +1120,11 @@ def main():
         robots = "# Προεπισκόπηση: οι σελίδες έχουν noindex μέχρι να μεταφερθεί το domain.\nUser-agent: *\nAllow: /\n"
     else:
         robots = "User-agent: *\nAllow: /\n"
+    cname = ROOT / "CNAME"
+    if PREVIEW:
+        cname.unlink(missing_ok=True)
+    else:
+        write("CNAME", FINAL_URL.split("://", 1)[1] + "\n")
     write("robots.txt", robots + f"\nSitemap: {SITE_URL}/sitemap.xml\n")
 
     sol_lines = "\n".join(
