@@ -269,7 +269,7 @@ document.querySelectorAll('[data-cc-open]').forEach(function(b){{b.addEventListe
     <div class="foot-grid">
       <div>
         <a class="foot-logo" href="{u("")}"><img src="{u("assets/datalink-logo.png")}" alt="Datalink" width="458" height="123" loading="lazy"></a>
-        <p>Μηχανογράφηση επιχειρήσεων από το 2002. Συνεργάτης της SoftOne, με πιστοποίηση ISO 9001:2015.</p>
+        <p>Μηχανογράφηση επιχειρήσεων από το 2002. Συνεργάτης της SoftOne από το 2005, με πιστοποίηση ISO 9001:2015.</p>
         <div class="social">{"".join(f'<a href="{v}" rel="noopener">{k}</a>' for k, v in SOCIAL.items())}</div>
       </div>
       <div>
@@ -436,8 +436,8 @@ home_body = f'''
 <section class="hero">
  <div class="wrap hero-grid">
   <div>
-   <span class="eyebrow">Datalink · Συνεργάτης SoftOne από το 2005</span>
-   <h1>Μηχανογράφηση επιχειρήσεων με <span class="hl">SoftOne</span>, από το 2002.</h1>
+   <span class="eyebrow">Datalink · Γαλάτσι, Αθήνα</span>
+   <h1>Μηχανογράφηση επιχειρήσεων από το 2002. Με <span class="hl">SoftOne</span> από το 2005.</h1>
    <p class="lead">Η Datalink εγκαθιστά, παραμετροποιεί και υποστηρίζει το ERP της SoftOne και ό,τι το συνδέει με την καθημερινή δουλειά σας: CRM, cloud, myDATA, e-shop και B2B. Και με το δικό μας MARS βλέπετε τα νούμερά σας όπως τα θέλετε.</p>
    <div class="btn-row">
     <a class="btn btn-primary" href="epikoinonia/?thema=demo">Ζητήστε επίδειξη {ico("arrow-right")}</a>
@@ -559,8 +559,8 @@ home_body = f'''
 ''' + cta_band()
 
 pages[""] = dict(
-    title="Datalink | Μηχανογράφηση επιχειρήσεων & SoftOne ERP από το 2002",
-    desc="Η Datalink εγκαθιστά και υποστηρίζει SoftOne ERP, CRM, Cloud, myDATA και e-shop/B2B από το 2002. ISO 9001:2015. Δημιουργός του MARS για αναφορές στο SoftOne.",
+    title="Datalink | Μηχανογράφηση επιχειρήσεων από το 2002, συνεργάτης SoftOne",
+    desc="Η Datalink, στη μηχανογράφηση από το 2002 και συνεργάτης της SoftOne από το 2005, εγκαθιστά και υποστηρίζει SoftOne ERP, CRM, Cloud, myDATA και e-shop/B2B. ISO 9001:2015. Δημιουργός του MARS για αναφορές στο SoftOne.",
     body=home_body,
     schema=[faq_schema(FAQ_HOME)],
 )
