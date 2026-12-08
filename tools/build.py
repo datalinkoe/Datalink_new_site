@@ -15,6 +15,8 @@ PREVIEW = True
 SITE_URL = "https://datalinkoe.github.io/Datalink_new_site"
 FINAL_URL = "https://datalink.com.gr"
 MARS_WIKI = "https://mars-wiki.datalink.com.gr/"
+# Κλειδί Web3Forms (δημόσιο, ασφαλές να φαίνεται). Κενό = η φόρμα ανοίγει το email του επισκέπτη.
+WEB3FORMS_KEY = ""
 TODAY = datetime.date.today().isoformat()
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -942,24 +944,38 @@ pages["epikoinonia/"] = dict(
 <li><div class="card-ico o">{ico("chart-column")}</div><div><b>MARS</b><a href="mailto:mars@datalink.com.gr">mars@datalink.com.gr</a></div></li>
 </ul>
 </div>
-<form class="f" id="contact-form" action="mailto:{EMAIL}" method="post" enctype="text/plain">
+<form class="f" id="contact-form" action="https://api.web3forms.com/submit" method="post" novalidate>
 <h2 style="font-size:1.4rem;margin:0">Στείλτε μας μήνυμα</h2>
-<div class="row2"><label>Ονοματεπώνυμο *<input name="name" autocomplete="name" required></label><label>Εταιρεία<input name="company" autocomplete="organization"></label></div>
-<div class="row2"><label>Email *<input type="email" name="email" autocomplete="email" required></label><label>Τηλέφωνο<input type="tel" name="phone" autocomplete="tel"></label></div>
+<input type="hidden" name="access_key" value="{WEB3FORMS_KEY}">
+<input type="hidden" name="from_name" value="Site Datalink">
+<input type="hidden" name="subject" id="f-subject" value="Νέο μήνυμα από το site">
+<div style="position:absolute;left:-9999px" aria-hidden="true"><label>Αφήστε κενό<input type="text" name="website" tabindex="-1" autocomplete="off"></label><input type="checkbox" name="botcheck" tabindex="-1"></div>
+<div class="row2"><label>Ονοματεπώνυμο *<input name="name" autocomplete="name" required maxlength="120"></label><label>Εταιρεία<input name="company" autocomplete="organization" maxlength="120"></label></div>
+<div class="row2"><label>Email *<input type="email" name="email" autocomplete="email" required maxlength="160"></label><label>Τηλέφωνο<input type="tel" name="phone" autocomplete="tel" maxlength="40"></label></div>
 <label>Θέμα<select name="topic" id="topic">{"".join(f'<option value="{v}">{esc(t)}</option>' for v, t in TOPICS)}</select></label>
-<label>Μήνυμα *<textarea name="message" required placeholder="Πείτε μας τι χρειάζεστε"></textarea></label>
-<label class="consent"><input type="checkbox" required> <span>Συμφωνώ να χρησιμοποιηθούν τα στοιχεία μου για να μου απαντήσει η Datalink, όπως περιγράφει η <a href="../aporrito/">πολιτική απορρήτου</a>.</span></label>
-<button class="btn btn-primary" type="submit">Ετοιμασία email {ico("arrow-right")}</button>
-<p class="small muted" style="margin:0">Το κουμπί ανοίγει το πρόγραμμα email σας με έτοιμο μήνυμα προς {EMAIL}. Το στέλνετε εσείς.</p>
+<label>Μήνυμα *<textarea name="message" required maxlength="5000" placeholder="Πείτε μας τι χρειάζεστε"></textarea></label>
+<label class="consent"><input type="checkbox" name="consent" value="Ναι" required> <span>Συμφωνώ να χρησιμοποιηθούν τα στοιχεία μου για να μου απαντήσει η Datalink, όπως περιγράφει η <a href="../aporrito/">πολιτική απορρήτου</a>.</span></label>
+<button class="btn btn-primary" type="submit" id="f-btn">Αποστολή μηνύματος {ico("arrow-right")}</button>
+<p class="form-status" id="f-status" role="status" aria-live="polite"></p>
+<p class="small muted" style="margin:0">Ή στείλτε email απευθείας στο <a href="mailto:{EMAIL}">{EMAIL}</a>.</p>
 </form>
 </div></section>
 <script>
-(function(){{var f=document.getElementById('contact-form'),t=document.getElementById('topic');
+(function(){{var f=document.getElementById('contact-form'),t=document.getElementById('topic'),st=document.getElementById('f-status'),btn=document.getElementById('f-btn'),t0=Date.now();
 var q=new URLSearchParams(location.search).get('thema');if(q){{for(var i=0;i<t.options.length;i++)if(t.options[i].value===q)t.selectedIndex=i;}}
-f.addEventListener('submit',function(e){{e.preventDefault();if(!f.reportValidity())return;var d=new FormData(f);
-var subj='Επικοινωνία από το site: '+t.options[t.selectedIndex].text;
-var b='Όνομα: '+d.get('name')+'\\nΕταιρεία: '+(d.get('company')||'-')+'\\nEmail: '+d.get('email')+'\\nΤηλέφωνο: '+(d.get('phone')||'-')+'\\n\\n'+d.get('message');
-location.href='mailto:{EMAIL}?subject='+encodeURIComponent(subj)+'&body='+encodeURIComponent(b);}});}})();
+function show(cls,msg){{st.className='form-status '+cls;st.textContent=msg;}}
+function mailto(d){{var b='Όνομα: '+d.get('name')+'\\nΕταιρεία: '+(d.get('company')||'-')+'\\nEmail: '+d.get('email')+'\\nΤηλέφωνο: '+(d.get('phone')||'-')+'\\n\\n'+d.get('message');
+location.href='mailto:{EMAIL}?subject='+encodeURIComponent(document.getElementById('f-subject').value)+'&body='+encodeURIComponent(b);}}
+f.addEventListener('submit',function(e){{e.preventDefault();if(!f.checkValidity()){{f.reportValidity();return;}}
+var d=new FormData(f);document.getElementById('f-subject').value='Site Datalink: '+t.options[t.selectedIndex].text+' ('+d.get('name')+')';d=new FormData(f);
+if(d.get('website')||d.get('botcheck')||Date.now()-t0<3000){{show('ok','Ευχαριστούμε, λάβαμε το μήνυμά σας.');return;}}
+d.set('topic',t.options[t.selectedIndex].text);d.delete('website');
+if(!d.get('access_key')){{mailto(d);return;}}
+btn.disabled=true;show('','Αποστολή…');
+fetch(f.action,{{method:'POST',headers:{{'Accept':'application/json'}},body:d}}).then(function(r){{return r.json().then(function(j){{return {{ok:r.ok&&j.success}};}});}})
+.then(function(r){{if(r.ok){{f.reset();show('ok','Ευχαριστούμε! Λάβαμε το μήνυμά σας και θα σας απαντήσουμε σύντομα.');}}else throw 0;}})
+.catch(function(){{show('err','Δεν στάλθηκε. Καλέστε μας στο {PHONE_DISPLAY} ή στείλτε email στο {EMAIL}.');}})
+.finally(function(){{btn.disabled=false;}});}});}})();
 </script>
 ''',
 )
@@ -967,7 +983,7 @@ location.href='mailto:{EMAIL}?subject='+encodeURIComponent(subj)+'&body='+encode
 # PRIVACY ------------------------------------------------------------------------
 pages["aporrito/"] = dict(
     title="Απόρρητο και cookies | Datalink",
-    desc="Πώς χειρίζεται η Datalink τα προσωπικά δεδομένα στο site: χωρίς cookies, χωρίς analytics, η φόρμα ανοίγει το δικό σας email.",
+    desc="Πώς χειρίζεται η Datalink τα προσωπικά δεδομένα στο site: χωρίς cookies, χωρίς analytics, και η φόρμα επικοινωνίας μέσω Web3Forms.",
     crumbs=[("aporrito/", "Απόρρητο & cookies")],
     body=f'''
 <div class="page-hero"><div class="wrap">{{{{CRUMBS}}}}
@@ -978,7 +994,7 @@ pages["aporrito/"] = dict(
 <h2>Cookies</h2>
 <p>Το site δεν χρησιμοποιεί cookies, εργαλεία analytics ή διαφημιστικά scripts. Γι' αυτό δεν σας ζητάμε συγκατάθεση.</p>
 <h2>Φόρμα επικοινωνίας</h2>
-<p>Η φόρμα δεν στέλνει τίποτα σε δικό μας server. Ανοίγει το πρόγραμμα email σας με έτοιμο μήνυμα, και εσείς αποφασίζετε αν θα το στείλετε. Αν το στείλετε, η Datalink χρησιμοποιεί τα στοιχεία σας μόνο για να σας απαντήσει.</p>
+<p>Όταν στέλνετε τη φόρμα, τα στοιχεία που γράφετε (όνομα, εταιρεία, email, τηλέφωνο, μήνυμα) περνούν από την υπηρεσία <a href="https://web3forms.com/privacy" rel="noopener">Web3Forms</a> και φτάνουν ως email στη Datalink. Η Datalink τα χρησιμοποιεί μόνο για να σας απαντήσει και δεν τα δίνει σε τρίτους για διαφήμιση. Αν προτιμάτε, μπορείτε να μας στείλετε email απευθείας.</p>
 <h2>Φιλοξενία</h2>
 <p>Το site φιλοξενείται στο GitHub Pages. Όπως κάθε web server, μπορεί να καταγράφει τεχνικά στοιχεία της επίσκεψης, όπως τη διεύθυνση IP, για λόγους ασφάλειας.</p>
 <h2>Τα δικαιώματά σας</h2>

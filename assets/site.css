@@ -278,3 +278,5 @@ form.f{display:grid;gap:14px;background:#fff;border:1px solid var(--line);border
   a.card .more{display:none}
   .stat{padding:16px}.stat b{font-size:1.45rem}.stat span{font-size:.85rem;line-height:1.4;display:block}
 }
+.form-status{margin:0;font-weight:600;min-height:1.2em}.form-status.ok{color:#0b6b3a}.form-status.err{color:#b42318}
+.f button[disabled]{opacity:.6;cursor:wait}
