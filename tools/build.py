@@ -183,28 +183,46 @@ THEMES = [
     dict(id="tech", el="Τεχνολογικό", en="Tech", layout="tabs", color="#0a1118"),
     dict(id="simple", el="Κλασικό", en="Classic", layout="page", color="#ffffff"),
 ]
-# Εποχικά: μπαίνουν από πάνω σε όποιο θέμα έχει διαλέξει ο επισκέπτης, μόνο μέσα στις ημερομηνίες
-# (ελέγχονται στον browser, άρα δεν χρειάζεται νέο build για να ξεκινήσουν ή να σταματήσουν).
-# Ο επισκέπτης μπορεί να τα κλείσει από το «Aa». Προεπισκόπηση οποτεδήποτε: ?season=<id>
+# Εποχικά: μπαίνουν ΠΑΝΩ από όποιο θέμα έχει ο επισκέπτης και αλλάζουν μόνα τους κάθε χρονιά.
+# Οι ημερομηνίες ελέγχονται στον browser, άρα δεν χρειάζεται build για να αλλάξει η εποχή.
+# Οι γιορτές (holiday=True) έχουν προτεραιότητα από τις 4 εποχές.
+# Κανόνες: ("fixed", "ΜΜ-ΗΗ", "ΜΜ-ΗΗ") ίδιες μέρες κάθε χρόνο (μπορεί να περνά την αλλαγή χρόνου)
+#          ("easter", από, έως)       μέρες πριν/μετά το Ορθόδοξο Πάσχα, που υπολογίζεται για κάθε χρονιά
+# Ο επισκέπτης διαλέγει στο «Aa»: Αυτόματα (προεπιλογή), Χωρίς, ή μία συγκεκριμένη.
+# Προεπισκόπηση οποτεδήποτε: ?season=<id>. Οδηγός: THEMES.md
 SEASONS = [
-    dict(id="pascha-2027", el="Πάσχα", en="Easter", start="2027-04-26", end="2027-05-05",
-         greet_el="Καλό Πάσχα και χρόνια πολλά από την ομάδα της Datalink.",
-         greet_en="Happy Easter from the Datalink team."),
+    dict(id="christmas", el="Χριστούγεννα", en="Christmas", holiday=True, rule=("fixed", "12-15", "12-31"),
+         greet_el="Καλά Χριστούγεννα από την ομάδα της Datalink.", greet_en="Merry Christmas from the Datalink team."),
+    dict(id="newyear", el="Πρωτοχρονιά", en="New Year", holiday=True, rule=("fixed", "01-01", "01-06"),
+         greet_el="Καλή και δημιουργική χρονιά από την ομάδα της Datalink.", greet_en="Happy New Year from the Datalink team."),
+    dict(id="easter", el="Πάσχα", en="Easter", holiday=True, rule=("easter", -7, 7),  # Κυριακή των Βαΐων έως Κυριακή του Θωμά
+         greet_el="Καλό Πάσχα και χρόνια πολλά από την ομάδα της Datalink.", greet_en="Happy Easter from the Datalink team."),
+    dict(id="spring", el="Άνοιξη", en="Spring", rule=("fixed", "03-01", "05-31")),
+    dict(id="summer", el="Καλοκαίρι", en="Summer", rule=("fixed", "06-01", "08-31")),
+    dict(id="autumn", el="Φθινόπωρο", en="Autumn", rule=("fixed", "09-01", "11-30")),
+    dict(id="winter", el="Χειμώνας", en="Winter", rule=("fixed", "12-01", "02-29")),
 ]
 DENSITY = [("compact", "Συμπαγές", "Compact"), ("normal", "Κανονικό", "Standard"), ("comfy", "Άνετο", "Large")]
 
 _look_cfg = json.dumps({
     "t": [t["id"] for t in THEMES], "L": {t["id"]: t["layout"] for t in THEMES}, "C": {t["id"]: t["color"] for t in THEMES},
-    "S": [[x["id"], x["start"], x["end"]] for x in SEASONS],
+    "S": [[x["id"], *x["rule"]] for x in sorted(SEASONS, key=lambda x: not x.get("holiday"))],
 }, separators=(",", ":"))
+# Τρέχει στο <head>, πριν το CSS (χωρίς «αναβόσβημα»). Βάζει data-theme, data-density, data-layout, data-season.
+# c.auto = η εποχή που ισχύει σήμερα (τη δείχνει το «Aa»). Ορθόδοξο Πάσχα: αλγόριθμος Meeus (Ιουλιανό) + 13 μέρες.
 LOOK_HEAD_JS = ("(function(){var d=document.documentElement,c=window.DL_LOOK=" + _look_cfg + ",s={},q=location.search,m,"
-    "n=new Date(),p=function(x){return(x<10?'0':'')+x},today=n.getFullYear()+'-'+p(n.getMonth()+1)+'-'+p(n.getDate());"
+    "n=new Date(),p=function(x){return(x<10?'0':'')+x},md=p(n.getMonth()+1)+'-'+p(n.getDate()),"
+    "ea=function(y){var a=y%4,b=y%7,k=y%19,e=(19*k+15)%30,f=(2*a+4*b-e+34)%7,t=new Date(y,Math.floor((e+f+114)/31)-1,(e+f+114)%31+14);return t},"
+    "day=function(t){return Math.round(new Date(t.getFullYear(),t.getMonth(),t.getDate())/864e5)};"
     "try{s=JSON.parse(localStorage.getItem('dl-look')||'{}')||{}}catch(e){}"
     "m=q.match(/[?&]theme=([a-z0-9-]+)/);var t=m?m[1]:s.t;if(c.t.indexOf(t)>-1)d.setAttribute('data-theme',t);"
     "if(/^(compact|normal|comfy)$/.test(s.d))d.setAttribute('data-density',s.d);"
     "d.setAttribute('data-layout',c.L[d.getAttribute('data-theme')]||'page');"
-    "m=q.match(/[?&]season=([a-z0-9-]+)/);"
-    "c.S.forEach(function(x){if(m?m[1]===x[0]:(today>=x[1]&&today<=x[2]&&s.off!==x[0]))d.setAttribute('data-season',x[0])});})();")
+    "c.ids=c.S.map(function(x){return x[0]});"
+    "c.auto=(c.S.filter(function(x){if(x[1]==='easter'){var g=day(n)-day(ea(n.getFullYear()));return g>=x[2]&&g<=x[3]}"
+    "return x[2]<=x[3]?(md>=x[2]&&md<=x[3]):(md>=x[2]||md<=x[3])})[0]||[''])[0];"
+    "m=q.match(/[?&]season=([a-z0-9-]+)/);var w=m?m[1]:(s.s||'auto');if(w==='auto')w=c.auto;"
+    "if(c.ids.indexOf(w)>-1)d.setAttribute('data-season',w);})();")
 THEMES_CSS_FILES = sorted((ROOT / "assets" / "themes").glob("*.css"))
 
 
@@ -217,15 +235,16 @@ def build_themes_css():
 
 def look_html(lang):
     en = lang == "en"
-    lbl = ("Appearance", "Theme", "Size", "Saved on this device only.", "Seasonal look") if en else \
-          ("Εμφάνιση", "Θέμα", "Μέγεθος", "Μένει μόνο σε αυτή τη συσκευή.", "Εορταστική εμφάνιση")
+    lbl = ("Appearance", "Theme", "Size", "Saved on this device only.", "Season", "Automatic", "None") if en else \
+          ("Εμφάνιση", "Θέμα", "Μέγεθος", "Μένει μόνο σε αυτή τη συσκευή.", "Εποχή", "Αυτόματα", "Χωρίς")
     th = "".join(f'<label><input type="radio" name="dl-t" value="{t["id"]}"{" checked" if i == 0 else ""}> {t["en" if en else "el"]}</label>'
                  for i, t in enumerate(THEMES))
     de = "".join(f'<label><input type="radio" name="dl-d" value="{k}"{" checked" if k == "normal" else ""}> {e if en else g}</label>'
                  for k, g, e in DENSITY)
-    se = "".join(f'<label class="look-season" data-season-opt="{x["id"]}" hidden><input type="checkbox" name="dl-s" value="{x["id"]}" checked> '
-                 f'{lbl[4]}: {x["en" if en else "el"]}</label>' for x in SEASONS)
-    greet = "".join(f'<p class="season-bar" data-season-bar="{x["id"]}" hidden>{esc(x["greet_en" if en else "greet_el"])}</p>' for x in SEASONS)
+    se = (f'<fieldset><legend>{lbl[4]}</legend><select name="dl-s" class="look-select" aria-label="{lbl[4]}">'
+          f'<option value="auto">{lbl[5]}</option><option value="off">{lbl[6]}</option>'
+          + "".join(f'<option value="{x["id"]}">{x["en" if en else "el"]}</option>' for x in SEASONS) + '</select></fieldset>')
+    greet = "".join(f'<p class="season-bar" data-season-bar="{x["id"]}" hidden>{esc(x["greet_en" if en else "greet_el"])}</p>' for x in SEASONS if x.get("holiday"))
     return (f'<details class="look"><summary title="{lbl[0]}"><span aria-hidden="true">Aa</span><span class="sr-only">{lbl[0]}</span></summary>'
             f'<div class="look-pop"><fieldset><legend>{lbl[1]}</legend>{th}</fieldset>'
             f'<fieldset><legend>{lbl[2]}</legend>{de}</fieldset>{se}<p class="look-note">{lbl[3]}</p></div></details>'), greet

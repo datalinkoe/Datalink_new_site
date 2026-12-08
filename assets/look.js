@@ -6,16 +6,16 @@
   function load() { try { return JSON.parse(localStorage.getItem(K) || '{}') || {}; } catch (e) { return {}; } }
   function save(o) { try { var s = load(); for (var k in o) s[k] = o[k]; localStorage.setItem(K, JSON.stringify(s)); } catch (e) {} }
 
-  /* ---------- Εποχικό: ποιο ισχύει τώρα (το έχει ήδη βάλει το script του <head>) ---------- */
-  function today() { var n = new Date(), p = function (x) { return (x < 10 ? '0' : '') + x; }; return n.getFullYear() + '-' + p(n.getMonth() + 1) + '-' + p(n.getDate()); }
-  var forced = (location.search.match(/[?&]season=([a-z0-9-]+)/) || [])[1];
-  var running = c.S.filter(function (x) { return forced ? forced === x[0] : (today() >= x[1] && today() <= x[2]); }).map(function (x) { return x[0]; })[0];
+  /* ---------- Εποχικό: ποιο ισχύει το βάζει το script του <head> (c.auto = της ημέρας) ---------- */
+  var sel = l && l.querySelector('select[name=dl-s]');
+  if (sel && c.auto) {
+    var o = sel.querySelector('option[value="' + c.auto + '"]'), a = sel.querySelector('option[value=auto]');
+    if (o && a) a.textContent += ' (' + o.textContent + ')';
+  }
   function syncSeason() {
-    var on = d.getAttribute('data-season');
+    var on = d.getAttribute('data-season') || '';
     document.querySelectorAll('[data-season-bar]').forEach(function (b) { b.hidden = b.getAttribute('data-season-bar') !== on; });
-    document.querySelectorAll('[data-season-opt]').forEach(function (o) {
-      var id = o.getAttribute('data-season-opt'); o.hidden = id !== running; o.querySelector('input').checked = id === on;
-    });
+    if (sel) { var v = load().s || 'auto'; if (location.search.indexOf('season=') > -1) v = on || 'off'; sel.value = v; }
   }
 
   /* ---------- Καρτέλες (tabs) στην αρχική, για θέματα με layout "tabs" ---------- */
@@ -81,8 +81,9 @@
   l.addEventListener('change', function (e) {
     var i = e.target;
     if (i.name === 'dl-s') {
-      if (i.checked) d.setAttribute('data-season', i.value); else d.removeAttribute('data-season');
-      save({ off: i.checked ? '' : i.value });
+      var w = i.value === 'auto' ? c.auto : i.value;
+      if (w && w !== 'off') d.setAttribute('data-season', w); else d.removeAttribute('data-season');
+      save({ s: i.value });
     } else {
       d.setAttribute(i.name === 'dl-t' ? 'data-theme' : 'data-density', i.value);
       save(i.name === 'dl-t' ? { t: i.value } : { d: i.value });
