@@ -284,6 +284,8 @@ document.querySelectorAll('[data-cc-open]').forEach(function(b){{b.addEventListe
           <li><a href="{u("ypostiriksi/")}">Υποστήριξη</a></li>
           <li><a href="{u("blog/")}">Blog</a></li>
           <li><a href="{u("epikoinonia/")}">Επικοινωνία</a></li>
+          <li><a href="{u("demo/")}">Ζητήστε επίδειξη</a></li>
+          <li><a href="{u("karriera/")}">Καριέρα</a></li>
           <li><a href="{u("aporrito/")}">Πολιτική απορρήτου &amp; cookies</a></li>{cookie_link}
         </ul>
       </div>
@@ -440,7 +442,7 @@ home_body = f'''
    <h1>Μηχανογράφηση επιχειρήσεων <span class="hl">από το 2002</span>.</h1>
    <p class="lead">Η Datalink εγκαθιστά, παραμετροποιεί και υποστηρίζει το ERP της SoftOne και ό,τι το συνδέει με την καθημερινή δουλειά σας: CRM, cloud, myDATA, e-shop και B2B. Και με το δικό μας MARS βλέπετε τα νούμερά σας όπως τα θέλετε.</p>
    <div class="btn-row">
-    <a class="btn btn-primary" href="epikoinonia/?thema=demo">Ζητήστε επίδειξη {ico("arrow-right")}</a>
+    <a class="btn btn-primary" href="demo/">Ζητήστε επίδειξη {ico("arrow-right")}</a>
     <a class="btn btn-ghost" href="tel:{PHONE_TEL}">{ico("phone")} {PHONE_DISPLAY}</a>
     <a class="btn btn-ghost" href="mars/">{ico("chart-column")} Δείτε το MARS</a>
    </div>
@@ -618,7 +620,7 @@ def sol_page(slug, h1, lead, summary, content, faq=None, aside_extra="", service
 <span class="eyebrow">{ico(s[1])} Λύσεις</span>
 <h1>{h1}</h1>
 <p class="lead">{lead}</p>
-<div class="btn-row" style="margin-top:22px"><a class="btn btn-primary" href="{{{{ROOT}}}}epikoinonia/?thema={slug}">Ζητήστε επίδειξη {ico("arrow-right")}</a><a class="btn btn-ghost" href="tel:{PHONE_TEL}">{ico("phone")} {PHONE_DISPLAY}</a></div>
+<div class="btn-row" style="margin-top:22px"><a class="btn btn-primary" href="{{{{ROOT}}}}demo/?lusi={slug}">Ζητήστε επίδειξη {ico("arrow-right")}</a><a class="btn btn-ghost" href="tel:{PHONE_TEL}">{ico("phone")} {PHONE_DISPLAY}</a></div>
 </div></div>
 <section><div class="wrap two-col">
 <article class="prose">
@@ -1083,6 +1085,124 @@ st.className='form-status ok';st.textContent='Άνοιξε το πρόγραμμ
 ''',
 )
 
+# MAILTO FORMS (κοινό script) ------------------------------------------------------
+def mailto_js(form_id, subject_prefix, ok_msg="Άνοιξε το πρόγραμμα email σας με το μήνυμα έτοιμο. Πατήστε «Αποστολή» εκεί."):
+    """Μαζεύει τα πεδία της φόρμας (data-l = ετικέτα) και ανοίγει το email του επισκέπτη."""
+    return f'''<script>
+(function(){{var f=document.getElementById('{form_id}'),st=f.querySelector('.form-status');
+var q=new URLSearchParams(location.search);
+f.querySelectorAll('[data-q]').forEach(function(el){{var v=q.get(el.getAttribute('data-q'));if(!v)return;
+if(el.type==='checkbox'){{if(el.value===v)el.checked=true;}}else{{for(var i=0;i<el.options.length;i++)if(el.options[i].value===v)el.selectedIndex=i;}}}});
+f.addEventListener('submit',function(e){{e.preventDefault();if(!f.checkValidity()){{f.reportValidity();return;}}
+var lines=[],seen={{}};
+f.querySelectorAll('[data-l]').forEach(function(el){{var l=el.getAttribute('data-l');if(seen[l])return;
+var v;if(el.type==='checkbox'){{seen[l]=1;v=[].map.call(f.querySelectorAll('[data-l="'+l+'"]:checked'),function(c){{return c.getAttribute('data-t')||c.value;}}).join(', ');}}
+else if(el.tagName==='SELECT'){{v=el.options[el.selectedIndex].text;}}else v=el.value.trim();
+lines.push(l+': '+(v||'-'));}});
+var n=(f.querySelector('[name=name]')||{{}}).value||'';
+location.href='mailto:{EMAIL}?subject='+encodeURIComponent('{subject_prefix} ('+n+')')+'&body='+encodeURIComponent(lines.join('\\n'));
+st.className='form-status ok';st.textContent='{ok_msg}';}});}})();
+</script>'''
+
+
+def contact_fields():
+    return '''<div class="row2"><label>Ονοματεπώνυμο *<input name="name" data-l="Όνομα" autocomplete="name" required maxlength="120"></label><label>Εταιρεία<input name="company" data-l="Εταιρεία" autocomplete="organization" maxlength="120"></label></div>
+<div class="row2"><label>Email *<input type="email" name="email" data-l="Email" autocomplete="email" required maxlength="160"></label><label>Τηλέφωνο *<input type="tel" name="phone" data-l="Τηλέφωνο" autocomplete="tel" required maxlength="40"></label></div>'''
+
+
+def checks(name, label, items, q=None):
+    return (f'<fieldset class="choices"><legend>{label}</legend><div class="choice-grid">' + "".join(
+        f'<label class="choice"><input type="checkbox" name="{name}" value="{v}" data-t="{esc(t)}" data-l="{label.rstrip(" *")}"{(" data-q=" + chr(34) + q + chr(34)) if q else ""}> <span>{esc(t)}</span></label>'
+        for v, t in items) + '</div></fieldset>')
+
+
+# DEMO -------------------------------------------------------------------------------
+DEMO_SOLUTIONS = [(s[0], s[2]) for s in SOLUTIONS]
+pages["demo/"] = dict(
+    title="Ζητήστε επίδειξη SoftOne ERP ή MARS | Datalink",
+    desc="Κλείστε επίδειξη για SoftOne ERP, CRM, Cloud, myDATA, e-shop/B2B, λιανική ή MARS. Διαλέξτε τι θέλετε να δείτε και πότε σας βολεύει.",
+    crumbs=[("demo/", "Ζητήστε επίδειξη")],
+    body=f'''
+<div class="page-hero"><div class="wrap">{{{{CRUMBS}}}}
+<span class="eyebrow">{ico("presentation")} Επίδειξη</span>
+<h1>Ζητήστε επίδειξη</h1>
+<p class="lead">Πείτε μας τι θέλετε να δείτε και πότε σας βολεύει. Θα σας καλέσουμε για να κλείσουμε ραντεβού.</p>
+</div></div>
+<section><div class="wrap contact-grid">
+<div>
+<h2 style="font-size:1.35rem">Πώς γίνεται</h2>
+<ol class="steps">
+<li><h3>Στέλνετε το αίτημα</h3><p>Διαλέγετε λύσεις και ώρες που σας βολεύουν.</p></li>
+<li><h3>Σας τηλεφωνούμε</h3><p>Μαθαίνουμε πώς δουλεύετε σήμερα και τι θέλετε να λύσετε.</p></li>
+<li><h3>Βλέπετε το σύστημα</h3><p>Η επίδειξη εστιάζει στα δικά σας θέματα, όχι σε γενική παρουσίαση.</p></li>
+</ol>
+<div class="box" style="margin-top:22px"><h3>Βιάζεστε;</h3><p class="small">Καλέστε μας στο <a href="tel:{PHONE_TEL}">{PHONE_DISPLAY}</a>. Ώρες: {HOURS}.</p></div>
+<div class="box" style="margin-top:14px"><h3>Δοκιμάστε μόνοι σας</h3><p class="small">Η SoftOne έχει ανοιχτά demos για το <a href="https://webdemo.oncloud.gr/customer/Login.html?lang=el" rel="noopener">Soft1 My Customer / B2B</a> και το <a href="https://demo.oncloud.gr/s360/web/Login.html" rel="noopener">S360 Web</a>. Για το MARS δείτε το <a href="{MARS_WIKI}" rel="noopener">MARS Wiki</a>.</p></div>
+</div>
+<form class="f" id="demo-form" action="mailto:{EMAIL}" method="post" enctype="text/plain" novalidate>
+<h2 style="font-size:1.4rem;margin:0">Τι θέλετε να δείτε;</h2>
+{checks("lusi", "Λύσεις", DEMO_SOLUTIONS, q="lusi")}
+{contact_fields()}
+<div class="row2"><label>Χρήστες του συστήματος<select name="users" data-l="Χρήστες"><option value="">Δεν ξέρω ακόμη</option><option>1-5</option><option>6-20</option><option>21-50</option><option>Πάνω από 50</option></select></label>
+<label>Τι χρησιμοποιείτε σήμερα;<input name="current" data-l="Σημερινό σύστημα" maxlength="120" placeholder="π.χ. SoftOne, άλλο ERP, Excel"></label></div>
+<label>Πού προτιμάτε την επίδειξη;<select name="where" data-l="Τρόπος"><option>Online, με σύνδεση από τον υπολογιστή μου</option><option>Στα γραφεία της Datalink, στο Γαλάτσι</option><option>Στην επιχείρησή μας</option></select></label>
+{checks("days", "Μέρες που βολεύουν", [("Δε", "Δευτέρα"), ("Τρ", "Τρίτη"), ("Τε", "Τετάρτη"), ("Πε", "Πέμπτη"), ("Πα", "Παρασκευή")])}
+{checks("time", "Ώρες που βολεύουν", [("pr", "09:00–12:00"), ("me", "12:00–15:00"), ("ap", "15:00–17:00")])}
+<label>Κάτι που θέλετε να δούμε μαζί;<textarea name="message" data-l="Σημειώσεις" maxlength="1200" placeholder="π.χ. πώς βγαίνουν οι πωλήσεις ανά πελάτη, πώς στέλνω στο myDATA"></textarea></label>
+<button class="btn btn-primary" type="submit">Αποστολή αιτήματος {ico("arrow-right")}</button>
+<p class="form-status" role="status" aria-live="polite"></p>
+<p class="small muted" style="margin:0">Με το «Αποστολή» ανοίγει το πρόγραμμα email σας με το αίτημα έτοιμο. Δείτε την <a href="../aporrito/">πολιτική απορρήτου</a>.</p>
+</form>
+</div></section>
+{mailto_js("demo-form", "Αίτημα επίδειξης")}
+''',
+)
+
+# CAREERS -----------------------------------------------------------------------------
+CAREER_AREAS = [("ypostiriksi", "Υποστήριξη πελατών SoftOne"), ("ylopoiisi", "Υλοποίηση και παραμετροποίηση ERP"),
+                ("logistiki", "Λογιστική και μισθοδοσία στο ERP"), ("anaptyxi", "Ανάπτυξη λογισμικού (MARS, web)"), ("allo", "Κάτι άλλο")]
+pages["karriera/"] = dict(
+    title="Καριέρα στη Datalink: θέσεις και βιογραφικά | Datalink",
+    desc="Θέλετε να δουλέψετε σε έργα SoftOne ERP και στο MARS; Στείλτε το βιογραφικό σας στη Datalink, Γαλάτσι Αθήνας.",
+    crumbs=[("karriera/", "Καριέρα")],
+    body=f'''
+<div class="page-hero"><div class="wrap">{{{{CRUMBS}}}}
+<span class="eyebrow">{ico("briefcase")} Καριέρα</span>
+<h1>Δουλέψτε μαζί μας</h1>
+<p class="lead">Από το 2002 βοηθάμε ελληνικές επιχειρήσεις να δουλεύουν πιο οργανωμένα με το SoftOne. Αν σας ενδιαφέρει η μηχανογράφηση, θέλουμε να σας γνωρίσουμε.</p>
+</div></div>
+<section><div class="wrap two-col">
+<article class="prose">
+<h2>Τι κάνουμε</h2>
+<ul class="checks">
+<li>Εγκαθιστούμε και παραμετροποιούμε το SoftOne ERP σε επιχειρήσεις διαφορετικών κλάδων.</li>
+<li>Υποστηρίζουμε τους πελάτες μας με τηλέφωνο και απομακρυσμένη σύνδεση.</li>
+<li>Αναπτύσσουμε το <a href="{{{{ROOT}}}}mars/">MARS</a>, το δικό μας σύστημα αναφορών για το SoftOne.</li>
+<li>Δουλεύουμε με σύστημα ποιότητας ISO 9001:2015.</li>
+</ul>
+<h2>Ανοιχτές θέσεις</h2>
+<p>Αυτή τη στιγμή δεν έχουμε ανακοινώσει ανοιχτή θέση. Δεχόμαστε όμως βιογραφικά, και όταν ανοίξει θέση που σας ταιριάζει, θα σας καλέσουμε.</p>
+<h2>Πώς στέλνετε βιογραφικό</h2>
+<p>Συμπληρώστε τη φόρμα. Θα ανοίξει το πρόγραμμα email σας με το μήνυμα έτοιμο, και εκεί <strong>επισυνάπτετε το βιογραφικό σας</strong> (PDF). Μπορείτε επίσης να γράψετε απευθείας στο <a href="mailto:{EMAIL}?subject=%CE%92%CE%B9%CE%BF%CE%B3%CF%81%CE%B1%CF%86%CE%B9%CE%BA%CF%8C">{EMAIL}</a>.</p>
+<p class="small muted">Χρησιμοποιούμε το βιογραφικό σας μόνο για να αξιολογήσουμε αν ταιριάζετε σε θέση στη Datalink. Δεν το δίνουμε σε τρίτους, και μπορείτε να ζητήσετε να το διαγράψουμε όποτε θέλετε. Δείτε την <a href="{{{{ROOT}}}}aporrito/">πολιτική απορρήτου</a>.</p>
+</article>
+<aside class="aside">
+<form class="f" id="cv-form" action="mailto:{EMAIL}" method="post" enctype="text/plain" novalidate>
+<h2 style="font-size:1.25rem;margin:0">Στείλτε βιογραφικό</h2>
+<label>Ονοματεπώνυμο *<input name="name" data-l="Όνομα" autocomplete="name" required maxlength="120"></label>
+<label>Email *<input type="email" name="email" data-l="Email" autocomplete="email" required maxlength="160"></label>
+<label>Τηλέφωνο<input type="tel" name="phone" data-l="Τηλέφωνο" autocomplete="tel" maxlength="40"></label>
+{checks("area", "Τι σας ενδιαφέρει", CAREER_AREAS)}
+<label>Λίγα λόγια για εσάς<textarea name="message" data-l="Σημείωμα" maxlength="1200" placeholder="Εμπειρία, γνώσεις, τι ψάχνετε"></textarea></label>
+<button class="btn btn-primary" type="submit">Συνέχεια στο email {ico("arrow-right")}</button>
+<p class="form-status" role="status" aria-live="polite"></p>
+</form>
+</aside>
+</div></section>
+{mailto_js("cv-form", "Βιογραφικό", "Άνοιξε το πρόγραμμα email σας. Επισυνάψτε το βιογραφικό σας και πατήστε «Αποστολή».")}
+''',
+)
+
 # PRIVACY ------------------------------------------------------------------------
 STATS_SENTENCE = "" if (ANALYTICS_ON or GA_ON) else " Δεν έχει ούτε άλλα εργαλεία μέτρησης επισκεψιμότητας."
 PRIVACY_LEAD = ("Σύντομα και καθαρά: τι μετράμε, με ποια εργαλεία και τι επιλέγετε εσείς." if GA_ON else "Σύντομα και καθαρά: αυτό το site δεν σας παρακολουθεί.")
@@ -1120,6 +1240,8 @@ pages["aporrito/"] = dict(
 <p>Η φόρμα δεν στέλνει τίποτα σε server. Όταν πατάτε «Αποστολή», ανοίγει το δικό σας πρόγραμμα email με το μήνυμα έτοιμο, και το στέλνετε εσείς. Μέχρι να το στείλετε, τα στοιχεία δεν φεύγουν από τη συσκευή σας.</p>
 <h2>Τι κάνουμε με τα στοιχεία σας</h2>
 <p>Όταν μας στέλνετε email ή μας καλείτε, χρησιμοποιούμε το όνομα, την εταιρεία, το email, το τηλέφωνο και το μήνυμά σας μόνο για να σας απαντήσουμε και, αν συνεργαστούμε, για την υποστήριξή σας. Δεν τα πουλάμε και δεν τα δίνουμε σε τρίτους για διαφήμιση. Τα κρατάμε όσο χρειάζεται για αυτόν τον σκοπό ή όσο ορίζει ο νόμος.</p>
+<h2>Βιογραφικά</h2>
+<p>Όταν μας στέλνετε βιογραφικό, το χρησιμοποιούμε μόνο για να αξιολογήσουμε αν ταιριάζετε σε θέση στη Datalink. Δεν το δίνουμε σε τρίτους και το διαγράφουμε όταν μας το ζητήσετε.</p>
 <h2>Σύνδεσμοι σε άλλα sites</h2>
 <p>Το site έχει συνδέσμους σε άλλες υπηρεσίες: Google Maps, LinkedIn, Facebook, YouTube, το MARS Wiki, τα demos της SoftOne και τα προγράμματα απομακρυσμένης υποστήριξης AnyDesk και TeamViewer. Όταν ανοίγετε κάποιον από αυτούς, ισχύει η πολιτική απορρήτου εκείνης της υπηρεσίας.</p>
 <h2>Απομακρυσμένη υποστήριξη</h2>
