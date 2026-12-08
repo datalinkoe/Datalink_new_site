@@ -1,12 +1,13 @@
 # Datalink
 
-> Η Datalink είναι ελληνική εταιρεία μηχανογράφησης επιχειρήσεων στο Γαλάτσι Αθήνας, ενεργή από τον Μάιο του 2002. Είναι συνεργάτης της SoftOne από το 2005 και εγκαθιστά, παραμετροποιεί και υποστηρίζει το Soft1 ERP και τις εφαρμογές του. Έχει ISO 9001:2015 (TÜV Hellas) και το βραβείο Excellence in Customer Service της SoftOne (2017, 95% ικανοποίηση). Ανέπτυξε το MARS, σύστημα αναφορών για το SoftOne.
+> Η Datalink είναι ελληνική εταιρεία μηχανογράφησης επιχειρήσεων στο Γαλάτσι Αθήνας, ενεργή από τον Μάιο του 2002. Είναι συνεργάτης της SoftOne από το 2005 και εγκαθιστά, παραμετροποιεί και υποστηρίζει το SoftOne ERP και τις εφαρμογές του. Έχει ISO 9001:2015 (TÜV Hellas) και το βραβείο Excellence in Customer Service της SoftOne (2017, 95% ικανοποίηση). Ανέπτυξε το MARS, σύστημα αναφορών για το SoftOne.
 
 ## Βασικά στοιχεία
 - Επωνυμία: Datalink (DataLink)
 - Διεύθυνση: Κουρτίου 11-15, Γαλάτσι, Αττική
 - Τηλέφωνο: 210 213 6377 (+302102136377)
 - Email: info@datalink.com.gr
+- Ωράριο: Δευτέρα έως Παρασκευή, 09:00–17:00
 - Αρ. ΓΕΜΗ: 0009322001000
 - Site: https://datalink.com.gr
 - MARS Wiki: https://mars-wiki.datalink.com.gr/
@@ -14,12 +15,12 @@
 ## Λύσεις
 - [ERP SoftOne](https://datalinkoe.github.io/Datalink_new_site/luseis/erp/): Εμπορική διαχείριση, λογιστική και μισθοδοσία σε ένα σύστημα.
 - [CRM](https://datalinkoe.github.io/Datalink_new_site/luseis/crm/): Πελάτες, ευκαιρίες, προσφορές και ενέργειες σε ένα σημείο.
-- [Cloud ERP](https://datalinkoe.github.io/Datalink_new_site/luseis/cloud/): Το Soft1 Cloud ERP σε Microsoft Azure, χωρίς δικό σας server.
+- [Cloud ERP](https://datalinkoe.github.io/Datalink_new_site/luseis/cloud/): Το SoftOne Cloud ERP σε Microsoft Azure, χωρίς δικό σας server.
 - [myDATA & ηλεκτρονική τιμολόγηση](https://datalinkoe.github.io/Datalink_new_site/luseis/mydata-ilektroniki-timologisi/): Σύνδεση με την ΑΑΔΕ και ηλεκτρονικά τιμολόγια.
 - [MARS: αναφορές για SoftOne](https://datalinkoe.github.io/Datalink_new_site/mars/): Το δικό μας σύστημα αναφορών, πάνω στα δεδομένα του SoftOne.
 - [E-shop & B2B](https://datalinkoe.github.io/Datalink_new_site/luseis/eshop-b2b/): Σύνδεση e-shop με το SoftOne και B2B για χονδρική.
 - [Λιανική & ταμεία](https://datalinkoe.github.io/Datalink_new_site/luseis/lianiki/): Ταμεία, καταστήματα και κεντρικό, συγχρονισμένα με το ERP.
-- [Web & mobile εφαρμογές](https://datalinkoe.github.io/Datalink_new_site/luseis/web-mobile/): Πρόσβαση στο Soft1 από browser, κινητό και tablet.
+- [Web & mobile εφαρμογές](https://datalinkoe.github.io/Datalink_new_site/luseis/web-mobile/): Πρόσβαση στο SoftOne από browser, κινητό και tablet.
 - [Λύσεις ανά κλάδο](https://datalinkoe.github.io/Datalink_new_site/kladoi/): βιομηχανία, τρόφιμα, λιανική, service.
 - [Υποστήριξη](https://datalinkoe.github.io/Datalink_new_site/ypostiriksi/): τηλέφωνο και απομακρυσμένη σύνδεση (AnyDesk, TeamViewer).
 - [Η εταιρεία](https://datalinkoe.github.io/Datalink_new_site/etaireia/): ιστορία από το 2002, ISO, βραβεία.
@@ -27,13 +28,13 @@
 
 ## Συχνές ερωτήσεις
 ### Τι κάνει η Datalink;
-Η Datalink είναι εταιρεία μηχανογράφησης επιχειρήσεων στην Αθήνα (Γαλάτσι), ενεργή από το 2002. Εγκαθιστά, παραμετροποιεί και υποστηρίζει το ERP της SoftOne (Soft1) και τις εφαρμογές γύρω του: CRM, cloud, myDATA και ηλεκτρονική τιμολόγηση, e-shop και B2B, λιανική. Έχει φτιάξει και το δικό της σύστημα αναφορών για SoftOne, το MARS.
+Η Datalink είναι εταιρεία μηχανογράφησης επιχειρήσεων στην Αθήνα (Γαλάτσι), ενεργή από το 2002. Εγκαθιστά, παραμετροποιεί και υποστηρίζει το ERP της SoftOne και τις εφαρμογές γύρω του: CRM, cloud, myDATA και ηλεκτρονική τιμολόγηση, e-shop και B2B, λιανική. Έχει φτιάξει και το δικό της σύστημα αναφορών για SoftOne, το MARS.
 
 ### Με ποιο ERP δουλεύετε;
-Με το ERP της SoftOne (Soft1). Η Datalink είναι συνεργάτης της SoftOne από το 2005 και ήταν από τους πρώτους της συνεργάτες.
+Με το ERP της SoftOne. Η Datalink είναι συνεργάτης της SoftOne από το 2005 και ήταν από τους πρώτους της συνεργάτες.
 
 ### Μπορώ να έχω το ERP στο cloud;
-Ναι. Το Soft1 Cloud ERP τρέχει στα data centers της Microsoft (Azure), οπότε δεν χρειάζεστε δικό σας server και δουλεύετε από οπουδήποτε με σύνδεση στο internet.
+Ναι. Το SoftOne Cloud ERP τρέχει στα data centers της Microsoft (Azure), οπότε δεν χρειάζεστε δικό σας server και δουλεύετε από οπουδήποτε με σύνδεση στο internet.
 
 ### Βοηθάτε με το myDATA και την ηλεκτρονική τιμολόγηση;
 Ναι. Συνδέουμε την επιχείρησή σας με την ΑΑΔΕ μέσω των υπηρεσιών της SoftOne (ECOS myDATA και ηλεκτρονική τιμολόγηση) και ρυθμίζουμε το ERP ώστε τα παραστατικά να διαβιβάζονται σωστά.
