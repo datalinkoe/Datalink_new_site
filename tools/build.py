@@ -7,6 +7,7 @@
 Για το launch: PREVIEW = False (δείτε LAUNCH_CHECKLIST.md).
 """
 import json, os, html, datetime, pathlib, re
+import blog  # tools/blog.py: άρθρα του blog
 
 # ΜΙΑ ρύθμιση για το launch. True = προεπισκόπηση (noindex, URLs του GitHub Pages).
 # False = κανονικό site: χωρίς noindex, canonical/sitemap στο datalink.com.gr, αρχείο CNAME.
@@ -113,6 +114,7 @@ NAV = [
     ("mars/", "MARS"),
     ("ypostiriksi/", "Υποστήριξη"),
     ("etaireia/", "Η εταιρεία"),
+    ("blog/", "Blog"),
     ("epikoinonia/", "Επικοινωνία"),
 ]
 
@@ -143,7 +145,7 @@ def org_schema():
     }
 
 
-def page(path, title, desc, body, *, h1_hero=None, crumbs=None, schema=None, og_type="website"):
+def page(path, title, desc, body, *, h1_hero=None, crumbs=None, schema=None, og_type="website", article_meta=None):
     """path: '' for home, 'luseis/erp/' etc."""
     depth = path.count("/")
     pre = "../" * depth if depth else ""
@@ -211,6 +213,12 @@ document.querySelectorAll('[data-cc-open]').forEach(function(b){{b.addEventListe
               '<a href="https://datalink.com.gr" style="color:inherit">datalink.com.gr</a>.</aside>') if (PREVIEW and SHOW_PREVIEW_BANNER) else ""
     sol_links = "".join(f'<li><a href="{u("luseis/" + s[0] + "/")}">{esc(s[2])}</a></li>' for s in SOLUTIONS if s[0] != "mars")
     year = datetime.date.today().year
+    article_tags = ""
+    if article_meta:
+        pub, mod, section = article_meta
+        article_tags = (f'\n<meta property="article:published_time" content="{pub}">'
+                        f'\n<meta property="article:modified_time" content="{mod}">'
+                        f'\n<meta property="article:section" content="{esc(section)}">')
 
     return f'''<!DOCTYPE html>
 <html lang="el">
@@ -228,7 +236,7 @@ document.querySelectorAll('[data-cc-open]').forEach(function(b){{b.addEventListe
 <meta property="og:site_name" content="Datalink">
 <meta property="og:title" content="{esc(title)}">
 <meta property="og:description" content="{esc(desc)}">
-<meta property="og:url" content="{canon}">
+<meta property="og:url" content="{canon}">{article_tags}
 <meta property="og:image" content="{SITE_URL}/assets/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -274,6 +282,7 @@ document.querySelectorAll('[data-cc-open]').forEach(function(b){{b.addEventListe
           <li><a href="{u("etaireia/")}">Η εταιρεία</a></li>
           <li><a href="{u("kladoi/")}">Κλάδοι</a></li>
           <li><a href="{u("ypostiriksi/")}">Υποστήριξη</a></li>
+          <li><a href="{u("blog/")}">Blog</a></li>
           <li><a href="{u("epikoinonia/")}">Επικοινωνία</a></li>
           <li><a href="{u("aporrito/")}">Πολιτική απορρήτου &amp; cookies</a></li>{cookie_link}
         </ul>
@@ -514,6 +523,14 @@ home_body = f'''
    <li><h3>Παραμετροποίηση</h3><p>Προσαρμόζουμε παραστατικά, ροές και αναφορές στις δικές σας ανάγκες.</p></li>
    <li><h3>Υποστήριξη</h3><p>Άμεση βοήθεια με τηλέφωνο και απομακρυσμένη σύνδεση, χωρίς επίσκεψη.</p></li>
   </ol>
+ </div>
+</section>
+
+<section>
+ <div class="wrap">
+  <div class="section-head"><span class="eyebrow">Από το blog</span><h2>Πρακτικά άρθρα για την επιχείρησή σας</h2></div>
+  <div class="grid g3 posts">{blog.latest_cards(esc, ico)}</div>
+  <p style="margin-top:22px"><a class="btn btn-ghost" href="blog/">Όλα τα άρθρα {ico("arrow-right")}</a></p>
  </div>
 </section>
 
@@ -1127,6 +1144,10 @@ NOT_FOUND = f'''
 <section><div class="wrap"><div class="grid g4">{sol_cards(root=SITE_URL + "/")}</div></div></section>
 '''
 
+# BLOG -----------------------------------------------------------------------------
+blog.register(pages, esc=esc, ico=ico, cta_band=cta_band, faq_html=faq_html, faq_schema=faq_schema,
+              SITE_URL=SITE_URL, FINAL_URL=FINAL_URL)
+
 # ------------------------------------------------------------------ redirects
 REDIRECTS = {
     "εμεις/": "etaireia/", "timelineselida/": "etaireia/", "διασφάλιση-ποιότητας/": "etaireia/#poiotita",
@@ -1161,7 +1182,8 @@ def write(rel, content):
 
 def main():
     for path, d in pages.items():
-        write(path + "index.html", page(path, d["title"], d["desc"], d["body"], crumbs=d.get("crumbs"), schema=d.get("schema")))
+        write(path + "index.html", page(path, d["title"], d["desc"], d["body"], crumbs=d.get("crumbs"), schema=d.get("schema"),
+                                        og_type=d.get("og_type", "website"), article_meta=d.get("article_meta")))
     write("404.html", page("", "Η σελίδα δεν βρέθηκε | Datalink", "Η σελίδα δεν βρέθηκε.", NOT_FOUND)
           .replace('content="index, follow, max-image-preview:large"', 'content="noindex"'))
     for src, dst in REDIRECTS.items():
@@ -1203,6 +1225,10 @@ def main():
 - [Υποστήριξη]({SITE_URL}/ypostiriksi/): τηλέφωνο και απομακρυσμένη σύνδεση (AnyDesk, TeamViewer).
 - [Η εταιρεία]({SITE_URL}/etaireia/): ιστορία από το 2002, ISO, βραβεία.
 - [Επικοινωνία]({SITE_URL}/epikoinonia/)
+
+## Άρθρα (blog)
+- [Όλα τα άρθρα]({SITE_URL}/blog/)
+{blog.llms_lines(SITE_URL)}
 
 ## Συχνές ερωτήσεις
 {faq_lines}""")

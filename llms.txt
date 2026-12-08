@@ -26,6 +26,13 @@
 - [Η εταιρεία](https://datalinkoe.github.io/Datalink_new_site/etaireia/): ιστορία από το 2002, ISO, βραβεία.
 - [Επικοινωνία](https://datalinkoe.github.io/Datalink_new_site/epikoinonia/)
 
+## Άρθρα (blog)
+- [Όλα τα άρθρα](https://datalinkoe.github.io/Datalink_new_site/blog/)
+- [Ηλεκτρονική τιμολόγηση B2B: τι ισχύει και πώς προετοιμάζεστε](https://datalinkoe.github.io/Datalink_new_site/blog/ilektroniki-timologisi-b2b/): Ποιες επιχειρήσεις έχουν υποχρέωση ηλεκτρονικής τιμολόγησης, τι αλλάζει από 1/2/2027, τι είναι ο πάροχος και τι πρέπει να ελέγξετε στο ERP σας.
+- [Φέτος ή πέρυσι; Πώς διαβάζετε τις πωλήσεις σας στο SoftOne με το MARS](https://datalinkoe.github.io/Datalink_new_site/blog/fetos-perysi-poliseis-softone-mars/): Πώς στήνετε στο MARS μια αναφορά πωλήσεων SoftOne που συγκρίνει φέτος με πέρυσι την ίδια μέρα, με ποσοστό μεταβολής, και ενημερώνεται μόνη της κάθε μέρα.
+- [Cloud ERP ή server στο γραφείο; Πώς διαλέγετε](https://datalinkoe.github.io/Datalink_new_site/blog/cloud-erp-i-server/): SoftOne Cloud ERP στο Microsoft Azure ή εγκατάσταση σε δικό σας server; Τα κριτήρια που μετράνε: πρόσβαση, υποδομή, αντίγραφα ασφαλείας, σύνδεση internet, κόστος.
+- [Αλλαγή ERP χωρίς άγχος: τα βήματα μιας σωστής μετάβασης](https://datalinkoe.github.io/Datalink_new_site/blog/metavasi-se-neo-erp/): Πρακτικός οδηγός για επιχειρήσεις που αλλάζουν ERP: καταγραφή, καθαρισμός δεδομένων, παραμετροποίηση, δοκιμές, εκπαίδευση, ημέρα έναρξης και μετά.
+
 ## Συχνές ερωτήσεις
 ### Τι κάνει η Datalink;
 Η Datalink είναι εταιρεία μηχανογράφησης επιχειρήσεων στην Αθήνα (Γαλάτσι), ενεργή από το 2002. Εγκαθιστά, παραμετροποιεί και υποστηρίζει το ERP της SoftOne και τις εφαρμογές γύρω του: CRM, cloud, myDATA και ηλεκτρονική τιμολόγηση, e-shop και B2B, λιανική. Έχει φτιάξει και το δικό της σύστημα αναφορών για SoftOne, το MARS.

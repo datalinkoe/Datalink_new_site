@@ -278,6 +278,21 @@ form.f{display:grid;gap:14px;background:#fff;border:1px solid var(--line);border
   a.card .more{display:none}
   .stat{padding:16px}.stat b{font-size:1.45rem}.stat span{font-size:.85rem;line-height:1.4;display:block}
 }
+
+/* Blog */
+.post-meta{font-size:.82rem;font-weight:600;color:var(--muted);letter-spacing:.01em}
+.post-meta span{color:var(--orange-d);font-weight:700}
+.post-card h3{font-size:1.15rem}
+.post-byline{display:flex;flex-wrap:wrap;align-items:center;gap:.4em;margin:18px 0 0;font-size:.92rem;color:var(--muted)}
+.post h2{scroll-margin-top:calc(var(--header) + 16px)}
+.post ol{padding-left:1.3em}.post ol li{margin:.45em 0}
+.post code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.9em;background:var(--teal-50);color:var(--ink);padding:.1em .4em;border-radius:6px}
+.post table.t{margin:0 0 1.2em}
+.post .note{margin:0 0 1.2em}
+.sources{padding-left:1.2em}.sources li{margin:.35em 0}
+@media (max-width:640px){.post table.t{display:block;overflow-x:auto}}
+.post .checks li{display:block;position:relative;padding-left:30px}
+.post .checks li::before{position:absolute;left:0;top:0}
 .form-status{margin:0;font-weight:600;min-height:1.2em}.form-status.ok{color:#0b6b3a}.form-status.err{color:#b42318}
 .f button[disabled]{opacity:.6;cursor:wait}
 .hero-shot{display:block;border-radius:18px;overflow:hidden;border:1px solid var(--line);box-shadow:var(--shadow-lg);background:#fff}
