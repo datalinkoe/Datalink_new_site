@@ -8,6 +8,8 @@
 """
 import datetime
 
+import plagues  # tools/plagues.py: η σειρά «Οι 10 πληγές του CEO»
+
 MONTHS = ["Ιανουαρίου", "Φεβρουαρίου", "Μαρτίου", "Απριλίου", "Μαΐου", "Ιουνίου", "Ιουλίου",
           "Αυγούστου", "Σεπτεμβρίου", "Οκτωβρίου", "Νοεμβρίου", "Δεκεμβρίου"]
 
@@ -250,6 +252,11 @@ ARTICLES = [
 ]
 
 
+SERIES = plagues.SERIES          # 10 άρθρα, με τη σειρά των πληγών
+SERIES_HUB = plagues.HUB         # blog/oi-10-plighes-tou-ceo/
+ALL = ARTICLES + SERIES          # όλα τα άρθρα, για σελίδες, sitemap, llms.txt
+
+
 # --------------------------------------------------------------------------- rendering
 def register(pages, *, esc, ico, cta_band, faq_html, faq_schema, SITE_URL, FINAL_URL):
     """Προσθέτει στο dict `pages` τη σελίδα blog/ και μία σελίδα ανά άρθρο."""
@@ -262,8 +269,67 @@ def register(pages, *, esc, ico, cta_band, faq_html, faq_schema, SITE_URL, FINAL
                 f'<h3>{esc(a["title"])}</h3><p>{esc(a["desc"])}</p>'
                 f'<span class="more">Διαβάστε {ico("arrow-right")}</span></a>')
 
+    # ---- σειρά «Οι 10 πληγές του CEO»
+    def series_figure(a):
+        return (f'<figure class="plague-fig"><img src="{a["image"]}" alt="Εικονογράφηση: {esc(a["ceo"])}" '
+                f'width="900" height="675" decoding="async"><figcaption>Πληγή {a["n"]} από 10 · '
+                f'η πληγή της Αιγύπτου: {esc(a["bib"])}</figcaption></figure>')
+
+    def series_nav(a):
+        i = a["n"] - 1
+        prev = SERIES[i - 1] if i > 0 else None
+        nxt = SERIES[i + 1] if i < len(SERIES) - 1 else None
+        cell = lambda o, lbl, cls: (f'<a class="sn-{cls}" href="{{{{ROOT}}}}blog/{o["slug"]}/"><span class="small">{lbl}</span>'
+                                    f'<strong>{o["n"]}. {esc(o["ceo"])}</strong></a>') if o else "<span></span>"
+        return (f'<nav class="series-nav" aria-label="Οι 10 πληγές του CEO">{cell(prev, "Προηγούμενη πληγή", "prev")}'
+                f'<a class="sn-hub" href="{{{{ROOT}}}}{SERIES_HUB}">Όλες οι πληγές</a>{cell(nxt, "Επόμενη πληγή", "next")}</nav>')
+
+    def series_box(a):
+        lis = "".join(
+            (f'<li aria-current="page"><strong>{esc(o["ceo"])}</strong></li>' if o is a else
+             f'<li><a href="{{{{ROOT}}}}blog/{o["slug"]}/">{esc(o["ceo"])}</a></li>') for o in SERIES)
+        return (f'<div class="box"><h3>Οι 10 πληγές του CEO</h3><ol class="small series-list">{lis}</ol>'
+                f'<p class="small" style="margin:10px 0 0"><a href="{{{{ROOT}}}}{SERIES_HUB}">Όλη η σειρά {ico("arrow-right")}</a></p></div>')
+
+    def plague_card(o):
+        return (f'<a class="card plague-card" href="{{{{ROOT}}}}blog/{o["slug"]}/">'
+                f'<img src="{o["image"]}" alt="" width="900" height="675" loading="lazy" decoding="async">'
+                f'<span class="pc-num">Πληγή {o["n"]:02d}</span>'
+                f'<h3>{esc(o["ceo"])}</h3>'
+                f'<p class="pc-bib">Η πληγή της Αιγύπτου: {esc(o["bib"])}</p>'
+                f'<p>{esc(o["lead"])}</p>'
+                f'<span class="more">Διαβάστε {ico("arrow-right")}</span></a>')
+
+    hub_url = SITE_URL + "/" + SERIES_HUB
+    pages[SERIES_HUB] = dict(
+        title="Οι 10 πληγές του CEO: τα προβλήματα των αναφορών και οι λύσεις | Datalink",
+        desc="Δέκα προβλήματα που ζει κάθε διοίκηση με τις αναφορές του ERP, το καθένα δεμένο με μία πληγή του Φαραώ: τι κοστίζουν σε διοίκηση και ομάδα, και πώς τα λύνει το MARS για SoftOne.",
+        crumbs=[("blog/", "Blog"), (SERIES_HUB, "Οι 10 πληγές του CEO")],
+        schema=[{
+            "@type": "CollectionPage", "@id": hub_url + "#series", "url": hub_url, "inLanguage": "el",
+            "name": "Οι 10 πληγές του CEO", "publisher": org, "isPartOf": {"@id": SITE_URL + "/blog/#blog"},
+            "mainEntity": {"@type": "ItemList", "numberOfItems": len(SERIES), "itemListElement": [
+                {"@type": "ListItem", "position": o["n"], "name": o["ceo"],
+                 "url": f"{SITE_URL}/blog/{o['slug']}/"} for o in SERIES]},
+        }],
+        body=f'''
+<div class="page-hero"><div class="wrap">{{{{CRUMBS}}}}
+<span class="eyebrow">{ico("book-open")} Σειρά άρθρων</span>
+<h1>Οι 10 πληγές του CEO</h1>
+<p class="lead">Ο CEO πρέπει να είναι ο πιο καλά ενημερωμένος άνθρωπος της εταιρείας: να ξέρει τα πάντα, γρήγορα και σωστά. Στην πράξη, συχνά μαθαίνει τελευταίος. Δέκα πληγές, δεμένες μία μία με τις πληγές του Φαραώ, και πώς λύνεται η καθεμία.</p>
+</div></div>
+<section><div class="wrap">
+<div class="prose" style="margin-bottom:28px">
+<p>Ο Φαραώ χρειάστηκε δέκα πληγές για να αλλάξει γνώμη. Οι περισσότεροι CEO τις έχουν ζήσει όλες, σε άλλη μορφή: αναφορές που δεν βρίσκονται, νούμερα που δεν λένε τι μετράνε, Excel που ενώνει εκτυπώσεις, ερωτήσεις που περιμένουν εβδομάδες. Σε κάθε άρθρο θα βρείτε πώς μοιάζει η πληγή στην πράξη, με παραδείγματα, τι κοστίζει στη διοίκηση και στους ανθρώπους της ομάδας, και πώς τη λύνει το <a href="{{{{ROOT}}}}mars/">MARS</a>, το σύστημα αναφορών της Datalink για το SoftOne.</p>
+</div>
+<div class="grid g3 plague-grid">{"".join(plague_card(o) for o in SERIES)}</div>
+</div></section>
+''' + cta_band("Δείτε πώς λύνεται η καθεμία, στη δική σας εγκατάσταση", "Σας δείχνουμε το MARS με τα δικά σας δεδομένα SoftOne."),
+    )
+
     # article pages
-    for i, a in enumerate(ARTICLES):
+    for i, a in enumerate(ALL):
+        series = "n" in a
         path = f"blog/{a['slug']}/"
         url = SITE_URL + "/" + path
         posting = {
@@ -271,7 +337,7 @@ def register(pages, *, esc, ico, cta_band, faq_html, faq_schema, SITE_URL, FINAL
             "datePublished": a["published"], "dateModified": a["modified"], "inLanguage": "el",
             "author": org, "publisher": org, "mainEntityOfPage": {"@id": url + "#page"},
             "isPartOf": {"@id": SITE_URL + "/blog/#blog"},
-            "image": SITE_URL + "/assets/og-image.png",
+            "image": a.get("image") or SITE_URL + "/assets/og-image.png",
             "about": [{"@type": "Thing", "name": t} for t in a["about"]],
             "timeRequired": f"PT{a['reading']}M",
         }
@@ -287,32 +353,36 @@ def register(pages, *, esc, ico, cta_band, faq_html, faq_schema, SITE_URL, FINAL
                 f'<li><a href="{u.replace("{{SITE}}", SITE_URL)}" rel="noopener">{esc(t)}</a></li>' for t, u in a["sources"]) + "</ul>"
         faq_block = ("<h2>Συχνές ερωτήσεις</h2>" + faq_html(a["faq"])) if a.get("faq") else ""
         others = [o for o in ARTICLES if o is not a][:3]
+        if series:
+            posting["isPartOf"] = [{"@id": SITE_URL + "/blog/#blog"}, {"@id": SITE_URL + "/" + SERIES_HUB + "#series"}]
+            posting["position"] = a["n"]
         sol_path, sol_title = a["related_solution"]
 
         body = f'''
 <div class="page-hero"><div class="wrap">{{{{CRUMBS}}}}
-<span class="eyebrow">{ico(a["icon"])} {esc(a["tag"])}</span>
+<span class="eyebrow">{ico(a["icon"])} {f'<a href="{{{{ROOT}}}}{SERIES_HUB}">Οι 10 πληγές του CEO</a> · Πληγή {a["n"]} από 10' if series else esc(a["tag"])}</span>
 <h1>{esc(a["title"])}</h1>
 <p class="lead">{esc(a["lead"])}</p>
 <p class="post-byline">Datalink · <time datetime="{a["published"]}">{gr_date(a["published"])}</time>{"" if a["modified"] == a["published"] else f' · ενημέρωση <time datetime="{a["modified"]}">{gr_date(a["modified"])}</time>'} · {ico("clock")} {a["reading"]} λεπτά ανάγνωση</p>
 </div></div>
 <section><div class="wrap two-col">
 <article class="prose post">
-<p class="summary">{a["summary"]}</p>
+{series_figure(a) if series else ""}<p class="summary">{a["summary"]}</p>
 {a["body"]}
+{series_nav(a) if series else ""}
 {faq_block}
 {sources_html}
 </article>
 <aside class="aside">
 <div class="box"><h3>Σχετική λύση</h3><p class="small">Δείτε πώς το κάνει η Datalink.</p><a class="btn btn-dark btn-sm" href="{{{{ROOT}}}}{sol_path}">{esc(sol_title)} {ico("arrow-right")}</a></div>
-<div class="box"><h3>Περισσότερα άρθρα</h3><ul class="small" style="margin:0;padding-left:1.1em">{"".join(f'<li><a href="{{{{ROOT}}}}blog/{o["slug"]}/">{esc(o["title"])}</a></li>' for o in others)}</ul><p class="small" style="margin:10px 0 0"><a href="{{{{ROOT}}}}blog/">Όλα τα άρθρα</a></p></div>
+{series_box(a) if series else ""}<div class="box"><h3>Περισσότερα άρθρα</h3><ul class="small" style="margin:0;padding-left:1.1em">{"".join(f'<li><a href="{{{{ROOT}}}}blog/{o["slug"]}/">{esc(o["title"])}</a></li>' for o in others)}</ul><p class="small" style="margin:10px 0 0"><a href="{{{{ROOT}}}}blog/">Όλα τα άρθρα</a></p></div>
 <div class="box dark"><h3>MARS Wiki</h3><p>Οδηγίες, «Οι 10 πληγές του CEO» και σύγκριση με εργαλεία BI.</p><a class="btn btn-primary btn-sm" href="{W}" rel="noopener">mars-wiki.datalink.com.gr {ico("external-link")}</a></div>
 </aside>
 </div></section>
 ''' + cta_band("Έχετε ερώτηση για το δικό σας σύστημα;", "Πείτε μας πώς δουλεύετε σήμερα και θα σας πούμε τι χρειάζεται.")
         pages[path] = dict(
             title=a["seo_title"], desc=a["desc"], body=body, og_type="article",
-            crumbs=[("blog/", "Blog"), (path, a["title"])], schema=schema,
+            crumbs=[("blog/", "Blog")] + ([(SERIES_HUB, "Οι 10 πληγές του CEO")] if series else []) + [(path, a["title"])], schema=schema,
             article_meta=(a["published"], a["modified"], a["tag"]),
         )
 
@@ -324,7 +394,7 @@ def register(pages, *, esc, ico, cta_band, faq_html, faq_schema, SITE_URL, FINAL
         schema=[{
             "@type": "Blog", "@id": SITE_URL + "/blog/#blog", "name": "Blog της Datalink", "url": SITE_URL + "/blog/",
             "inLanguage": "el", "publisher": org,
-            "blogPost": [{"@id": f"{SITE_URL}/blog/{a['slug']}/#article"} for a in ARTICLES],
+            "blogPost": [{"@id": f"{SITE_URL}/blog/{a['slug']}/#article"} for a in ALL],
         }],
         body=f'''
 <div class="page-hero"><div class="wrap">{{{{CRUMBS}}}}
@@ -333,6 +403,13 @@ def register(pages, *, esc, ico, cta_band, faq_html, faq_schema, SITE_URL, FINAL
 <p class="lead">SoftOne, αναφορές με το MARS, ηλεκτρονική τιμολόγηση, cloud. Γραμμένα από την ομάδα της Datalink, για όσους δουλεύουν κάθε μέρα με το ERP.</p>
 </div></div>
 <section><div class="wrap">
+<div class="series-band">
+<div><span class="eyebrow">{ico("book-open")} Σειρά άρθρων</span><h2><a href="{{{{ROOT}}}}{SERIES_HUB}">Οι 10 πληγές του CEO</a></h2>
+<p>Δέκα προβλήματα που ζει κάθε διοίκηση με τις αναφορές, δεμένα με τις πληγές του Φαραώ, και πώς λύνεται το καθένα.</p>
+<a class="btn btn-primary btn-sm" href="{{{{ROOT}}}}{SERIES_HUB}">Δείτε όλη τη σειρά {ico("arrow-right")}</a></div>
+<ol class="series-list">{"".join(f'<li><a href="{{{{ROOT}}}}blog/{o["slug"]}/">{esc(o["ceo"])}</a></li>' for o in SERIES)}</ol>
+</div>
+<h2 class="sr-only">Όλα τα άρθρα</h2>
 <div class="grid g2 posts">{"".join(card(a) for a in ARTICLES)}</div>
 </div></section>
 ''' + cta_band(),
@@ -341,8 +418,11 @@ def register(pages, *, esc, ico, cta_band, faq_html, faq_schema, SITE_URL, FINAL
 
 def latest_cards(esc, ico, n=3, root=""):
     """Κάρτες για τα πιο πρόσφατα άρθρα, για χρήση σε άλλες σελίδες (π.χ. αρχική)."""
-    out = []
-    for a in ARTICLES[:n]:
+    out = [f'<a class="card post-card" href="{root}{SERIES_HUB}">'
+           f'<span class="post-meta"><span>Σειρά άρθρων</span> · 10 άρθρα</span>'
+           f'<h3>Οι 10 πληγές του CEO</h3><p>Δέκα προβλήματα που ζει κάθε διοίκηση με τις αναφορές του ERP, δεμένα με τις πληγές του Φαραώ, και πώς τα λύνει το MARS.</p>'
+           f'<span class="more">Δείτε τη σειρά {ico("arrow-right")}</span></a>']
+    for a in ARTICLES[:n - 1]:
         out.append(f'<a class="card post-card" href="{root}blog/{a["slug"]}/">'
                    f'<span class="post-meta"><span>{esc(a["tag"])}</span> · <time datetime="{a["published"]}">{gr_date(a["published"])}</time></span>'
                    f'<h3>{esc(a["title"])}</h3><p>{esc(a["desc"])}</p>'
@@ -351,4 +431,7 @@ def latest_cards(esc, ico, n=3, root=""):
 
 
 def llms_lines(SITE_URL):
-    return "\n".join(f"- [{a['title']}]({SITE_URL}/blog/{a['slug']}/): {a['desc']}" for a in ARTICLES)
+    lines = [f"- [{a['title']}]({SITE_URL}/blog/{a['slug']}/): {a['desc']}" for a in ARTICLES]
+    lines.append(f"- [Οι 10 πληγές του CEO]({SITE_URL}/{SERIES_HUB}): σειρά 10 άρθρων για τα προβλήματα των αναφορών στη διοίκηση και τις λύσεις με το MARS")
+    lines += [f"  - [{a['title']}]({SITE_URL}/blog/{a['slug']}/): {a['desc']}" for a in SERIES]
+    return "\n".join(lines)

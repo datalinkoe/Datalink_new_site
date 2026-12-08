@@ -1104,6 +1104,7 @@ pages["mars/"] = dict(
 </div>
 <aside class="aside">
 <div class="box dark"><h3>MARS Wiki</h3><p>Οδηγίες χρήσης, «Οι 10 πληγές του CEO», MARS & AI, τιμοκατάλογος και σύγκριση με εργαλεία BI.</p><a class="btn btn-primary" href="{MARS_WIKI}" rel="noopener">mars-wiki.datalink.com.gr {ico("external-link")}</a></div>
+<div class="box"><h3>Οι 10 πληγές του CEO</h3><p class="small">Δέκα προβλήματα που ζει κάθε διοίκηση με τις αναφορές, και πώς τα λύνει το MARS. Μια σειρά άρθρων στο blog μας.</p><a href="{{{{ROOT}}}}blog/oi-10-plighes-tou-ceo/">Διαβάστε τη σειρά {ico("arrow-right")}</a></div>
 <div class="box"><h3>Επίδειξη με τις δικές σας ερωτήσεις</h3><p class="small">Φέρτε τρεις ερωτήσεις της επιχείρησής σας και δείτε τις απαντήσεις στο MARS.</p><a href="mailto:mars@datalink.com.gr">mars@datalink.com.gr</a></div>
 </aside>
 </div></section>
