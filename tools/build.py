@@ -15,6 +15,13 @@ PREVIEW_URL = "https://datalinkoe.github.io/Datalink_new_site"
 FINAL_URL = "https://datalink.com.gr"
 SITE_URL = PREVIEW_URL if PREVIEW else FINAL_URL
 MARS_WIKI = "https://mars-wiki.datalink.com.gr/"
+# Επισκεψιμότητα: Cloudflare Web Analytics (δωρεάν, χωρίς cookies, άρα χωρίς μήνυμα συγκατάθεσης).
+# Βάλτε εδώ το token από dash.cloudflare.com > Web Analytics > Add a site. Ενεργό μόνο όταν PREVIEW = False.
+CF_ANALYTICS_TOKEN = ""
+ANALYTICS_ON = bool(CF_ANALYTICS_TOKEN) and not PREVIEW
+# Επαλήθευση ιδιοκτησίας στο Google Search Console και στο Bing Webmaster Tools (μόνο ο κωδικός του content="...").
+GOOGLE_SITE_VERIFICATION = ""
+BING_SITE_VERIFICATION = ""
 TODAY = datetime.date.today().isoformat()
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -167,8 +174,11 @@ def page(path, title, desc, body, *, h1_hero=None, crumbs=None, schema=None, og_
 
     body = body.replace("{{ROOT}}", pre).replace("{{CRUMBS}}", crumbs_html)
     robots = "noindex, follow" if PREVIEW else "index, follow, max-image-preview:large"
-    banner = ('<div class="preview-banner">Προεπισκόπηση του νέου site της Datalink. Το επίσημο site παραμένει το '
-              '<a href="https://datalink.com.gr" style="color:inherit">datalink.com.gr</a>.</div>') if PREVIEW else ""
+    verify = (f'<meta name="google-site-verification" content="{esc(GOOGLE_SITE_VERIFICATION)}">\n' if GOOGLE_SITE_VERIFICATION else "") + \
+             (f'<meta name="msvalidate.01" content="{esc(BING_SITE_VERIFICATION)}">\n' if BING_SITE_VERIFICATION else "")
+    analytics = (f"<script defer src=\"https://static.cloudflareinsights.com/beacon.min.js\" data-cf-beacon='{{\"token\": \"{esc(CF_ANALYTICS_TOKEN)}\"}}'></script>\n") if ANALYTICS_ON else ""
+    banner = ('<aside class="preview-banner" aria-label="Προεπισκόπηση">Προεπισκόπηση του νέου site της Datalink. Το επίσημο site παραμένει το '
+              '<a href="https://datalink.com.gr" style="color:inherit">datalink.com.gr</a>.</aside>') if PREVIEW else ""
     sol_links = "".join(f'<li><a href="{u("luseis/" + s[0] + "/")}">{esc(s[2])}</a></li>' for s in SOLUTIONS if s[0] != "mars")
     year = datetime.date.today().year
 
@@ -180,6 +190,7 @@ def page(path, title, desc, body, *, h1_hero=None, crumbs=None, schema=None, og_
 <title>{esc(title)}</title>
 <meta name="description" content="{esc(desc)}">
 <meta name="robots" content="{robots}">
+{verify}
 <link rel="canonical" href="{canon}">
 <meta name="theme-color" content="#0d2329">
 <meta property="og:type" content="{og_type}">
@@ -234,7 +245,7 @@ def page(path, title, desc, body, *, h1_hero=None, crumbs=None, schema=None, og_
           <li><a href="{u("kladoi/")}">Κλάδοι</a></li>
           <li><a href="{u("ypostiriksi/")}">Υποστήριξη</a></li>
           <li><a href="{u("epikoinonia/")}">Επικοινωνία</a></li>
-          <li><a href="{u("aporrito/")}">Απόρρητο &amp; cookies</a></li>
+          <li><a href="{u("aporrito/")}">Πολιτική απορρήτου &amp; cookies</a></li>
         </ul>
       </div>
       <div>
@@ -263,7 +274,7 @@ b.addEventListener('click',function(){{var o=document.body.classList.toggle('nav
 n.addEventListener('click',function(e){{if(e.target.tagName==='A'){{document.body.classList.remove('nav-open');b.setAttribute('aria-expanded','false');}}}});
 document.addEventListener('keydown',function(e){{if(e.key==='Escape'){{document.body.classList.remove('nav-open');b.setAttribute('aria-expanded','false');}}}});}})();
 </script>
-</body>
+{analytics}</body>
 </html>
 '''
 
@@ -1010,7 +1021,7 @@ pages["epikoinonia/"] = dict(
 <label>Μήνυμα *<textarea name="message" required maxlength="1500" placeholder="Πείτε μας τι χρειάζεστε"></textarea></label>
 <button class="btn btn-primary" type="submit">Αποστολή μηνύματος {ico("arrow-right")}</button>
 <p class="form-status" id="f-status" role="status" aria-live="polite"></p>
-<p class="small muted" style="margin:0">Δεν άνοιξε κάτι; Στείλτε email απευθείας στο <a href="mailto:{EMAIL}">{EMAIL}</a> ή καλέστε στο <a href="tel:{PHONE_TEL}">{PHONE_DISPLAY}</a>.</p>
+<p class="small muted" style="margin:0">Δείτε πώς χρησιμοποιούμε τα στοιχεία σας στην <a href="../aporrito/">πολιτική απορρήτου</a>. Δεν άνοιξε κάτι; Στείλτε email απευθείας στο <a href="mailto:{EMAIL}">{EMAIL}</a> ή καλέστε στο <a href="tel:{PHONE_TEL}">{PHONE_DISPLAY}</a>.</p>
 </form>
 </div></section>
 <script>
@@ -1026,25 +1037,37 @@ st.className='form-status ok';st.textContent='Άνοιξε το πρόγραμμ
 )
 
 # PRIVACY ------------------------------------------------------------------------
+STATS_SENTENCE = "" if ANALYTICS_ON else " Δεν έχει ούτε άλλα εργαλεία μέτρησης επισκεψιμότητας."
+STATS_SECTION = ("<h2>Μέτρηση επισκεψιμότητας</h2>\n<p>Για να ξέρουμε ποιες σελίδες διαβάζονται, χρησιμοποιούμε το Cloudflare Web Analytics. "
+    "Μετράει συνολικά τις επισκέψεις (σελίδα, χώρα, τύπος συσκευής, από πού ήρθατε) χωρίς cookies και χωρίς να σας αναγνωρίζει ή να σας ακολουθεί σε άλλα sites. "
+    "Δείτε την <a href=\"https://www.cloudflare.com/privacypolicy/\" rel=\"noopener\">πολιτική απορρήτου της Cloudflare</a>.</p>\n") if ANALYTICS_ON else ""
 pages["aporrito/"] = dict(
-    title="Απόρρητο και cookies | Datalink",
-    desc="Πώς χειρίζεται η Datalink τα προσωπικά δεδομένα στο site: χωρίς cookies, χωρίς analytics, και η φόρμα επικοινωνίας μέσω του δικού σας email.",
+    title="Πολιτική απορρήτου και cookies | Datalink",
+    desc="Πολιτική απορρήτου της Datalink: το site δεν χρησιμοποιεί cookies, η φόρμα ανοίγει το δικό σας email και τα στοιχεία σας χρησιμοποιούνται μόνο για να σας απαντήσουμε.",
     crumbs=[("aporrito/", "Απόρρητο & cookies")],
     body=f'''
 <div class="page-hero"><div class="wrap">{{{{CRUMBS}}}}
-<h1>Απόρρητο και cookies</h1>
+<h1>Πολιτική απορρήτου και cookies</h1>
 <p class="lead">Σύντομα και καθαρά: αυτό το site δεν σας παρακολουθεί.</p>
 </div></div>
 <section><div class="wrap prose">
+<h2>Ποιος είναι υπεύθυνος</h2>
+<p>Υπεύθυνη για τα στοιχεία που μας στέλνετε είναι η Datalink, {ADDRESS}, ΓΕΜΗ {GEMI}. Για κάθε θέμα απορρήτου γράψτε στο <a href="mailto:{EMAIL}">{EMAIL}</a> ή καλέστε στο <a href="tel:{PHONE_TEL}">{PHONE_DISPLAY}</a>.</p>
 <h2>Cookies</h2>
-<p>Το site δεν χρησιμοποιεί cookies, εργαλεία analytics ή διαφημιστικά scripts. Γι' αυτό δεν σας ζητάμε συγκατάθεση.</p>
-<h2>Φόρμα επικοινωνίας</h2>
-<p>Η φόρμα δεν στέλνει τίποτα σε server. Όταν πατάτε «Αποστολή», ανοίγει το δικό σας πρόγραμμα email με το μήνυμα έτοιμο, και το στέλνετε εσείς. Η Datalink χρησιμοποιεί τα στοιχεία που της στέλνετε μόνο για να σας απαντήσει και δεν τα δίνει σε τρίτους για διαφήμιση.</p>
+<p>Το site δεν βάζει cookies και δεν αποθηκεύει τίποτα στη συσκευή σας. Δεν έχει Google Analytics, Facebook Pixel ή διαφημίσεις.{STATS_SENTENCE} Οι γραμματοσειρές και τα εικονίδια φορτώνουν από το ίδιο το site, όχι από Google ή άλλες υπηρεσίες. Γι' αυτό δεν εμφανίζουμε μήνυμα για cookies.</p>
+{STATS_SECTION}<h2>Φόρμα επικοινωνίας</h2>
+<p>Η φόρμα δεν στέλνει τίποτα σε server. Όταν πατάτε «Αποστολή», ανοίγει το δικό σας πρόγραμμα email με το μήνυμα έτοιμο, και το στέλνετε εσείς. Μέχρι να το στείλετε, τα στοιχεία δεν φεύγουν από τη συσκευή σας.</p>
+<h2>Τι κάνουμε με τα στοιχεία σας</h2>
+<p>Όταν μας στέλνετε email ή μας καλείτε, χρησιμοποιούμε το όνομα, την εταιρεία, το email, το τηλέφωνο και το μήνυμά σας μόνο για να σας απαντήσουμε και, αν συνεργαστούμε, για την υποστήριξή σας. Δεν τα πουλάμε και δεν τα δίνουμε σε τρίτους για διαφήμιση. Τα κρατάμε όσο χρειάζεται για αυτόν τον σκοπό ή όσο ορίζει ο νόμος.</p>
+<h2>Σύνδεσμοι σε άλλα sites</h2>
+<p>Το site έχει συνδέσμους σε άλλες υπηρεσίες: Google Maps, LinkedIn, Facebook, YouTube, το MARS Wiki, τα demos της SoftOne και τα προγράμματα απομακρυσμένης υποστήριξης AnyDesk και TeamViewer. Όταν ανοίγετε κάποιον από αυτούς, ισχύει η πολιτική απορρήτου εκείνης της υπηρεσίας.</p>
+<h2>Απομακρυσμένη υποστήριξη</h2>
+<p>Με AnyDesk ή TeamViewer ο τεχνικός μας βλέπει την οθόνη σας μόνο όταν εσείς του δώσετε τον κωδικό και αποδεχτείτε τη σύνδεση. Μπορείτε να τη διακόψετε όποτε θέλετε.</p>
 <h2>Φιλοξενία</h2>
-<p>Το site φιλοξενείται στο GitHub Pages. Όπως κάθε web server, μπορεί να καταγράφει τεχνικά στοιχεία της επίσκεψης, όπως τη διεύθυνση IP, για λόγους ασφάλειας.</p>
+<p>Το site φιλοξενείται στο GitHub Pages. Όπως κάθε web server, μπορεί να καταγράφει τεχνικά στοιχεία της επίσκεψης, όπως τη διεύθυνση IP, για λόγους ασφάλειας. Η Datalink δεν έχει πρόσβαση σε αυτά.</p>
 <h2>Τα δικαιώματά σας</h2>
-<p>Μπορείτε να ζητήσετε πρόσβαση, διόρθωση ή διαγραφή των στοιχείων σας στο <a href="mailto:{EMAIL}">{EMAIL}</a>.</p>
-<p class="note">Κείμενο σε αναθεώρηση. Τελευταία ενημέρωση: {TODAY}.</p>
+<p>Σύμφωνα με τον Γενικό Κανονισμό Προστασίας Δεδομένων (GDPR), μπορείτε να ζητήσετε πρόσβαση, διόρθωση ή διαγραφή των στοιχείων σας, ή να αντιταχθείτε στη χρήση τους, στο <a href="mailto:{EMAIL}">{EMAIL}</a>. Αν θεωρείτε ότι δεν σεβαστήκαμε τα δικαιώματά σας, μπορείτε να απευθυνθείτε στην <a href="https://www.dpa.gr/" rel="noopener">Αρχή Προστασίας Δεδομένων Προσωπικού Χαρακτήρα</a>.</p>
+<p class="note">Τελευταία ενημέρωση: {TODAY}.</p>
 </div></section>
 ''',
 )
