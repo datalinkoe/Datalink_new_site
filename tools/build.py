@@ -170,6 +170,37 @@ def org_schema():
     }
 
 
+# ---------------------------------------------------------------- εμφάνιση (θέματα)
+# Ο επισκέπτης διαλέγει θέμα και μέγεθος. Η επιλογή μένει στον browser (localStorage «dl-look»),
+# δεν είναι cookie και δεν στέλνεται πουθενά. Το μικρό script στο <head> τρέχει πριν το CSS,
+# ώστε η σελίδα να ανοίγει κατευθείαν με το σωστό θέμα (χωρίς «αναβόσβημα»).
+LOOK_THEMES = [("corp", "Εταιρικό", "Corporate"), ("tech", "Τεχνολογικό", "Tech"), ("simple", "Κλασικό", "Classic")]
+LOOK_DENSITY = [("compact", "Συμπαγές", "Compact"), ("normal", "Κανονικό", "Standard"), ("comfy", "Άνετο", "Large")]
+LOOK_THEME_COLORS = {"corp": "#0f2340", "tech": "#0a1118", "simple": "#ffffff"}
+LOOK_HEAD_JS = ("(function(){var d=document.documentElement;try{var s=JSON.parse(localStorage.getItem('dl-look')||'{}');"
+                "if(/^(corp|tech|simple)$/.test(s.t))d.setAttribute('data-theme',s.t);"
+                "if(/^(compact|normal|comfy)$/.test(s.d))d.setAttribute('data-density',s.d);}catch(e){}})();")
+LOOK_JS = ("(function(){var d=document.documentElement,l=document.querySelector('.look');if(!l)return;"
+           "var C=" + json.dumps(LOOK_THEME_COLORS) + ",m=document.querySelector('meta[name=theme-color]');"
+           "function sync(){var t=d.getAttribute('data-theme'),z=d.getAttribute('data-density');"
+           "l.querySelectorAll('input').forEach(function(i){i.checked=(i.name==='dl-t'?t:z)===i.value;});if(m&&C[t])m.content=C[t];}"
+           "sync();l.addEventListener('change',function(e){var i=e.target;d.setAttribute(i.name==='dl-t'?'data-theme':'data-density',i.value);"
+           "try{localStorage.setItem('dl-look',JSON.stringify({t:d.getAttribute('data-theme'),d:d.getAttribute('data-density')}));}catch(x){}sync();});"
+           "document.addEventListener('click',function(e){if(l.open&&!l.contains(e.target))l.open=false;});"
+           "document.addEventListener('keydown',function(e){if(e.key==='Escape'&&l.open){l.open=false;l.querySelector('summary').focus();}});})();")
+
+
+def look_html(lang):
+    i = 2 if lang == "en" else 1
+    lbl = ("Appearance", "Theme", "Size", "Saved on this device only.") if lang == "en" else \
+          ("Εμφάνιση", "Θέμα", "Μέγεθος", "Μένει μόνο σε αυτή τη συσκευή.")
+    th = "".join(f'<label><input type="radio" name="dl-t" value="{k}"{" checked" if k == "corp" else ""}> {v[i-1]}</label>' for k, *v in LOOK_THEMES)
+    de = "".join(f'<label><input type="radio" name="dl-d" value="{k}"{" checked" if k == "normal" else ""}> {v[i-1]}</label>' for k, *v in LOOK_DENSITY)
+    return (f'<details class="look"><summary title="{lbl[0]}"><span aria-hidden="true">Aa</span><span class="sr-only">{lbl[0]}</span></summary>'
+            f'<div class="look-pop"><fieldset><legend>{lbl[1]}</legend>{th}</fieldset>'
+            f'<fieldset><legend>{lbl[2]}</legend>{de}</fieldset><p class="look-note">{lbl[3]}</p></div></details>')
+
+
 def page(path, title, desc, body, *, h1_hero=None, crumbs=None, schema=None, og_type="website", article_meta=None):
     lang = "en" if path.startswith("en/") else "el"
     T = UI[lang]
@@ -274,9 +305,10 @@ document.querySelectorAll('[data-cc-open]').forEach(function(b){{b.addEventListe
                         f'\n<meta property="article:section" content="{esc(section)}">')
 
     return f'''<!DOCTYPE html>
-<html lang="{T["html"]}">
+<html lang="{T["html"]}" data-theme="corp" data-density="normal">
 <head>
 <meta charset="utf-8">
+<script>{LOOK_HEAD_JS}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{esc(title)}</title>
 <meta name="description" content="{esc(desc)}">
@@ -284,7 +316,7 @@ document.querySelectorAll('[data-cc-open]').forEach(function(b){{b.addEventListe
 {verify}
 <link rel="canonical" href="{canon}">
 {hreflang}
-<meta name="theme-color" content="#0d2329">
+<meta name="theme-color" content="#0f2340">
 <meta property="og:type" content="{og_type}">
 <meta property="og:locale" content="{T["locale"]}">
 <meta property="og:site_name" content="Datalink">
@@ -310,6 +342,7 @@ document.querySelectorAll('[data-cc-open]').forEach(function(b){{b.addEventListe
     <a class="brand" href="{u(home_path)}" aria-label="{T["brand"]}"><img src="{u("assets/datalink-logo.png")}" alt="Datalink" width="458" height="123"></a>
     <nav class="nav" id="nav" aria-label="{T["menu"]}">{nav_html}</nav>
     {switch_html}
+    {look_html(lang)}
     <div class="header-cta">
       <a class="btn btn-primary btn-sm" href="tel:{PHONE_TEL}" aria-label="{T["call"]} {PHONE_DISPLAY}">{ico("phone")}<span class="btn-call-text">{PHONE_DISPLAY}</span></a>
     </div>
@@ -361,6 +394,7 @@ b.addEventListener('click',function(){{var o=document.body.classList.toggle('nav
 n.addEventListener('click',function(e){{if(e.target.tagName==='A'){{document.body.classList.remove('nav-open');b.setAttribute('aria-expanded','false');}}}});
 document.addEventListener('keydown',function(e){{if(e.key==='Escape'){{document.body.classList.remove('nav-open');b.setAttribute('aria-expanded','false');}}}});}})();
 </script>
+<script>{LOOK_JS}</script>
 {analytics}</body>
 </html>
 '''

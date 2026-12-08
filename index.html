@@ -1,7 +1,8 @@
 <!DOCTYPE html>
-<html lang="el">
+<html lang="el" data-theme="corp" data-density="normal">
 <head>
 <meta charset="utf-8">
+<script>(function(){var d=document.documentElement;try{var s=JSON.parse(localStorage.getItem('dl-look')||'{}');if(/^(corp|tech|simple)$/.test(s.t))d.setAttribute('data-theme',s.t);if(/^(compact|normal|comfy)$/.test(s.d))d.setAttribute('data-density',s.d);}catch(e){}})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Datalink | Μηχανογράφηση επιχειρήσεων από το 2002, συνεργάτης SoftOne</title>
 <meta name="description" content="Η Datalink, στη μηχανογράφηση από το 2002 και συνεργάτης της SoftOne από το 2005, εγκαθιστά και υποστηρίζει SoftOne ERP, CRM, Cloud, myDATA και e-shop/B2B. ISO 9001:2015. Δημιουργός του MARS για αναφορές στο SoftOne.">
@@ -12,7 +13,7 @@
 <link rel="alternate" hreflang="en" href="https://datalinkoe.github.io/Datalink_new_site/en/">
 <link rel="alternate" hreflang="x-default" href="https://datalinkoe.github.io/Datalink_new_site/">
 
-<meta name="theme-color" content="#0d2329">
+<meta name="theme-color" content="#0f2340">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="el_GR">
 <meta property="og:site_name" content="Datalink">
@@ -38,6 +39,7 @@
     <a class="brand" href="./" aria-label="Datalink, αρχική σελίδα"><img src="assets/datalink-logo.png" alt="Datalink" width="458" height="123"></a>
     <nav class="nav" id="nav" aria-label="Κύριο μενού"><a href="luseis/">Λύσεις</a><a href="kladoi/">Κλάδοι</a><a href="mars/">MARS</a><a href="ypostiriksi/">Υποστήριξη</a><a href="etaireia/">Η εταιρεία</a><a href="blog/">Blog</a><a href="epikoinonia/">Επικοινωνία</a></nav>
     <a class="lang-switch" href="en/" hreflang="en" lang="en" title="English"><span aria-hidden="true">EN</span><span class="sr-only">English</span></a>
+    <details class="look"><summary title="Εμφάνιση"><span aria-hidden="true">Aa</span><span class="sr-only">Εμφάνιση</span></summary><div class="look-pop"><fieldset><legend>Θέμα</legend><label><input type="radio" name="dl-t" value="corp" checked> Εταιρικό</label><label><input type="radio" name="dl-t" value="tech"> Τεχνολογικό</label><label><input type="radio" name="dl-t" value="simple"> Κλασικό</label></fieldset><fieldset><legend>Μέγεθος</legend><label><input type="radio" name="dl-d" value="compact"> Συμπαγές</label><label><input type="radio" name="dl-d" value="normal" checked> Κανονικό</label><label><input type="radio" name="dl-d" value="comfy"> Άνετο</label></fieldset><p class="look-note">Μένει μόνο σε αυτή τη συσκευή.</p></div></details>
     <div class="header-cta">
       <a class="btn btn-primary btn-sm" href="tel:+302102136377" aria-label="Καλέστε μας στο 210 213 6377"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384" /></svg><span class="btn-call-text">210 213 6377</span></a>
     </div>
@@ -251,5 +253,6 @@ b.addEventListener('click',function(){var o=document.body.classList.toggle('nav-
 n.addEventListener('click',function(e){if(e.target.tagName==='A'){document.body.classList.remove('nav-open');b.setAttribute('aria-expanded','false');}});
 document.addEventListener('keydown',function(e){if(e.key==='Escape'){document.body.classList.remove('nav-open');b.setAttribute('aria-expanded','false');}});})();
 </script>
+<script>(function(){var d=document.documentElement,l=document.querySelector('.look');if(!l)return;var C={"corp": "#0f2340", "tech": "#0a1118", "simple": "#ffffff"},m=document.querySelector('meta[name=theme-color]');function sync(){var t=d.getAttribute('data-theme'),z=d.getAttribute('data-density');l.querySelectorAll('input').forEach(function(i){i.checked=(i.name==='dl-t'?t:z)===i.value;});if(m&&C[t])m.content=C[t];}sync();l.addEventListener('change',function(e){var i=e.target;d.setAttribute(i.name==='dl-t'?'data-theme':'data-density',i.value);try{localStorage.setItem('dl-look',JSON.stringify({t:d.getAttribute('data-theme'),d:d.getAttribute('data-density')}));}catch(x){}sync();});document.addEventListener('click',function(e){if(l.open&&!l.contains(e.target))l.open=false;});document.addEventListener('keydown',function(e){if(e.key==='Escape'&&l.open){l.open=false;l.querySelector('summary').focus();}});})();</script>
 </body>
 </html>
