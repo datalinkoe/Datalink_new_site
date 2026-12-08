@@ -427,8 +427,8 @@ home_body = f'''
 <section class="hero">
  <div class="wrap hero-grid">
   <div>
-   <span class="eyebrow">Datalink · Γαλάτσι, Αθήνα</span>
-   <h1>Μηχανογράφηση επιχειρήσεων από το 2002. Με <span class="hl">SoftOne</span> από το 2005.</h1>
+   <span class="eyebrow">Datalink · Συνεργάτης SoftOne από το 2005</span>
+   <h1>Μηχανογράφηση επιχειρήσεων <span class="hl">από το 2002</span>.</h1>
    <p class="lead">Η Datalink εγκαθιστά, παραμετροποιεί και υποστηρίζει το ERP της SoftOne και ό,τι το συνδέει με την καθημερινή δουλειά σας: CRM, cloud, myDATA, e-shop και B2B. Και με το δικό μας MARS βλέπετε τα νούμερά σας όπως τα θέλετε.</p>
    <div class="btn-row">
     <a class="btn btn-primary" href="epikoinonia/?thema=demo">Ζητήστε επίδειξη {ico("arrow-right")}</a>
