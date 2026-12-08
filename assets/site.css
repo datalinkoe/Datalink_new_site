@@ -578,4 +578,4 @@ form.f{display:grid;gap:14px;background:var(--surface);border:1px solid var(--li
 [data-theme="simple"] .site-header .wrap{max-width:1160px}
 [data-density="compact"] .hero-art{width:100%}
 .nav a,.header-cta .btn{white-space:nowrap}
-@media (max-width:1380px){[data-density="comfy"] .header-cta .btn-call-text{display:none}[data-density="comfy"] .nav a{padding:10px 10px}}
+@media (max-width:1600px){[data-density="comfy"] .header-cta .btn-call-text{display:none}[data-density="comfy"] .nav a{padding:10px 10px}}
