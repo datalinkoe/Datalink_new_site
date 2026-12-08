@@ -245,8 +245,6 @@ form.f{display:grid;gap:14px;background:#fff;border:1px solid var(--line);border
 .f textarea{min-height:130px;resize:vertical}
 .f .row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 @media (max-width:560px){.f .row2{grid-template-columns:1fr}}
-.f .consent{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:.9rem;color:var(--muted)}
-.f .consent input{width:20px;height:20px;margin-top:2px;flex:none}
 
 /* Footer */
 .site-footer{background:var(--ink);color:#a9bcc0;padding:56px 0 28px;font-size:.95rem}
