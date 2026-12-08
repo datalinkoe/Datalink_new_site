@@ -159,7 +159,7 @@ def org_schema():
         "email": EMAIL,
         "openingHours": "Mo-Fr " + HOURS_OPEN + "-" + HOURS_CLOSE,
         "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": HOURS_DAYS, "opens": HOURS_OPEN, "closes": HOURS_CLOSE}],
-        "address": {"@type": "PostalAddress", "streetAddress": "Κουρτίου 11-15", "addressLocality": "Γαλάτσι", "addressRegion": "Αττική", "addressCountry": "GR"},
+        "address": {"@type": "PostalAddress", "streetAddress": "Κουρτίου 11-15", "postalCode": "111 46", "addressLocality": "Γαλάτσι", "addressRegion": "Αττική", "addressCountry": "GR"},
         "areaServed": {"@type": "Country", "name": "Ελλάδα"},
         "knowsAbout": ["SoftOne", "Soft1 ERP", "ERP", "CRM", "Cloud ERP", "Microsoft Azure", "myDATA", "Ηλεκτρονική τιμολόγηση", "Business Intelligence", "WooCommerce", "B2B", "Μηχανογράφηση επιχειρήσεων"],
         "award": "Excellence in Customer Service, SoftOne, 2017",
@@ -1166,7 +1166,7 @@ pages["epikoinonia/"] = dict(
 <ul class="contact-list">
 <li><div class="card-ico">{ico("phone")}</div><div><b>Τηλέφωνο</b><a href="tel:{PHONE_TEL}">{PHONE_DISPLAY}</a></div></li>
 <li><div class="card-ico">{ico("mail")}</div><div><b>Email</b><a href="mailto:{EMAIL}">{EMAIL}</a></div></li>
-<li><div class="card-ico">{ico("map-pin")}</div><div><b>Διεύθυνση</b><span>{ADDRESS}, Αθήνα</span><br><a class="small" href="{MAPS}" rel="noopener">Άνοιγμα στον χάρτη {ico("external-link")}</a></div></li>
+<li><div class="card-ico">{ico("map-pin")}</div><div><b>Διεύθυνση</b><span>{ADDRESS}, 111 46 Αθήνα</span><br><a class="small" href="{MAPS}" rel="noopener">Άνοιγμα στον χάρτη {ico("external-link")}</a></div></li>
 <li><div class="card-ico">{ico("clock")}</div><div><b>Ώρες</b><span>{HOURS}</span></div></li>
 <li><div class="card-ico o">{ico("chart-column")}</div><div><b>MARS</b><a href="mailto:mars@datalink.com.gr">mars@datalink.com.gr</a></div></li>
 </ul>
@@ -1360,7 +1360,7 @@ pages["en/contact/"] = dict(
 <ul class="contact-list">
 <li><div class="card-ico">{ico("phone")}</div><div><b>Phone</b><a href="tel:{PHONE_TEL}">+30 {PHONE_DISPLAY}</a></div></li>
 <li><div class="card-ico">{ico("mail")}</div><div><b>Email</b><a href="mailto:{EMAIL}">{EMAIL}</a></div></li>
-<li><div class="card-ico">{ico("map-pin")}</div><div><b>Address</b><span>Kourtiou 11-15, Galatsi, Athens, Greece</span><br><a class="small" href="{MAPS}" rel="noopener">Open in maps {ico("external-link")}</a></div></li>
+<li><div class="card-ico">{ico("map-pin")}</div><div><b>Address</b><span>Kourtiou 11-15, 111 46 Galatsi, Athens, Greece</span><br><a class="small" href="{MAPS}" rel="noopener">Open in maps {ico("external-link")}</a></div></li>
 <li><div class="card-ico">{ico("clock")}</div><div><b>Hours</b><span>{HOURS_EN} (Greek time)</span></div></li>
 <li><div class="card-ico o">{ico("chart-column")}</div><div><b>MARS</b><a href="mailto:mars@datalink.com.gr">mars@datalink.com.gr</a></div></li>
 </ul>
