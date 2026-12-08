@@ -47,20 +47,20 @@ def esc(s):
 SOLUTIONS = [
     # slug, icon, title, short, card text
     ("erp", "layers", "ERP SoftOne", "Εμπορική διαχείριση, λογιστική και μισθοδοσία σε ένα σύστημα.",
-     "Εμπορική και οικονομική διαχείριση, αποθήκη, παραγωγή, λογιστική και μισθοδοσία στο Soft1 ERP."),
+     "Εμπορική και οικονομική διαχείριση, αποθήκη, παραγωγή, λογιστική και μισθοδοσία στο SoftOne ERP."),
     ("crm", "users", "CRM", "Πελάτες, ευκαιρίες, προσφορές και ενέργειες σε ένα σημείο.",
      "Επαφές, ενέργειες πωλήσεων, προσφορές, υπενθυμίσεις και σύνδεση με το τηλεφωνικό κέντρο."),
-    ("cloud", "cloud", "Cloud ERP", "Το Soft1 Cloud ERP σε Microsoft Azure, χωρίς δικό σας server.",
-     "Το Soft1 Cloud ERP τρέχει στα data centers της Microsoft. Δουλεύετε από παντού, χωρίς server στο γραφείο."),
+    ("cloud", "cloud", "Cloud ERP", "Το SoftOne Cloud ERP σε Microsoft Azure, χωρίς δικό σας server.",
+     "Το SoftOne Cloud ERP τρέχει στα data centers της Microsoft. Δουλεύετε από παντού, χωρίς server στο γραφείο."),
     ("mydata-ilektroniki-timologisi", "file-check", "myDATA & ηλεκτρονική τιμολόγηση", "Σύνδεση με την ΑΑΔΕ και ηλεκτρονικά τιμολόγια.",
      "Διαβίβαση στο myDATA με το ECOS myDATA της SoftOne και υπηρεσία ηλεκτρονικής τιμολόγησης."),
     ("mars", "chart-column", "MARS: αναφορές για SoftOne", "Το δικό μας σύστημα αναφορών, πάνω στα δεδομένα του SoftOne.",
      "Το σύστημα αναφορών που φτιάξαμε εμείς. Φέτος δίπλα στο πέρυσι, drill-down, Excel, PDF και AI Assistant."),
     ("eshop-b2b", "shopping-cart", "E-shop & B2B", "Σύνδεση e-shop με το SoftOne και B2B για χονδρική.",
-     "Γέφυρα WooCommerce με Soft1 για απόθεμα, παραγγελίες και πελάτες, και B2B καταστήματα για χονδρική."),
+     "Γέφυρα WooCommerce με SoftOne για απόθεμα, παραγγελίες και πελάτες, και B2B καταστήματα για χονδρική."),
     ("lianiki", "store", "Λιανική & ταμεία", "Ταμεία, καταστήματα και κεντρικό, συγχρονισμένα με το ERP.",
-     "Ταμεία που μιλούν με το Soft1 ERP, ανταλλαγή δεδομένων μεταξύ καταστημάτων και κάρτα πελάτη."),
-    ("web-mobile", "monitor-smartphone", "Web & mobile εφαρμογές", "Πρόσβαση στο Soft1 από browser, κινητό και tablet.",
+     "Ταμεία που μιλούν με το SoftOne ERP, ανταλλαγή δεδομένων μεταξύ καταστημάτων και κάρτα πελάτη."),
+    ("web-mobile", "monitor-smartphone", "Web & mobile εφαρμογές", "Πρόσβαση στο SoftOne από browser, κινητό και tablet.",
      "Web και mobile εφαρμογές για όσους δουλεύουν εκτός γραφείου, και κατασκευή ιστοσελίδων."),
 ]
 SOL = {s[0]: s for s in SOLUTIONS}
@@ -74,11 +74,11 @@ INDUSTRIES = [
 
 FAQ_HOME = [
     ("Τι κάνει η Datalink;",
-     "Η Datalink είναι εταιρεία μηχανογράφησης επιχειρήσεων στην Αθήνα (Γαλάτσι), ενεργή από το 2002. Εγκαθιστά, παραμετροποιεί και υποστηρίζει το ERP της SoftOne (Soft1) και τις εφαρμογές γύρω του: CRM, cloud, myDATA και ηλεκτρονική τιμολόγηση, e-shop και B2B, λιανική. Έχει φτιάξει και το δικό της σύστημα αναφορών για SoftOne, το MARS."),
+     "Η Datalink είναι εταιρεία μηχανογράφησης επιχειρήσεων στην Αθήνα (Γαλάτσι), ενεργή από το 2002. Εγκαθιστά, παραμετροποιεί και υποστηρίζει το ERP της SoftOne και τις εφαρμογές γύρω του: CRM, cloud, myDATA και ηλεκτρονική τιμολόγηση, e-shop και B2B, λιανική. Έχει φτιάξει και το δικό της σύστημα αναφορών για SoftOne, το MARS."),
     ("Με ποιο ERP δουλεύετε;",
-     "Με το ERP της SoftOne (Soft1). Η Datalink είναι συνεργάτης της SoftOne από το 2005 και ήταν από τους πρώτους της συνεργάτες."),
+     "Με το ERP της SoftOne. Η Datalink είναι συνεργάτης της SoftOne από το 2005 και ήταν από τους πρώτους της συνεργάτες."),
     ("Μπορώ να έχω το ERP στο cloud;",
-     "Ναι. Το Soft1 Cloud ERP τρέχει στα data centers της Microsoft (Azure), οπότε δεν χρειάζεστε δικό σας server και δουλεύετε από οπουδήποτε με σύνδεση στο internet."),
+     "Ναι. Το SoftOne Cloud ERP τρέχει στα data centers της Microsoft (Azure), οπότε δεν χρειάζεστε δικό σας server και δουλεύετε από οπουδήποτε με σύνδεση στο internet."),
     ("Βοηθάτε με το myDATA και την ηλεκτρονική τιμολόγηση;",
      "Ναι. Συνδέουμε την επιχείρησή σας με την ΑΑΔΕ μέσω των υπηρεσιών της SoftOne (ECOS myDATA και ηλεκτρονική τιμολόγηση) και ρυθμίζουμε το ERP ώστε τα παραστατικά να διαβιβάζονται σωστά."),
     ("Τι είναι το MARS;",
@@ -340,7 +340,7 @@ home_body = f'''
    </div>
    <ul class="hero-points">
     <li>{ico("shield-check")} ISO 9001:2015</li>
-    <li>{ico("award")} Excellence in Customer Service</li>
+    <li>{ico("award")} Βραβείο Excellence in Customer Service (SoftOne)</li>
     <li>{ico("headset")} Απομακρυσμένη υποστήριξη</li>
    </ul>
   </div>
@@ -352,7 +352,7 @@ home_body = f'''
  <div class="facts" role="list">
   <div class="fact" role="listitem"><b>2002</b><span>Από τότε στη μηχανογράφηση ελληνικών επιχειρήσεων.</span></div>
   <div class="fact" role="listitem"><b>2005</b><span>Από τους πρώτους συνεργάτες της SoftOne.</span></div>
-  <div class="fact" role="listitem"><b>95%</b><span>Ικανοποίηση πελατών στην έρευνα της SoftOne. Βραβείο το 2017.</span></div>
+  <div class="fact" role="listitem"><b>95%</b><span>Ικανοποίηση πελατών στην έρευνα της SoftOne.</span></div>
   <div class="fact" role="listitem"><b>ISO 9001</b><span>Πιστοποίηση ποιότητας από την TÜV Hellas.</span></div>
  </div>
 </div></div>
@@ -362,7 +362,7 @@ home_body = f'''
   <div class="section-head">
    <span class="eyebrow">Λύσεις</span>
    <h2>Ό,τι χρειάζεται η επιχείρηση, γύρω από ένα ERP</h2>
-   <p class="lead">Ξεκινάμε από το Soft1 ERP και το στήνουμε πάνω στη δική σας δουλειά. Μετά το συνδέουμε με όσα χρειάζεστε.</p>
+   <p class="lead">Ξεκινάμε από το SoftOne ERP και το στήνουμε πάνω στη δική σας δουλειά. Μετά το συνδέουμε με όσα χρειάζεστε.</p>
   </div>
   <div class="grid g4">{sol_cards()}</div>
  </div>
@@ -385,8 +385,8 @@ home_body = f'''
    </div>
   </div>
   <div class="stats">
-   <div class="stat"><b>650+</b><span>αθροιστές: πωλήσεις, αγορές, εισπράξεις, αποθήκη, λογιστική, μισθοδοσία, CRM</span></div>
-   <div class="stat"><b>~1.000</b><span>έτοιμες λειτουργίες επιχειρηματικής λογικής</span></div>
+   <div class="stat"><b>650+</b><span>έτοιμοι δείκτες και αναλύσεις</span></div>
+   <div class="stat"><b>~1.000</b><span>έτοιμοι υπολογισμοί για πωλήσεις, αγορές, αποθήκη και οικονομικά</span></div>
    <div class="stat"><b>10 λεπτά</b><span>για να είναι live, εκεί που ένα έργο BI θέλει μήνες</span></div>
    <div class="stat"><b>5 χρόνια</b><span>ανάπτυξης και δοκιμής σε πραγματικές επιχειρήσεις</span></div>
   </div>
@@ -412,7 +412,7 @@ home_body = f'''
   </div>
   <ol class="steps">
    <li><h3>Καταγραφή</h3><p>Μαθαίνουμε πώς δουλεύει η επιχείρησή σας και τι θέλετε να βλέπετε.</p></li>
-   <li><h3>Εγκατάσταση</h3><p>Στήνουμε το Soft1 στον server σας ή στο cloud της Microsoft.</p></li>
+   <li><h3>Εγκατάσταση</h3><p>Στήνουμε το SoftOne στον server σας ή στο cloud της Microsoft.</p></li>
    <li><h3>Παραμετροποίηση</h3><p>Προσαρμόζουμε παραστατικά, ροές και αναφορές στις δικές σας ανάγκες.</p></li>
    <li><h3>Υποστήριξη</h3><p>Άμεση βοήθεια με τηλέφωνο και απομακρυσμένη σύνδεση, χωρίς επίσκεψη.</p></li>
   </ol>
@@ -432,7 +432,7 @@ home_body = f'''
     <dl class="kv">
      <dt>Από</dt><dd>Μάιος 2002</dd>
      <dt>Έδρα</dt><dd>{ADDRESS}, Αθήνα</dd>
-     <dt>ERP</dt><dd>SoftOne (Soft1), συνεργάτης από το 2005</dd>
+     <dt>ERP</dt><dd>SoftOne, συνεργάτης από το 2005</dd>
      <dt>Ποιότητα</dt><dd>ISO 9001:2015, TÜV Hellas</dd>
      <dt>Διάκριση</dt><dd>Excellence in Customer Service, SoftOne 2017</dd>
      <dt>Προϊόν</dt><dd><a href="mars/">MARS</a>, αναφορές για SoftOne</dd>
@@ -471,7 +471,7 @@ pages["luseis/"] = dict(
 <li>Παραμετροποίηση στις ροές, στα παραστατικά και στις αναφορές της επιχείρησης.</li>
 <li>Υποστήριξη πρώτου, δεύτερου και τρίτου επιπέδου, διορθωτική και εξελικτική συντήρηση.</li>
 </ul>
-<h2>Τρόποι απόκτησης του Soft1</h2>
+<h2>Τρόποι απόκτησης του SoftOne</h2>
 <p>Οι εφαρμογές της SoftOne διατίθενται μέσω του δικτύου συνεργατών της με τρεις τρόπους:</p>
 <table class="t"><thead><tr><th>Τρόπος</th><th>Τι σημαίνει</th></tr></thead><tbody>
 <tr><td><strong>Cloud</strong></td><td>Το λογισμικό και τα δεδομένα βρίσκονται σε data center. Δουλεύετε μέσω internet, χωρίς επένδυση σε hardware.</td></tr>
@@ -523,8 +523,8 @@ def sol_page(slug, h1, lead, summary, content, faq=None, aside_extra="", service
 
 sol_page("erp",
     "ERP SoftOne: εμπορική διαχείριση, λογιστική και μισθοδοσία",
-    "Το Soft1 ERP συγκεντρώνει πωλήσεις, αγορές, αποθήκη, παραγωγή, λογιστική και ανθρώπινο δυναμικό σε ένα σύστημα, σε πραγματικό χρόνο. Η Datalink το εγκαθιστά και το προσαρμόζει στη δουλειά σας.",
-    "<strong>Με λίγα λόγια:</strong> Ένα ERP (Enterprise Resource Planning) είναι το κεντρικό σύστημα της επιχείρησης. Η Datalink υλοποιεί το <strong>Soft1 ERP της SoftOne</strong> από το 2005: εγκατάσταση, παραμετροποίηση, υποστήριξη.",
+    "Το SoftOne ERP συγκεντρώνει πωλήσεις, αγορές, αποθήκη, παραγωγή, λογιστική και ανθρώπινο δυναμικό σε ένα σύστημα, σε πραγματικό χρόνο. Η Datalink το εγκαθιστά και το προσαρμόζει στη δουλειά σας.",
+    "<strong>Με λίγα λόγια:</strong> Ένα ERP (Enterprise Resource Planning) είναι το κεντρικό σύστημα της επιχείρησης. Η Datalink υλοποιεί το <strong>SoftOne ERP της SoftOne</strong> από το 2005: εγκατάσταση, παραμετροποίηση, υποστήριξη.",
     '''
 <h2>Τι καλύπτει</h2>
 <ul class="checks cols">
@@ -555,12 +555,12 @@ sol_page("erp",
 </ul>
 <p>Θέλετε αναφορές που αλλάζετε μόνοι σας; Δείτε το <a href="{{ROOT}}mars/">MARS</a>, το σύστημα αναφορών μας για το SoftOne.</p>
 ''',
-    faq=[("Το Soft1 ERP μπαίνει στο cloud;", "Ναι. Μπορεί να εγκατασταθεί στον δικό σας server ή να λειτουργεί ως Soft1 Cloud ERP στο Microsoft Azure."),
+    faq=[("Το SoftOne ERP μπαίνει στο cloud;", "Ναι. Μπορεί να εγκατασταθεί στον δικό σας server ή να λειτουργεί ως SoftOne Cloud ERP στο Microsoft Azure."),
          ("Μπορεί να προσαρμοστεί στις διαδικασίες μας;", "Ναι. Η παραμετροποίηση στις ροές, τα παραστατικά και τις αναφορές της επιχείρησης είναι βασικό μέρος κάθε έργου της Datalink.")],
     service_type="Υλοποίηση και υποστήριξη ERP SoftOne")
 pages["luseis/erp/"].update(
-    title="ERP SoftOne (Soft1): εγκατάσταση & υποστήριξη | Datalink",
-    desc="Soft1 ERP για εμπορική διαχείριση, λογιστική, αποθήκη, παραγωγή και μισθοδοσία. Η Datalink το εγκαθιστά, το παραμετροποιεί και το υποστηρίζει από το 2005.")
+    title="ERP SoftOne: εγκατάσταση & υποστήριξη | Datalink",
+    desc="SoftOne ERP για εμπορική διαχείριση, λογιστική, αποθήκη, παραγωγή και μισθοδοσία. Η Datalink το εγκαθιστά, το παραμετροποιεί και το υποστηρίζει από το 2005.")
 
 sol_page("crm",
     "CRM: όλη η σχέση με τον πελάτη σε ένα σημείο",
@@ -587,9 +587,9 @@ pages["luseis/crm/"].update(
     desc="CRM της SoftOne με επαφές, ευκαιρίες, προσφορές, υπενθυμίσεις και σύνδεση με τηλεφωνικό κέντρο, συνδεδεμένο με το ERP. Υλοποίηση από τη Datalink.")
 
 sol_page("cloud",
-    "Cloud ERP: το Soft1 στο Microsoft Azure",
-    "Το Soft1 Cloud ERP τρέχει στα data centers της Microsoft. Δεν αγοράζετε server, δεν ανησυχείτε για backup, και δουλεύετε από όπου βρίσκεστε.",
-    "<strong>Με λίγα λόγια:</strong> Το <strong>Soft1 Cloud ERP</strong> είναι η συνδρομητική υπηρεσία της SoftOne για ERP στο cloud, πάνω στην πλατφόρμα <strong>Microsoft Azure</strong>. Η Datalink κάνει τη μετάβαση και την υποστήριξη.",
+    "Cloud ERP: το SoftOne στο Microsoft Azure",
+    "Το SoftOne Cloud ERP τρέχει στα data centers της Microsoft. Δεν αγοράζετε server, δεν ανησυχείτε για backup, και δουλεύετε από όπου βρίσκεστε.",
+    "<strong>Με λίγα λόγια:</strong> Το <strong>SoftOne Cloud ERP</strong> είναι η συνδρομητική υπηρεσία της SoftOne για ERP στο cloud, πάνω στην πλατφόρμα <strong>Microsoft Azure</strong>. Η Datalink κάνει τη μετάβαση και την υποστήριξη.",
     '''
 <h2>Γιατί cloud</h2>
 <ul class="checks">
@@ -600,18 +600,18 @@ sol_page("cloud",
 </ul>
 <h2>Τι μπορείτε να έχετε στο cloud</h2>
 <ul class="checks">
-<li><strong>Soft1 Cloud ERP:</strong> ολοκληρωμένο σύστημα μηχανογράφησης στο cloud.</li>
+<li><strong>SoftOne Cloud ERP:</strong> ολοκληρωμένο σύστημα μηχανογράφησης στο cloud.</li>
 <li><strong>Web εφαρμογές:</strong> πρόσβαση εξωτερικών χρηστών (π.χ. πελατών ή συνεργατών) στη μηχανογράφηση, σε ελεγχόμενο περιβάλλον.</li>
 <li><strong>Ηλεκτρονική τιμολόγηση:</strong> αποστολή και αρχειοθέτηση παραστατικών με ένα κλικ. Δείτε <a href="{{ROOT}}luseis/mydata-ilektroniki-timologisi/">myDATA & ηλεκτρονική τιμολόγηση</a>.</li>
 </ul>
 <p>Η διαχείριση της υπηρεσίας γίνεται από το Soft1 Azure Hypervisor της SoftOne, που αυτοματοποιεί τις λειτουργίες του cloud.</p>
 ''',
-    faq=[("Πού φυλάσσονται τα δεδομένα;", "Στα data centers της Microsoft, στην πλατφόρμα Azure, μέσω της υπηρεσίας Soft1 Cloud της SoftOne."),
+    faq=[("Πού φυλάσσονται τα δεδομένα;", "Στα data centers της Microsoft, στην πλατφόρμα Azure, μέσω της υπηρεσίας SoftOne Cloud της SoftOne."),
          ("Μπορώ να περάσω στο cloud από εγκατάσταση σε δικό μου server;", "Ναι. Η Datalink αναλαμβάνει τη μετάβαση. Επικοινωνήστε μαζί μας για τα βήματα και το κόστος στη δική σας περίπτωση.")],
     service_type="Cloud ERP")
 pages["luseis/cloud/"].update(
-    title="Soft1 Cloud ERP σε Microsoft Azure | Datalink",
-    desc="ERP στο cloud με Soft1 Cloud ERP στο Microsoft Azure: χωρίς server, με αντίγραφα ασφαλείας και πρόσβαση από παντού. Μετάβαση και υποστήριξη από τη Datalink.")
+    title="SoftOne Cloud ERP σε Microsoft Azure | Datalink",
+    desc="ERP στο cloud με SoftOne Cloud ERP στο Microsoft Azure: χωρίς server, με αντίγραφα ασφαλείας και πρόσβαση από παντού. Μετάβαση και υποστήριξη από τη Datalink.")
 
 sol_page("mydata-ilektroniki-timologisi",
     "myDATA και ηλεκτρονική τιμολόγηση, χωρίς άγχος",
@@ -642,7 +642,7 @@ pages["luseis/mydata-ilektroniki-timologisi/"].update(
 sol_page("eshop-b2b",
     "E-shop και B2B, συνδεδεμένα με το SoftOne",
     "Απόθεμα, παραγγελίες και πελάτες συγχρονίζονται αυτόματα ανάμεσα στο ηλεκτρονικό κατάστημα και το ERP. Και για χονδρική, B2B κατάστημα για τους πελάτες σας.",
-    "<strong>Με λίγα λόγια:</strong> Η <strong>γέφυρα WooCommerce – Soft1</strong> της Datalink συγχρονίζει αποθήκη, παραγγελίες, πελάτες, είδη και κατηγορίες. Για εταιρείες χονδρικής φτιάχνουμε <strong>B2B</strong> κατάστημα.",
+    "<strong>Με λίγα λόγια:</strong> Η <strong>γέφυρα WooCommerce – SoftOne</strong> της Datalink συγχρονίζει αποθήκη, παραγγελίες, πελάτες, είδη και κατηγορίες. Για εταιρείες χονδρικής φτιάχνουμε <strong>B2B</strong> κατάστημα.",
     '''
 <h2>Διασύνδεση e-shop με το SoftOne</h2>
 <p>Κάθε πώληση στο e-shop δημιουργεί αυτόματα νέα παραγγελία στο SoftOne, με τα στοιχεία αποστολής και πληρωμής. Αντίστροφα, πώληση στο φυσικό κατάστημα ενημερώνει αμέσως τη διαθεσιμότητα στο e-shop.</p>
@@ -661,16 +661,16 @@ sol_page("eshop-b2b",
     service_type="Διασύνδεση e-shop και B2B με SoftOne")
 pages["luseis/eshop-b2b/"].update(
     title="Διασύνδεση e-shop (WooCommerce) με SoftOne & B2B | Datalink",
-    desc="Γέφυρα WooCommerce με Soft1 ERP για απόθεμα, παραγγελίες, πελάτες και είδη σε πραγματικό χρόνο, και B2B καταστήματα για χονδρική. Από τη Datalink.")
+    desc="Γέφυρα WooCommerce με SoftOne ERP για απόθεμα, παραγγελίες, πελάτες και είδη σε πραγματικό χρόνο, και B2B καταστήματα για χονδρική. Από τη Datalink.")
 
 sol_page("lianiki",
     "Λιανική: ταμεία και καταστήματα που μιλούν με το ERP",
-    "Γρήγορο ταμείο, σωστές τιμές σε όλα τα καταστήματα και κάρτα πελάτη. Όλα ενημερώνουν αυτόματα το Soft1 ERP.",
-    "<strong>Με λίγα λόγια:</strong> Συστήματα διαχείρισης λιανικής συνδεδεμένα με το <strong>Soft1 ERP</strong>, για καταστήματα, αλυσίδες και supermarket.",
+    "Γρήγορο ταμείο, σωστές τιμές σε όλα τα καταστήματα και κάρτα πελάτη. Όλα ενημερώνουν αυτόματα το SoftOne ERP.",
+    "<strong>Με λίγα λόγια:</strong> Συστήματα διαχείρισης λιανικής συνδεδεμένα με το <strong>SoftOne ERP</strong>, για καταστήματα, αλυσίδες και supermarket.",
     '''
 <h2>Τι καλύπτει</h2>
 <ul class="checks cols">
-<li>Εύκολη διασύνδεση με το Soft1 ERP</li><li>Συμβατότητα με τον υπάρχοντα εξοπλισμό</li>
+<li>Εύκολη διασύνδεση με το SoftOne ERP</li><li>Συμβατότητα με τον υπάρχοντα εξοπλισμό</li>
 <li>Όλοι οι τρόποι πληρωμής</li><li>Αυτόματη ενημέρωση τιμών</li>
 <li>Online, offline ή μικτή λειτουργία</li><li>Ανταλλαγή δεδομένων μεταξύ καταστημάτων</li>
 <li>Κάρτα πελάτη (loyalty)</li><li>Καταγραφή συναλλαγών σε video</li>
@@ -684,16 +684,16 @@ sol_page("lianiki",
 <p>Δείτε και τις λύσεις ανά <a href="{{ROOT}}kladoi/#lianiki">κλάδο λιανικής</a>.</p>
 ''', service_type="Διαχείριση λιανικής")
 pages["luseis/lianiki/"].update(
-    title="Διαχείριση λιανικής & ταμεία συνδεδεμένα με Soft1 | Datalink",
-    desc="Ταμεία και καταστήματα συνδεδεμένα με το Soft1 ERP: τιμές, πληρωμές, κάρτα πελάτη, offline λειτουργία, κεντρικό και φορητά τερματικά. Από τη Datalink.")
+    title="Διαχείριση λιανικής & ταμεία συνδεδεμένα με SoftOne | Datalink",
+    desc="Ταμεία και καταστήματα συνδεδεμένα με το SoftOne ERP: τιμές, πληρωμές, κάρτα πελάτη, offline λειτουργία, κεντρικό και φορητά τερματικά. Από τη Datalink.")
 
 sol_page("web-mobile",
     "Web και mobile εφαρμογές για όσους δουλεύουν εκτός γραφείου",
-    "Πωλητές, τεχνικοί και στελέχη βλέπουν και ενημερώνουν τα δεδομένα του Soft1 από browser, κινητό ή tablet.",
-    "<strong>Με λίγα λόγια:</strong> Web και mobile εφαρμογές (Android, iOS) με πρόσβαση στη μηχανογράφηση <strong>Soft1</strong>, και κατασκευή ιστοσελίδων για την επιχείρησή σας.",
+    "Πωλητές, τεχνικοί και στελέχη βλέπουν και ενημερώνουν τα δεδομένα του SoftOne από browser, κινητό ή tablet.",
+    "<strong>Με λίγα λόγια:</strong> Web και mobile εφαρμογές (Android, iOS) με πρόσβαση στη μηχανογράφηση <strong>SoftOne</strong>, και κατασκευή ιστοσελίδων για την επιχείρησή σας.",
     '''
 <h2>Web εφαρμογές</h2>
-<p>Εξωτερικοί χρήστες, όπως πελάτες, συνεργάτες ή συνάδελφοι εκτός γραφείου, μπαίνουν στη μηχανογράφηση Soft1 από οποιονδήποτε browser, σε ασφαλές και ελεγχόμενο περιβάλλον.</p>
+<p>Εξωτερικοί χρήστες, όπως πελάτες, συνεργάτες ή συνάδελφοι εκτός γραφείου, μπαίνουν στη μηχανογράφηση SoftOne από οποιονδήποτε browser, σε ασφαλές και ελεγχόμενο περιβάλλον.</p>
 <h2>Mobile εφαρμογές</h2>
 <p>Εφαρμογές για Android και iOS. Τα στελέχη σας βλέπουν τα δεδομένα της μηχανογράφησης από κινητό ή tablet, ακόμη και μακριά από το γραφείο.</p>
 <h2>Ιστοσελίδες</h2>
@@ -702,8 +702,8 @@ sol_page("web-mobile",
     aside_extra='<div class="box"><h3>Δείτε demo</h3><ul class="small" style="margin:0;padding-left:1.1em"><li><a href="https://demo.oncloud.gr/s360/web/Login.html" rel="noopener">S360 Web demo</a></li><li><a href="https://demo.oncloud.gr/s360/touch/" rel="noopener">S360 Touch Report demo</a></li></ul></div>',
     service_type="Web και mobile εφαρμογές")
 pages["luseis/web-mobile/"].update(
-    title="Web & mobile εφαρμογές για Soft1, ιστοσελίδες | Datalink",
-    desc="Πρόσβαση στο Soft1 ERP από browser, Android και iOS για πωλητές, τεχνικούς και στελέχη, και κατασκευή ιστοσελίδων. Από τη Datalink.")
+    title="Web & mobile εφαρμογές για SoftOne, ιστοσελίδες | Datalink",
+    desc="Πρόσβαση στο SoftOne ERP από browser, Android και iOS για πωλητές, τεχνικούς και στελέχη, και κατασκευή ιστοσελίδων. Από τη Datalink.")
 
 # MARS (top level for visibility) ------------------------------------------
 MARS_FAQ = [
@@ -711,7 +711,7 @@ MARS_FAQ = [
     ("Με ποιο ERP λειτουργεί;", "Με το SoftOne."),
     ("Χρειάζεται εγκατάσταση στον υπολογιστή μου;", "Όχι. Το MARS ανοίγει από τον browser, σε υπολογιστή και κινητό."),
     ("Πρέπει να ξεκινήσω από το μηδέν;", "Όχι. Υπάρχουν έτοιμες Αναφορές Συστήματος, που τις τρέχετε όπως είναι ή τις αλλάζετε."),
-    ("Μπορώ να έχω υπολογισμούς με τους κανόνες της εταιρείας μου;", "Ναι, με εταιρικούς αθροιστές και διαστάσεις που ορίζει η Datalink για εσάς."),
+    ("Μπορώ να έχω υπολογισμούς με τους κανόνες της εταιρείας μου;", "Ναι. Η Datalink ορίζει για εσάς δείκτες και αναλύσεις με τους κανόνες της εταιρείας σας."),
 ]
 pages["mars/"] = dict(
     title="MARS: σύστημα αναφορών για SoftOne από τη Datalink",
@@ -743,8 +743,8 @@ pages["mars/"] = dict(
 </ul>
 </div>
 <div class="stats">
-<div class="stat"><b>650+</b><span>αθροιστές</span></div>
-<div class="stat"><b>~1.000</b><span>έτοιμες λειτουργίες</span></div>
+<div class="stat"><b>650+</b><span>έτοιμοι δείκτες και αναλύσεις</span></div>
+<div class="stat"><b>~1.000</b><span>έτοιμοι υπολογισμοί για πωλήσεις, αγορές, αποθήκη και οικονομικά</span></div>
 <div class="stat"><b>10 λεπτά</b><span>για να είναι live</span></div>
 <div class="stat"><b>5 χρόνια</b><span>ανάπτυξης σε πραγματικές επιχειρήσεις</span></div>
 </div>
@@ -756,7 +756,7 @@ pages["mars/"] = dict(
 <div class="card"><div class="card-ico">{ico("chart-column")}</div><h3>Φέτος δίπλα στο πέρυσι</h3><p>Περίοδοι που υπολογίζονται μόνες τους, με διαφορά και ποσοστό μεταβολής στην ίδια αναφορά.</p></div>
 <div class="card"><div class="card-ico">{ico("layers")}</div><h3>Drill-down</h3><p>Σύνοψη ανά διάσταση. Με ένα πάτημα ανοίγει η επόμενη, στην ίδια οθόνη.</p></div>
 <div class="card"><div class="card-ico">{ico("gauge")}</div><h3>Θέση, ποσοστό, Pareto</h3><p>Ποιοι ανεβαίνουν, ποιοι πέφτουν, ποιοι πελάτες ή είδη φέρνουν τον τζίρο.</p></div>
-<div class="card"><div class="card-ico">{ico("shield-check")}</div><h3>Ο καθένας βλέπει όσα πρέπει</h3><p>Ο διαχειριστής ορίζει εταιρείες, αθροιστές και αυτόματα φίλτρα ανά χρήστη.</p></div>
+<div class="card"><div class="card-ico">{ico("shield-check")}</div><h3>Ο καθένας βλέπει όσα πρέπει</h3><p>Ο διαχειριστής ορίζει ποιες εταιρείες, ποιους δείκτες και ποια δεδομένα βλέπει κάθε χρήστης.</p></div>
 <div class="card"><div class="card-ico o">{ico("sparkles")}</div><h3>AI Assistant</h3><p>Ρωτάτε την ανοιχτή αναφορά σε απλά ελληνικά και παίρνετε κείμενο, πίνακα ή γράφημα.</p></div>
 </div>
 </div></section>
@@ -821,11 +821,11 @@ pages["kladoi/"] = dict(
 <div class="page-hero"><div class="wrap">{{{{CRUMBS}}}}
 <span class="eyebrow">Κλάδοι</span>
 <h1>Λύσεις για τον τρόπο που δουλεύει ο κλάδος σας</h1>
-<p class="lead">Το Soft1 ERP έχει εξειδικευμένες λειτουργίες για κάθε κλάδο. Εμείς διαλέγουμε όσες χρειάζεστε και τις στήνουμε σωστά.</p>
+<p class="lead">Το SoftOne ERP έχει εξειδικευμένες λειτουργίες για κάθε κλάδο. Εμείς διαλέγουμε όσες χρειάζεστε και τις στήνουμε σωστά.</p>
 <div class="chips" style="margin-top:22px">{"".join(f'<a class="chip" href="#{k}">{ico(i)} {esc(t)}</a>' for k, i, t in INDUSTRIES)}</div>
 </div></div>
 <section><div class="wrap">{ind_html}</div></section>
-''' + cta_band("Ο κλάδος σας δεν είναι εδώ;", "Πείτε μας πώς δουλεύετε. Το Soft1 καλύπτει πολύ περισσότερους κλάδους."),
+''' + cta_band("Ο κλάδος σας δεν είναι εδώ;", "Πείτε μας πώς δουλεύετε. Το SoftOne καλύπτει πολύ περισσότερους κλάδους."),
 )
 
 # SUPPORT -------------------------------------------------------------------
@@ -1068,7 +1068,7 @@ def main():
     faq_lines = "\n".join(f"### {q}\n{a}\n" for q, a in FAQ_HOME)
     write("llms.txt", f"""# Datalink
 
-> Η Datalink είναι ελληνική εταιρεία μηχανογράφησης επιχειρήσεων στο Γαλάτσι Αθήνας, ενεργή από τον Μάιο του 2002. Είναι συνεργάτης της SoftOne από το 2005 και εγκαθιστά, παραμετροποιεί και υποστηρίζει το Soft1 ERP και τις εφαρμογές του. Έχει ISO 9001:2015 (TÜV Hellas) και το βραβείο Excellence in Customer Service της SoftOne (2017, 95% ικανοποίηση). Ανέπτυξε το MARS, σύστημα αναφορών για το SoftOne.
+> Η Datalink είναι ελληνική εταιρεία μηχανογράφησης επιχειρήσεων στο Γαλάτσι Αθήνας, ενεργή από τον Μάιο του 2002. Είναι συνεργάτης της SoftOne από το 2005 και εγκαθιστά, παραμετροποιεί και υποστηρίζει το SoftOne ERP και τις εφαρμογές του. Έχει ISO 9001:2015 (TÜV Hellas) και το βραβείο Excellence in Customer Service της SoftOne (2017, 95% ικανοποίηση). Ανέπτυξε το MARS, σύστημα αναφορών για το SoftOne.
 
 ## Βασικά στοιχεία
 - Επωνυμία: Datalink (DataLink)
