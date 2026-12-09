@@ -20,7 +20,7 @@ SITE_URL = PREVIEW_URL if PREVIEW else FINAL_URL
 MARS_WIKI = "https://mars-wiki.datalink.com.gr/"
 # Επισκεψιμότητα: Cloudflare Web Analytics (δωρεάν, χωρίς cookies, άρα χωρίς μήνυμα συγκατάθεσης).
 # Βάλτε εδώ το token από dash.cloudflare.com > Web Analytics > Add a site. Ενεργό μόνο όταν PREVIEW = False.
-CF_ANALYTICS_TOKEN = ""
+CF_ANALYTICS_TOKEN = "237dd013d2bc477b84de5473a18c1f9d"
 ANALYTICS_ON = bool(CF_ANALYTICS_TOKEN) and not PREVIEW
 # Google Analytics 4: Measurement ID (G-XXXXXXXXXX). Φορτώνει ΜΟΝΟ αν ο επισκέπτης πατήσει «Αποδοχή»
 # στη μπάρα cookies. Με κενό ID ή PREVIEW = True δεν υπάρχει ούτε μπάρα ούτε cookies.
