@@ -100,7 +100,7 @@ FAQ_HOME = [
     ("Τι είναι το MARS;",
      "Το MARS (My Advanced Reporting System) είναι σύστημα αναφορών για το SoftOne που ανέπτυξε η Datalink. Φτιάχνετε και αλλάζετε μόνοι σας αναφορές, βλέπετε φέτος δίπλα στο πέρυσι, κάνετε drill-down και βγάζετε Excel ή PDF, από τον browser."),
     ("Πώς γίνεται η υποστήριξη;",
-     "Με τηλέφωνο και με απομακρυσμένη σύνδεση (AnyDesk ή TeamViewer). Ο τεχνικός λύνει το πρόβλημα χωρίς να χρειάζεται επίσκεψη στο γραφείο σας."),
+     "Με τηλέφωνο και με απομακρυσμένη σύνδεση (AnyDesk). Ο τεχνικός λύνει το πρόβλημα χωρίς να χρειάζεται επίσκεψη στο γραφείο σας."),
     ("Είστε πιστοποιημένοι;",
      "Ναι. Η Datalink έχει σύστημα διαχείρισης ποιότητας ISO 9001:2015, πιστοποιημένο από την TÜV Hellas, για εγκατάσταση, παραμετροποίηση και υποστήριξη συστημάτων μηχανογράφησης."),
 ]
@@ -1162,7 +1162,7 @@ pages["kladoi/"] = dict(
 # SUPPORT -------------------------------------------------------------------
 pages["ypostiriksi/"] = dict(
     title="Υποστήριξη πελατών SoftOne: τηλέφωνο & απομακρυσμένη βοήθεια | Datalink",
-    desc="Υποστήριξη για πελάτες της Datalink: τηλέφωνο 210 213 6377, απομακρυσμένη σύνδεση με AnyDesk ή TeamViewer, B2B, demos και επίπεδα υποστήριξης.",
+    desc="Υποστήριξη για πελάτες της Datalink: τηλέφωνο 210 213 6377, απομακρυσμένη σύνδεση με AnyDesk, B2B, demos και επίπεδα υποστήριξης.",
     crumbs=[("ypostiriksi/", "Υποστήριξη")],
     body=f'''
 <div class="page-hero"><div class="wrap">{{{{CRUMBS}}}}
@@ -1175,12 +1175,11 @@ pages["ypostiriksi/"] = dict(
 <div class="section-head"><h2>Απομακρυσμένη σύνδεση σε 3 βήματα</h2></div>
 <ol class="steps" style="grid-template-columns:repeat(3,1fr)">
 <li><h3>Καλέστε μας</h3><p>Στο {PHONE_DISPLAY}. Ο τεχνικός σας λέει ποιο πρόγραμμα να ανοίξετε.</p></li>
-<li><h3>Κατεβάστε το πρόγραμμα</h3><p>AnyDesk ή TeamViewer, από τα κουμπιά παρακάτω. Ανοίγει χωρίς εγκατάσταση.</p></li>
+<li><h3>Κατεβάστε το πρόγραμμα</h3><p>Το AnyDesk της Datalink, από το κουμπί παρακάτω. Ανοίγει χωρίς εγκατάσταση.</p></li>
 <li><h3>Δώστε τον κωδικό</h3><p>Λέτε στον τεχνικό τον αριθμό που βλέπετε στην οθόνη και εγκρίνετε τη σύνδεση.</p></li>
 </ol>
 <div class="grid g2" style="margin-top:22px">
 <div class="card"><div class="card-ico">{ico("monitor-down")}</div><h3>Datalink AnyDesk</h3><p>Το πρόγραμμα απομακρυσμένης σύνδεσης της Datalink για Windows.</p><a class="btn btn-dark btn-sm" style="margin-top:12px;align-self:flex-start" href="https://my.anydesk.com/v2/api/v2/custom-clients/downloads/public/PZMPAWZ6ICTC/AnyDeskClient.exe" rel="noopener">Λήψη AnyDesk</a></div>
-<div class="card"><div class="card-ico">{ico("monitor-down")}</div><h3>Datalink TeamViewer</h3><p>Εναλλακτικά, το TeamViewer QuickSupport της Datalink.</p><a class="btn btn-dark btn-sm" style="margin-top:12px;align-self:flex-start" href="https://get.teamviewer.com/6j7eqz7" rel="noopener">Λήψη TeamViewer</a></div>
 </div>
 <p class="note" style="margin-top:16px">Για την ασφάλειά σας: δίνετε πρόσβαση μόνο όταν μιλάτε με τεχνικό της Datalink στο {PHONE_DISPLAY}. Η σύνδεση κλείνει όταν κλείσετε το πρόγραμμα.</p>
 </div></section>
@@ -1633,9 +1632,9 @@ pages["aporrito/"] = dict(
 <h2>Βιογραφικά</h2>
 <p>Όταν μας στέλνετε βιογραφικό, το χρησιμοποιούμε μόνο για να αξιολογήσουμε αν ταιριάζετε σε θέση στη Datalink. Δεν το δίνουμε σε τρίτους και το διαγράφουμε όταν μας το ζητήσετε.</p>
 <h2>Σύνδεσμοι σε άλλα sites</h2>
-<p>Το site έχει συνδέσμους σε άλλες υπηρεσίες: Google Maps, LinkedIn, Facebook, YouTube, το MARS Wiki, τα demos της SoftOne και τα προγράμματα απομακρυσμένης υποστήριξης AnyDesk και TeamViewer. Όταν ανοίγετε κάποιον από αυτούς, ισχύει η πολιτική απορρήτου εκείνης της υπηρεσίας.</p>
+<p>Το site έχει συνδέσμους σε άλλες υπηρεσίες: Google Maps, LinkedIn, Facebook, YouTube, το MARS Wiki, τα demos της SoftOne και το πρόγραμμα απομακρυσμένης υποστήριξης AnyDesk. Όταν ανοίγετε κάποιον από αυτούς, ισχύει η πολιτική απορρήτου εκείνης της υπηρεσίας.</p>
 <h2>Απομακρυσμένη υποστήριξη</h2>
-<p>Με AnyDesk ή TeamViewer ο τεχνικός μας βλέπει την οθόνη σας μόνο όταν εσείς του δώσετε τον κωδικό και αποδεχτείτε τη σύνδεση. Μπορείτε να τη διακόψετε όποτε θέλετε.</p>
+<p>Με το AnyDesk ο τεχνικός μας βλέπει την οθόνη σας μόνο όταν εσείς του δώσετε τον κωδικό και αποδεχτείτε τη σύνδεση. Μπορείτε να τη διακόψετε όποτε θέλετε.</p>
 <h2>Φιλοξενία</h2>
 <p>Το site φιλοξενείται στο GitHub Pages. Όπως κάθε web server, μπορεί να καταγράφει τεχνικά στοιχεία της επίσκεψης, όπως τη διεύθυνση IP, για λόγους ασφάλειας. Η Datalink δεν έχει πρόσβαση σε αυτά.</p>
 <h2>Τα δικαιώματά σας</h2>
@@ -1735,7 +1734,7 @@ def main():
 ## Λύσεις
 {sol_lines}
 - [Λύσεις ανά κλάδο]({SITE_URL}/kladoi/): βιομηχανία, τρόφιμα, λιανική, service.
-- [Υποστήριξη]({SITE_URL}/ypostiriksi/): τηλέφωνο και απομακρυσμένη σύνδεση (AnyDesk, TeamViewer).
+- [Υποστήριξη]({SITE_URL}/ypostiriksi/): τηλέφωνο και απομακρυσμένη σύνδεση (AnyDesk).
 - [Η εταιρεία]({SITE_URL}/etaireia/): ιστορία από το 2002, ISO, βραβεία.
 - [Επικοινωνία]({SITE_URL}/epikoinonia/)
 
