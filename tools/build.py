@@ -156,7 +156,6 @@ def org_schema():
         "description": "Μηχανογράφηση επιχειρήσεων από το 2002. Εγκατάσταση, παραμετροποίηση και υποστήριξη SoftOne ERP, CRM, Cloud, myDATA, e-shop/B2B, και το σύστημα αναφορών MARS.",
         "foundingDate": "2002-05",
         "telephone": PHONE_TEL,
-        "email": EMAIL,
         "openingHours": "Mo-Fr " + HOURS_OPEN + "-" + HOURS_CLOSE,
         "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": HOURS_DAYS, "opens": HOURS_OPEN, "closes": HOURS_CLOSE}],
         "address": {"@type": "PostalAddress", "streetAddress": "Κουρτίου 11-15", "postalCode": "111 46", "addressLocality": "Γαλάτσι", "addressRegion": "Αττική", "addressCountry": "GR"},
@@ -1292,7 +1291,7 @@ var q=new URLSearchParams(location.search).get('thema');if(q){{for(var i=0;i<t.o
 f.addEventListener('submit',function(e){{e.preventDefault();if(!f.checkValidity()){{f.reportValidity();return;}}
 var d=new FormData(f),th=t.options[t.selectedIndex].text;
 var b='Όνομα: '+d.get('name')+'\\nΕταιρεία: '+(d.get('company')||'-')+'\\nEmail: '+d.get('email')+'\\nΤηλέφωνο: '+(d.get('phone')||'-')+'\\nΘέμα: '+th+'\\n\\n'+d.get('message');
-location.href='mailto:{EMAIL}?subject='+encodeURIComponent('Site Datalink: '+th+' ('+d.get('name')+')')+'&body='+encodeURIComponent(b);
+location.href='mailto:'+'info'+String.fromCharCode(64)+'datalink.com.gr'+'?subject='+encodeURIComponent('Site Datalink: '+th+' ('+d.get('name')+')')+'&body='+encodeURIComponent(b);
 st.className='form-status ok';st.textContent='Άνοιξε το πρόγραμμα email σας με το μήνυμα έτοιμο. Πατήστε «Αποστολή» εκεί.';}});}})();
 </script>
 ''',
@@ -1488,7 +1487,7 @@ var v;if(el.type==='checkbox'){{seen[l]=1;v=[].map.call(f.querySelectorAll('[dat
 else if(el.tagName==='SELECT'){{v=el.options[el.selectedIndex].text;}}else v=el.value.trim();
 lines.push(l+': '+(v||'-'));}});
 var n=(f.querySelector('[name=name]')||{{}}).value||'';
-location.href='mailto:{EMAIL}?subject='+encodeURIComponent('{subject_prefix} ('+n+')')+'&body='+encodeURIComponent(lines.join('\\n'));
+location.href='mailto:'+'info'+String.fromCharCode(64)+'datalink.com.gr'+'?subject='+encodeURIComponent('{subject_prefix} ('+n+')')+'&body='+encodeURIComponent(lines.join('\\n'));
 st.className='form-status ok';st.textContent='{ok_msg}';}});}})();
 </script>'''
 
@@ -1685,7 +1684,26 @@ def redirect_html(target):
 
 
 # ------------------------------------------------------------------ write
+# Προστασία από spam: τα email δεν γράφονται «καθαρά» μέσα στο HTML, για να μην τα μαζεύουν bots.
+# Τα links γίνονται href="#" data-em="<ανάποδα>" και τα συμπληρώνει το EMAIL_JS· το κείμενο μπαίνει με HTML entities.
+_EMAIL_RE = re.compile(r'([a-z0-9._-]+)@datalink\.com\.gr')
+EMAIL_JS = ("<script>document.querySelectorAll('a[data-em]').forEach(function(a){"
+            "a.href='mailto:'+a.getAttribute('data-em').split('').reverse().join('');});</script>")
+
+
+def protect_emails(html):
+    html = re.sub(r'href="mailto:([a-z0-9._-]+@datalink\.com\.gr)"',
+                  lambda m: 'href="#" data-em="' + m.group(1)[::-1] + '"', html)
+    html = re.sub(r'action="mailto:[^"]*"', 'action="#"', html)
+    html = _EMAIL_RE.sub(lambda m: m.group(1) + "&#64;datalink&#46;com&#46;gr", html)
+    if "data-em=" in html:
+        html = html.replace("</body>", EMAIL_JS + "</body>", 1)
+    return html
+
+
 def write(rel, content):
+    if rel.endswith(".html"):
+        content = protect_emails(content)
     p = ROOT / rel
     p.parent.mkdir(parents=True, exist_ok=True)
     p.write_text(content, encoding="utf-8")
@@ -1725,7 +1743,7 @@ def main():
 - Επωνυμία: Datalink (DataLink)
 - Διεύθυνση: Κουρτίου 11-15, Γαλάτσι, Αττική
 - Τηλέφωνο: {PHONE_DISPLAY} ({PHONE_TEL})
-- Email: {EMAIL}
+- Email: info [at] datalink.com.gr
 - Ωράριο: {HOURS}
 - Αρ. ΓΕΜΗ: {GEMI}
 - Site: {FINAL_URL}
