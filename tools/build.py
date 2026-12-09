@@ -48,6 +48,7 @@ SOCIAL = {
     "LinkedIn": "https://www.linkedin.com/company/datalink-oe",
     "Facebook": "https://www.facebook.com/DataLink-1638858983042199",
     "YouTube": "https://www.youtube.com/channel/UC_vsM9tHXE74BGXLa-86OfQ",
+    "Instagram": "https://www.instagram.com/datalink.com.gr/",
 }
 
 
@@ -1631,7 +1632,7 @@ pages["aporrito/"] = dict(
 <h2>Βιογραφικά</h2>
 <p>Όταν μας στέλνετε βιογραφικό, το χρησιμοποιούμε μόνο για να αξιολογήσουμε αν ταιριάζετε σε θέση στη Datalink. Δεν το δίνουμε σε τρίτους και το διαγράφουμε όταν μας το ζητήσετε.</p>
 <h2>Σύνδεσμοι σε άλλα sites</h2>
-<p>Το site έχει συνδέσμους σε άλλες υπηρεσίες: Google Maps, LinkedIn, Facebook, YouTube, το MARS Wiki, τα demos της SoftOne και το πρόγραμμα απομακρυσμένης υποστήριξης AnyDesk. Όταν ανοίγετε κάποιον από αυτούς, ισχύει η πολιτική απορρήτου εκείνης της υπηρεσίας.</p>
+<p>Το site έχει συνδέσμους σε άλλες υπηρεσίες: Google Maps, LinkedIn, Facebook, YouTube, Instagram, το MARS Wiki, τα demos της SoftOne και το πρόγραμμα απομακρυσμένης υποστήριξης AnyDesk. Όταν ανοίγετε κάποιον από αυτούς, ισχύει η πολιτική απορρήτου εκείνης της υπηρεσίας.</p>
 <h2>Απομακρυσμένη υποστήριξη</h2>
 <p>Με το AnyDesk ο τεχνικός μας βλέπει την οθόνη σας μόνο όταν εσείς του δώσετε τον κωδικό και αποδεχτείτε τη σύνδεση. Μπορείτε να τη διακόψετε όποτε θέλετε.</p>
 <h2>Φιλοξενία</h2>
