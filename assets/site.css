@@ -43,6 +43,9 @@ ul{padding-left:1.2em}
 .nav{margin-left:auto;display:flex;align-items:center;gap:4px}
 .nav a{color:var(--ink-2);text-decoration:none;font-weight:600;font-size:.95rem;padding:8px 12px;border-radius:8px}
 .nav a:hover{background:var(--sand);color:var(--ink)}
+.nav .nav-mars{display:flex;align-items:center}
+.mars-logo{height:22px;width:auto;max-width:none;flex:none}
+.mars-logo-dark{display:none}
 .nav a[aria-current="page"]{color:var(--teal-d);background:var(--teal-50)}
 .header-cta{display:flex;gap:10px;align-items:center}
 .burger{display:none;margin-left:auto;background:none;border:1px solid var(--line);border-radius:10px;width:44px;height:44px;align-items:center;justify-content:center;color:var(--ink);cursor:pointer}
@@ -425,6 +428,8 @@ form.f{display:grid;gap:14px;background:var(--surface);border:1px solid var(--li
 [data-density="comfy"] .look summary{height:36px;min-width:40px;font-size:.95rem}
 [data-density="compact"] .hero-art{width:100%}
 .nav a,.header-cta .btn{white-space:nowrap}
+/* Μικρές οθόνες υπολογιστή: χωρά όλο το μενού χωρίς οριζόντια κύλιση */
+@media (min-width:1021px) and (max-width:1240px){.site-header .wrap{gap:12px}.site-header .nav a{padding-left:7px;padding-right:7px}[data-density="comfy"] .site-header .nav a{font-size:.92rem;padding-left:5px;padding-right:5px}.header-cta .btn-call-text{display:none}}
 @media (max-width:1600px){[data-density="comfy"] .header-cta .btn-call-text{display:none}[data-density="comfy"] .nav a{padding:10px 10px}}
 .look label[hidden],.season-bar[hidden]{display:none}
 .look-select{width:100%;font:inherit;font-size:.92rem;padding:7px 9px;border:1px solid var(--field);border-radius:6px;background:var(--surface);color:var(--text)}
