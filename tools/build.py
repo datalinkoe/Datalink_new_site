@@ -18,6 +18,9 @@ PREVIEW_URL = "https://datalinkoe.github.io/Datalink_new_site"
 FINAL_URL = "https://datalink.com.gr"
 SITE_URL = PREVIEW_URL if PREVIEW else FINAL_URL
 MARS_WIKI = "https://mars-wiki.datalink.com.gr/"
+# Το MARS έχει δικό του site. Εδώ δεν υπάρχει σελίδα MARS: κάθε σύνδεσμος πάει εκεί, στη γλώσσα της σελίδας.
+# Στα κείμενα γράφεται {{MARS}} και το συμπληρώνει η page().
+MARS_URL = {"el": MARS_WIKI, "en": MARS_WIKI + "en/"}
 # Επισκεψιμότητα: Cloudflare Web Analytics (δωρεάν, χωρίς cookies, άρα χωρίς μήνυμα συγκατάθεσης).
 # Βάλτε εδώ το token από dash.cloudflare.com > Web Analytics > Add a site. Ενεργό μόνο όταν PREVIEW = False.
 CF_ANALYTICS_TOKEN = ""
@@ -112,7 +115,7 @@ NAV = [
     ("", "Αρχική"),
     ("luseis/", "Λύσεις"),
     ("kladoi/", "Κλάδοι"),
-    ("mars/", "MARS"),
+    (MARS_URL["el"], "MARS"),
     ("ypostiriksi/", "Υποστήριξη"),
     ("etaireia/", "Η εταιρεία"),
     ("blog/", "Blog"),
@@ -121,9 +124,9 @@ NAV = [
 
 
 # Αγγλική έκδοση: αντιστοιχία ελληνικών και αγγλικών σελίδων (για hreflang και τον διακόπτη γλώσσας)
-EN_MAP = {"": "en/", "luseis/": "en/solutions/", "mars/": "en/mars/", "etaireia/": "en/about/", "epikoinonia/": "en/contact/"}
+EN_MAP = {"": "en/", "luseis/": "en/solutions/", "etaireia/": "en/about/", "epikoinonia/": "en/contact/"}
 EL_MAP = {v: k for k, v in EN_MAP.items()}
-NAV_EN = [("en/", "Home"), ("en/solutions/", "Solutions"), ("en/mars/", "MARS"), ("en/about/", "About"), ("en/contact/", "Contact")]
+NAV_EN = [("en/", "Home"), ("en/solutions/", "Solutions"), (MARS_URL["en"], "MARS"), ("en/about/", "About"), ("en/contact/", "Contact")]
 HOURS_EN = "Monday to Friday, 09:00–17:00"
 UI = {
     "el": dict(html="el", locale="el_GR", skip="Μετάβαση στο περιεχόμενο", home="Αρχική", crumbs="Διαδρομή", brand="Datalink, αρχική σελίδα",
@@ -277,10 +280,17 @@ def page(path, title, desc, body, *, h1_hero=None, crumbs=None, schema=None, og_
     canon = SITE_URL + "/" + path
 
     def u(p):
-        return (pre + p) or "./"
+        return p if p.startswith("https://") else (pre + p) or "./"
+
+    def nav_label(p, t):
+        """Στο μενού το MARS φαίνεται με το λογότυπό του (σκούρα γράμματα, και λευκά για το σκοτεινό θέμα)."""
+        if p != MARS_URL[lang]:
+            return esc(t)
+        return (f'<img class="mars-logo" src="{u("assets/mars-logo.svg")}" alt="MARS" width="595" height="124">'
+                f'<img class="mars-logo mars-logo-dark" src="{u("assets/mars-logo-dark-bg.svg")}" alt="MARS" width="595" height="124" loading="lazy">')
 
     nav_html = "".join(
-        f'<a href="{u(p)}"{" aria-current=\"page\"" if (p == path or (p and path.startswith(p))) else ""}>{esc(t)}</a>'
+        f'<a href="{u(p)}"{" aria-current=\"page\"" if (p == path or (p and path.startswith(p))) else ""}{' class="nav-mars" rel="noopener"' if p == MARS_URL[lang] else ""}>{nav_label(p, t)}</a>'
         for p, t in (NAV_EN[1:] if lang == "en" else NAV[1:])
     )
     # διακόπτης γλώσσας και hreflang
@@ -315,7 +325,7 @@ def page(path, title, desc, body, *, h1_hero=None, crumbs=None, schema=None, og_
             for i, (p, t) in enumerate(crumbs))
         crumbs_html = f'<nav class="crumbs" aria-label="{T["crumbs"]}"><ol>{lis}</ol></nav>'
 
-    body = body.replace("{{ROOT}}", pre).replace("{{CRUMBS}}", crumbs_html)
+    body = body.replace("{{MARS}}", MARS_URL[lang]).replace("{{ROOT}}", pre).replace("{{CRUMBS}}", crumbs_html)
     robots = "noindex, follow" if PREVIEW else "index, follow, max-image-preview:large"
     verify = (f'<meta name="google-site-verification" content="{esc(GOOGLE_SITE_VERIFICATION)}">\n' if GOOGLE_SITE_VERIFICATION else "") + \
              (f'<meta name="msvalidate.01" content="{esc(BING_SITE_VERIFICATION)}">\n' if BING_SITE_VERIFICATION else "")
@@ -431,7 +441,7 @@ document.querySelectorAll('[data-cc-open]').forEach(function(b){{b.addEventListe
       </div>
       <div>
         <h2>{T["solutions"]}</h2>
-        <ul>{sol_links}<li><a href="{u("en/mars/" if lang == "en" else "mars/")}">MARS</a></li></ul>
+        <ul>{sol_links}<li><a href="{MARS_URL[lang]}" rel="noopener">MARS</a></li></ul>
       </div>
       <div>
         <h2>Datalink</h2>
@@ -492,7 +502,7 @@ def sol_cards(exclude=None, root="{{ROOT}}"):
     for slug, icon, title, short, text in SOLUTIONS:
         if slug == exclude:
             continue
-        href = f"{root}mars/" if slug == "mars" else f"{root}luseis/{slug}/"
+        href = "{{MARS}}" if slug == "mars" else f"{root}luseis/{slug}/"
         feat = " feature" if slug == "mars" else ""
         tag = '<span class="tag">Δικό μας προϊόν</span>' if slug == "mars" else ""
         out.append(f'<a class="card{feat}" href="{href}"><div class="card-ico{" o" if slug == "mars" else ""}">{ico(icon)}</div>{tag}<h3>{esc(title)}</h3><p>{esc(text)}</p><span class="more">Περισσότερα {ico("arrow-right")}</span></a>')
@@ -574,7 +584,7 @@ def hero_art():
     """Αν υπάρχει assets/img/mars-hero.webp, δείχνει το screenshot του MARS. Αλλιώς την εικόνα SVG."""
     img = ROOT / "assets" / "img" / "mars-hero.webp"
     if img.exists():
-        return ('<a class="hero-shot" href="mars/"><img src="assets/img/mars-hero.webp" width="1200" height="800" '
+        return ('<a class="hero-shot" href="{{MARS}}"><img src="assets/img/mars-hero.webp" width="1200" height="800" '
                 'alt="Οθόνη αναφοράς στο MARS: πωλήσεις φέτος δίπλα στο πέρυσι" fetchpriority="high"></a>')
     return HERO_ART
 
@@ -593,7 +603,7 @@ home_body = f'''
    <div class="btn-row">
     <a class="btn btn-primary" href="demo/">Ζητήστε επίδειξη {ico("arrow-right")}</a>
     <a class="btn btn-ghost" href="tel:{PHONE_TEL}">{ico("phone")} {PHONE_DISPLAY}</a>
-    <a class="btn btn-ghost" href="mars/">{ico("chart-column")} Δείτε το MARS</a>
+    <a class="btn btn-ghost" href="{MARS_WIKI}" rel="noopener">{ico("chart-column")} Δείτε το MARS</a>
    </div>
    <ul class="hero-points">
     <li>{ico("shield-check")} ISO 9001:2015</li>
@@ -637,8 +647,7 @@ home_body = f'''
     <li>Ποιος πωλητής έπεσε, και σε ποιους πελάτες;</li>
    </ul>
    <div class="btn-row">
-    <a class="btn btn-primary" href="mars/">Γνωρίστε το MARS {ico("arrow-right")}</a>
-    <a class="btn btn-light" href="{MARS_WIKI}" rel="noopener">MARS Wiki {ico("external-link")}</a>
+    <a class="btn btn-primary" href="{MARS_WIKI}" rel="noopener">Γνωρίστε το MARS {ico("external-link")}</a>
    </div>
   </div>
   <div class="stats">
@@ -701,7 +710,7 @@ home_body = f'''
      <dt>ERP</dt><dd>SoftOne, συνεργάτης από το 2005</dd>
      <dt>Ποιότητα</dt><dd>ISO 9001:2015, TÜV Hellas</dd>
      <dt>Διάκριση</dt><dd>Excellence in Customer Service, SoftOne 2017</dd>
-     <dt>Προϊόν</dt><dd><a href="mars/">MARS</a>, αναφορές για SoftOne</dd>
+     <dt>Προϊόν</dt><dd><a href="{MARS_WIKI}" rel="noopener">MARS</a>, αναφορές για SoftOne</dd>
     </dl>
    </div>
   </aside>
@@ -771,7 +780,7 @@ def sol_page(slug, h1, lead, summary, content, faq=None, aside_extra="", service
     if faq:
         schema.append(faq_schema(faq))
     others = "".join(
-        f'<li><a href="{{{{ROOT}}}}{"mars/" if o[0] == "mars" else "luseis/" + o[0] + "/"}">{esc(o[2])}</a></li>'
+        f'<li><a href="{"{{MARS}}" if o[0] == "mars" else "{{ROOT}}luseis/" + o[0] + "/"}">{esc(o[2])}</a></li>'
         for o in SOLUTIONS if o[0] != slug)
     for_whom_html = ("<h2>Για ποιους είναι</h2>\n<ul class=\"checks\">" + "".join(f"<li>{x}</li>" for x in for_whom) + "</ul>") if for_whom else ""
     art = next((a for a in blog.ARTICLES if a["slug"] == article), None) if article else None
@@ -834,7 +843,7 @@ sol_page("erp",
 <li><strong>Οργάνωση:</strong> ενιαίες διαδικασίες για όλα τα τμήματα.</li>
 <li><strong>Συνεργασία:</strong> καλύτερη επικοινωνία με πελάτες και συνεργάτες.</li>
 </ul>
-<p>Θέλετε αναφορές που αλλάζετε μόνοι σας; Δείτε το <a href="{{ROOT}}mars/">MARS</a>, το σύστημα αναφορών μας για το SoftOne.</p>
+<p>Θέλετε αναφορές που αλλάζετε μόνοι σας; Δείτε το <a href="{{MARS}}">MARS</a>, το σύστημα αναφορών μας για το SoftOne.</p>
 <h2 id="diathesi">Τρόποι απόκτησης</h2>
 <p>Το ERP της SoftOne διατίθεται με τρεις τρόπους. Διαλέγετε αυτόν που ταιριάζει στον προϋπολογισμό και στην υποδομή σας.</p>
 <div class="table-wrap"><table class="t"><thead><tr><th>Τρόπος</th><th>Πώς λειτουργεί</th><th>Πού είναι λογισμικό και δεδομένα</th></tr></thead><tbody>
@@ -1034,82 +1043,6 @@ sol_page("web-mobile",
 pages["luseis/web-mobile/"].update(
     title="Web & mobile εφαρμογές για SoftOne, ιστοσελίδες | Datalink",
     desc="Πρόσβαση στο SoftOne ERP από browser, Android και iOS για πωλητές, τεχνικούς και στελέχη, και κατασκευή ιστοσελίδων. Από τη Datalink.")
-
-# MARS (top level for visibility) ------------------------------------------
-MARS_FAQ = [
-    ("Τι είναι το MARS;", "Το MARS (My Advanced Reporting System) είναι σύστημα αναφορών για το SoftOne, που ανέπτυξε η Datalink. Φτιάχνετε και αλλάζετε μόνοι σας αναφορές από τα δεδομένα του SoftOne."),
-    ("Με ποιο ERP λειτουργεί;", "Με το SoftOne."),
-    ("Χρειάζεται εγκατάσταση στον υπολογιστή μου;", "Όχι. Το MARS ανοίγει από τον browser, σε υπολογιστή και κινητό."),
-    ("Πρέπει να ξεκινήσω από το μηδέν;", "Όχι. Υπάρχουν έτοιμες Αναφορές Συστήματος, που τις τρέχετε όπως είναι ή τις αλλάζετε."),
-    ("Μπορώ να έχω υπολογισμούς με τους κανόνες της εταιρείας μου;", "Ναι. Η Datalink ορίζει για εσάς δείκτες και αναλύσεις με τους κανόνες της εταιρείας σας."),
-]
-pages["mars/"] = dict(
-    title="MARS: σύστημα αναφορών για SoftOne από τη Datalink",
-    desc="Το MARS (My Advanced Reporting System) της Datalink: αναφορές στο SoftOne που αλλάζετε μόνοι σας. Φέτος vs πέρυσι, drill-down, Pareto, Excel, PDF, AI Assistant.",
-    crumbs=[("mars/", "MARS")],
-    schema=[{
-        "@type": "SoftwareApplication", "@id": "https://mars-wiki.datalink.com.gr/#mars", "name": "MARS (My Advanced Reporting System)",
-        "alternateName": "M.A.R.S.", "applicationCategory": "BusinessApplication", "operatingSystem": "Web browser",
-        "description": "Σύστημα αναφορών για το SoftOne ERP. Αναφορές που αλλάζετε μόνοι σας, συγκρίσεις με πέρυσι, drill-down, Excel, PDF και AI Assistant.",
-        "url": MARS_WIKI, "inLanguage": ["el", "en"], "publisher": {"@id": FINAL_URL + "/#org"}, "creator": {"@id": FINAL_URL + "/#org"},
-        "sameAs": [MARS_WIKI],
-    }, faq_schema(MARS_FAQ)],
-    body=f'''
-<div class="page-hero"><div class="wrap">{{{{CRUMBS}}}}
-<span class="eyebrow">Δικό μας προϊόν</span>
-<h1>MARS: οι αναφορές του SoftOne, όπως τις θέλετε εσείς</h1>
-<p class="lead">Το MARS (My Advanced Reporting System) είναι το σύστημα αναφορών που ανέπτυξε η Datalink για το SoftOne. Διαλέγετε τι θα δείτε, για ποια περίοδο και με ποια φίλτρα. Το MARS απαντά από τα δεδομένα σας.</p>
-<div class="btn-row" style="margin-top:22px"><a class="btn btn-primary" href="{MARS_WIKI}#demo" rel="noopener">Ζητήστε επίδειξη {ico("arrow-right")}</a><a class="btn btn-ghost" href="{MARS_WIKI}" rel="noopener">MARS Wiki: οδηγίες & τιμές {ico("external-link")}</a></div>
-</div></div>
-<section class="bg-ink mars"><div class="wrap mars-grid">
-<div>
-<h2>Στο MARS δεν περιμένετε νέα εκτύπωση. Αλλάζετε την αναφορά.</h2>
-<ul class="mars-questions">
-<li>Πώς πάμε σε σχέση με πέρυσι τέτοια μέρα;</li>
-<li>Την ίδια αναφορά ανά πωλητή, ανά μήνα ή μόνο για έναν πελάτη;</li>
-<li>Ποιοι πελάτες φέρνουν το 80% του τζίρου;</li>
-<li>Ποιος πωλητής έπεσε, και σε ποιους πελάτες;</li>
-<li>Πόσο πουλήσαμε χωρίς αυτές τις ομάδες ειδών;</li>
-</ul>
-</div>
-<div class="stats">
-<div class="stat"><b>650+</b><span>έτοιμοι δείκτες και αναλύσεις</span></div>
-<div class="stat"><b>~1.000</b><span>έτοιμοι υπολογισμοί για πωλήσεις, αγορές, αποθήκη και οικονομικά</span></div>
-<div class="stat"><b>10 λεπτά</b><span>για να είναι live</span></div>
-<div class="stat"><b>5 χρόνια</b><span>ανάπτυξης σε πραγματικές επιχειρήσεις</span></div>
-</div>
-</div></section>
-<section><div class="wrap">
-<div class="section-head"><span class="eyebrow">Τι κάνει</span><h2>Όλα όσα χρειάζεστε για να διαβάσετε τα νούμερα</h2></div>
-<div class="grid g3">
-<div class="card"><div class="card-ico">{ico("search-check")}</div><h3>Εκατοντάδες διαστάσεις και φίλτρα</h3><p>Πελάτες, είδη, πωλητές, μήνες, κατηγορίες, σε όποιο συνδυασμό θέλετε.</p></div>
-<div class="card"><div class="card-ico">{ico("chart-column")}</div><h3>Φέτος δίπλα στο πέρυσι</h3><p>Περίοδοι που υπολογίζονται μόνες τους, με διαφορά και ποσοστό μεταβολής στην ίδια αναφορά.</p></div>
-<div class="card"><div class="card-ico">{ico("layers")}</div><h3>Drill-down</h3><p>Σύνοψη ανά διάσταση. Με ένα πάτημα ανοίγει η επόμενη, στην ίδια οθόνη.</p></div>
-<div class="card"><div class="card-ico">{ico("gauge")}</div><h3>Θέση, ποσοστό, Pareto</h3><p>Ποιοι ανεβαίνουν, ποιοι πέφτουν, ποιοι πελάτες ή είδη φέρνουν τον τζίρο.</p></div>
-<div class="card"><div class="card-ico">{ico("shield-check")}</div><h3>Ο καθένας βλέπει όσα πρέπει</h3><p>Ο διαχειριστής ορίζει ποιες εταιρείες, ποιους δείκτες και ποια δεδομένα βλέπει κάθε χρήστης.</p></div>
-<div class="card"><div class="card-ico o">{ico("sparkles")}</div><h3>AI Assistant</h3><p>Ρωτάτε την ανοιχτή αναφορά σε απλά ελληνικά και παίρνετε κείμενο, πίνακα ή γράφημα.</p></div>
-</div>
-</div></section>
-<section class="bg-sand"><div class="wrap two-col">
-<div class="prose">
-<h2>Για ποιον είναι</h2>
-<p>Η ίδια αναφορά για όλους, με άλλα δεδομένα για τον καθένα: διοίκηση, διεύθυνση πωλήσεων, πωλητές, οικονομική διεύθυνση και IT.</p>
-<ul class="checks">
-<li>Ανοίγει από τον browser, σε υπολογιστή και κινητό, χωρίς εγκατάσταση.</li>
-<li>Έτοιμες αναφορές από την πρώτη μέρα, που τις αλλάζετε και τις κρατάτε δικές σας.</li>
-<li>Εξαγωγή σε Excel και PDF, και σύνδεσμοι για τον συνάδελφο.</li>
-</ul>
-<h2>Συχνές ερωτήσεις</h2>
-{faq_html(MARS_FAQ)}
-</div>
-<aside class="aside">
-<div class="box dark"><h3>MARS Wiki</h3><p>Οδηγίες χρήσης, «Οι 10 πληγές του CEO», MARS & AI, τιμοκατάλογος και σύγκριση με εργαλεία BI.</p><a class="btn btn-primary" href="{MARS_WIKI}" rel="noopener">mars-wiki.datalink.com.gr {ico("external-link")}</a></div>
-<div class="box"><h3>Οι 10 πληγές του CEO</h3><p class="small">Δέκα προβλήματα που ζει κάθε διοίκηση με τις αναφορές, και πώς τα λύνει το MARS. Μια σειρά άρθρων στο blog μας.</p><a href="{{{{ROOT}}}}blog/oi-10-plighes-tou-ceo/">Διαβάστε τη σειρά {ico("arrow-right")}</a></div>
-<div class="box"><h3>Επίδειξη με τις δικές σας ερωτήσεις</h3><p class="small">Φέρτε τρεις ερωτήσεις της επιχείρησής σας και δείτε τις απαντήσεις στο MARS.</p><a href="mailto:mars@datalink.com.gr">mars@datalink.com.gr</a></div>
-</aside>
-</div></section>
-''' + cta_band("Δείτε το MARS με τα δικά σας δεδομένα", "Μια επίδειξη αρκεί για να δείτε τι αλλάζει στις αναφορές σας."),
-)
 
 # INDUSTRIES ---------------------------------------------------------------
 def feat(items):
@@ -1336,7 +1269,7 @@ pages["en/"] = dict(
 <span class="eyebrow">Datalink · SoftOne partner since 2005</span>
 <h1>Business software <span class="hl">since 2002</span>.</h1>
 <p class="lead">Datalink, based in Athens, installs, configures and supports SoftOne ERP and everything around it: CRM, cloud, myDATA, e-shop and B2B. And with MARS, our own reporting system, you see your numbers the way you want.</p>
-<div class="btn-row"><a class="btn btn-primary" href="{{{{ROOT}}}}en/contact/">Contact us {ico("arrow-right")}</a><a class="btn btn-ghost" href="tel:{PHONE_TEL}">{ico("phone")} +30 {PHONE_DISPLAY}</a><a class="btn btn-ghost" href="{{{{ROOT}}}}en/mars/">{ico("chart-column")} See MARS</a></div>
+<div class="btn-row"><a class="btn btn-primary" href="{{{{ROOT}}}}en/contact/">Contact us {ico("arrow-right")}</a><a class="btn btn-ghost" href="tel:{PHONE_TEL}">{ico("phone")} +30 {PHONE_DISPLAY}</a><a class="btn btn-ghost" href="{{{{MARS}}}}">{ico("chart-column")} See MARS</a></div>
 </div>
 {hero_art()}
 </div></section>
@@ -1350,7 +1283,7 @@ pages["en/"] = dict(
 <section><div class="wrap">
 <div class="section-head"><span class="eyebrow">Solutions</span><h2>What we do</h2></div>
 <div class="grid g4">{"".join(f'<a class="card" href="{{{{ROOT}}}}en/solutions/#{s[0]}"><div class="card-ico">{ico(s[1])}</div><h3>{esc(s[2])}</h3><p>{esc(s[3])}</p></a>' for s in SOL_EN)}
-<a class="card" href="{{{{ROOT}}}}en/mars/"><div class="card-ico o">{ico("chart-column")}</div><h3>MARS reporting</h3><p>Our own reporting system on SoftOne data: this year next to last year, drill-down, Excel and PDF.</p></a></div>
+<a class="card" href="{{{{MARS}}}}"><div class="card-ico o">{ico("chart-column")}</div><h3>MARS reporting</h3><p>Our own reporting system on SoftOne data: this year next to last year, drill-down, Excel and PDF.</p></a></div>
 {EN_NOTE}
 </div></section>
 ''' + en_cta(),
@@ -1371,51 +1304,10 @@ pages["en/solutions/"] = dict(
 <section><div class="wrap prose">
 {"".join(f'<h2 id="{s[0]}">{esc(s[2])}</h2><p>{esc(s[3])}</p><ul class="checks">' + "".join(f"<li>{esc(b)}</li>" for b in s[4]) + "</ul>" + (f"<p>{esc(s[5])}</p>" if s[5] else "") + f'<p class="small"><a href="{{{{ROOT}}}}luseis/{s[0]}/" hreflang="el">Full page (in Greek)</a></p>' for s in SOL_EN)}
 <h2 id="mars">MARS reporting</h2>
-<p>MARS is the reporting system we built for SoftOne. <a href="{{{{ROOT}}}}en/mars/">Read about MARS</a>.</p>
+<p>MARS is the reporting system we built for SoftOne. <a href="{{{{MARS}}}}">Read about MARS</a>.</p>
 {EN_NOTE}
 </div></section>
 ''' + en_cta(),
-)
-
-MARS_FAQ_EN = [
-    ("What is MARS?", "MARS (My Advanced Reporting System) is a reporting system for SoftOne ERP developed by Datalink. You build and change your own reports from SoftOne data."),
-    ("Which ERP does it work with?", "With SoftOne."),
-    ("Do I need to install anything?", "No. MARS runs in the browser, on computers and phones."),
-    ("Do I start from scratch?", "No. Ready-made system reports are included. You run them as they are or change them."),
-]
-pages["en/mars/"] = dict(
-    title="MARS: reporting system for SoftOne ERP by Datalink",
-    desc="MARS (My Advanced Reporting System) by Datalink: SoftOne reports you change yourself. This year vs last year, drill-down, Pareto, Excel, PDF and an AI Assistant.",
-    crumbs=[("en/mars/", "MARS")],
-    schema=[faq_schema(MARS_FAQ_EN)],
-    body=f'''
-<div class="page-hero"><div class="wrap">{{{{CRUMBS}}}}
-<span class="eyebrow">{ico("chart-column")} Our own product</span>
-<h1>MARS: SoftOne reports, the way you want them</h1>
-<p class="lead">MARS (My Advanced Reporting System) is the reporting system Datalink built for SoftOne. You choose what to see, for which period and with which filters. MARS answers from your data.</p>
-<div class="btn-row" style="margin-top:22px"><a class="btn btn-primary" href="{MARS_WIKI}" rel="noopener">MARS Wiki {ico("external-link")}</a><a class="btn btn-ghost" href="mailto:mars@datalink.com.gr">{ico("mail")} mars@datalink.com.gr</a></div>
-</div></div>
-<section class="bg-sand"><div class="wrap"><div class="facts" role="list">
-<div class="fact" role="listitem"><b>650+</b><span>Ready-made indicators and analyses</span></div>
-<div class="fact" role="listitem"><b>~1,000</b><span>Ready-made calculations for sales, purchasing, inventory and finance</span></div>
-<div class="fact" role="listitem"><b>10 min</b><span>To go live</span></div>
-<div class="fact" role="listitem"><b>5 years</b><span>Of development in real businesses</span></div>
-</div></div></section>
-<section><div class="wrap prose">
-<h2>What it does</h2>
-<ul class="checks">
-<li><strong>Hundreds of dimensions and filters:</strong> customers, items, salespeople, months and categories, in any combination.</li>
-<li><strong>This year next to last year:</strong> periods that calculate themselves, with the difference and percentage change in the same report.</li>
-<li><strong>Drill-down:</strong> a summary by one dimension, and one click opens the next on the same screen.</li>
-<li><strong>Rank, share, Pareto:</strong> who is rising, who is falling, which customers or items bring in the revenue.</li>
-<li><strong>Each user sees what they should:</strong> the administrator sets which companies, indicators and data each user sees.</li>
-<li><strong>AI Assistant:</strong> ask the open report a question in plain language and get text, a table or a chart.</li>
-<li><strong>Export</strong> to Excel and PDF, and links to share with a colleague.</li>
-</ul>
-<h2>Frequently asked questions</h2>
-{faq_html(MARS_FAQ_EN)}
-</div></section>
-''' + en_cta("See MARS with your own data", "One demo is enough to see what changes in your reports."),
 )
 
 pages["en/about/"] = dict(
@@ -1565,7 +1457,7 @@ pages["karriera/"] = dict(
 <ul class="checks">
 <li>Εγκαθιστούμε και παραμετροποιούμε το SoftOne ERP σε επιχειρήσεις διαφορετικών κλάδων.</li>
 <li>Υποστηρίζουμε τους πελάτες μας με τηλέφωνο και απομακρυσμένη σύνδεση.</li>
-<li>Αναπτύσσουμε το <a href="{{{{ROOT}}}}mars/">MARS</a>, το δικό μας σύστημα αναφορών για το SoftOne.</li>
+<li>Αναπτύσσουμε το <a href="{{{{MARS}}}}">MARS</a>, το δικό μας σύστημα αναφορών για το SoftOne.</li>
 <li>Δουλεύουμε με σύστημα ποιότητας ISO 9001:2015.</li>
 </ul>
 <h2>Ανοιχτές θέσεις</h2>
@@ -1667,7 +1559,9 @@ REDIRECTS = {
     "μισθοδοσια/": "luseis/erp/#misthodosia", "διαχειριση-λιανικησ/": "luseis/lianiki/", "cloud/": "luseis/cloud/",
     "my-data/": "luseis/mydata-ilektroniki-timologisi/", "κατασκευή-b2b/": "luseis/eshop-b2b/",
     "διασύνδεση-e-shop-softone/": "luseis/eshop-b2b/", "web-mobile-apps/": "luseis/web-mobile/",
-    "web-design-development/": "luseis/web-mobile/", "mars.html": "mars/",
+    "web-design-development/": "luseis/web-mobile/", 
+    # Η παλιά σελίδα MARS του site: τώρα το MARS έχει μόνο το δικό του site
+    "mars/": MARS_URL["el"], "en/mars/": MARS_URL["en"], "mars.html": MARS_URL["el"],
     "βιομηχανιεσ/": "kladoi/#viomihania", "φαρμακοβιομηχανιεσ/": "kladoi/#viomihania", "security/": "kladoi/",
     "security-2/": "kladoi/", "supermarket/": "kladoi/#lianiki", "supermarket-2/": "kladoi/#lianiki", "λιανικη/": "kladoi/#lianiki",
     "βιβλιοπωλεια/": "kladoi/#lianiki", "αρτοποιεια-ζαχαροπλαστεια/": "kladoi/#trofima", "εμπόριο-τροφίμων-κρεάτων/": "kladoi/#trofima",
@@ -1677,9 +1571,16 @@ REDIRECTS = {
 
 
 def redirect_html(target):
-    url = SITE_URL + "/" + target
+    ext = target.startswith("https://")   # άλλο site: χωρίς noindex, για να περάσει η παλιά σελίδα στο Google
+    url = target if ext else SITE_URL + "/" + target
+    robots = "" if ext else '<meta name="robots" content="noindex">'
+    if target == MARS_URL["en"]:
+        return f'''<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>This page has moved | Datalink</title>
+<link rel="canonical" href="{url}"><meta http-equiv="refresh" content="0; url={url}">
+</head><body><p>This page has moved. <a href="{url}">Continue</a>.</p></body></html>
+'''
     return f'''<!DOCTYPE html><html lang="el"><head><meta charset="utf-8"><title>Η σελίδα μεταφέρθηκε | Datalink</title>
-<meta name="robots" content="noindex"><link rel="canonical" href="{url}"><meta http-equiv="refresh" content="0; url={url}">
+{robots}<link rel="canonical" href="{url}"><meta http-equiv="refresh" content="0; url={url}">
 </head><body><p>Η σελίδα μεταφέρθηκε. <a href="{url}">Συνέχεια</a>.</p></body></html>
 '''
 
@@ -1734,7 +1635,7 @@ def main():
     write("robots.txt", robots + f"\nSitemap: {SITE_URL}/sitemap.xml\n")
 
     sol_lines = "\n".join(
-        f"- [{s[2]}]({SITE_URL}/{'mars/' if s[0] == 'mars' else 'luseis/' + s[0] + '/'}): {s[3]}" for s in SOLUTIONS)
+        f"- [{s[2]}]({MARS_WIKI if s[0] == 'mars' else SITE_URL + '/luseis/' + s[0] + '/'}): {s[3]}" for s in SOLUTIONS)
     faq_lines = "\n".join(f"### {q}\n{a}\n" for q, a in FAQ_HOME)
     write("llms.txt", f"""# Datalink
 
@@ -1764,7 +1665,7 @@ def main():
 ## English
 - [Datalink in English]({SITE_URL}/en/): SoftOne ERP partner in Athens since 2005, in business software since 2002.
 - [Solutions]({SITE_URL}/en/solutions/): SoftOne ERP, CRM, Cloud ERP, myDATA, e-shop/B2B, retail, web & mobile.
-- [MARS]({SITE_URL}/en/mars/): reporting system for SoftOne ERP by Datalink.
+- [MARS]({MARS_URL["en"]}): reporting system for SoftOne ERP by Datalink.
 
 ## Συχνές ερωτήσεις
 {faq_lines}""")

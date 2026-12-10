@@ -20,7 +20,7 @@ python3 tools/build.py
 | --- | --- |
 | Αρχική | `/` |
 | Λύσεις | `/luseis/` και `/luseis/erp/`, `crm/`, `cloud/`, `mydata-ilektroniki-timologisi/`, `eshop-b2b/`, `lianiki/`, `web-mobile/` |
-| MARS | `/mars/` (σύνδεσμος στο https://mars-wiki.datalink.com.gr/) |
+| MARS | Δεν έχει σελίδα εδώ: το μενού πάει στο https://mars-wiki.datalink.com.gr/ (το `/mars/` και το `/en/mars/` ανακατευθύνουν) |
 | Κλάδοι | `/kladoi/` |
 | Υποστήριξη | `/ypostiriksi/` |
 | Η εταιρεία | `/etaireia/` |

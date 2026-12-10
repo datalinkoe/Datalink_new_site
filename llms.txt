@@ -17,7 +17,7 @@
 - [CRM](https://datalink.com.gr/luseis/crm/): Πελάτες, ευκαιρίες, προσφορές και ενέργειες σε ένα σημείο.
 - [Cloud ERP](https://datalink.com.gr/luseis/cloud/): Το SoftOne Cloud ERP σε Microsoft Azure, χωρίς δικό σας server.
 - [myDATA & ηλεκτρονική τιμολόγηση](https://datalink.com.gr/luseis/mydata-ilektroniki-timologisi/): Σύνδεση με την ΑΑΔΕ και ηλεκτρονικά τιμολόγια.
-- [MARS: αναφορές για SoftOne](https://datalink.com.gr/mars/): Το δικό μας σύστημα αναφορών, πάνω στα δεδομένα του SoftOne.
+- [MARS: αναφορές για SoftOne](https://mars-wiki.datalink.com.gr/): Το δικό μας σύστημα αναφορών, πάνω στα δεδομένα του SoftOne.
 - [E-shop & B2B](https://datalink.com.gr/luseis/eshop-b2b/): Σύνδεση e-shop με το SoftOne και B2B για χονδρική.
 - [Λιανική & ταμεία](https://datalink.com.gr/luseis/lianiki/): Ταμεία, καταστήματα και κεντρικό, συγχρονισμένα με το ERP.
 - [Web & mobile εφαρμογές](https://datalink.com.gr/luseis/web-mobile/): Πρόσβαση στο SoftOne από browser, κινητό και tablet.
@@ -47,7 +47,7 @@
 ## English
 - [Datalink in English](https://datalink.com.gr/en/): SoftOne ERP partner in Athens since 2005, in business software since 2002.
 - [Solutions](https://datalink.com.gr/en/solutions/): SoftOne ERP, CRM, Cloud ERP, myDATA, e-shop/B2B, retail, web & mobile.
-- [MARS](https://datalink.com.gr/en/mars/): reporting system for SoftOne ERP by Datalink.
+- [MARS](https://mars-wiki.datalink.com.gr/en/): reporting system for SoftOne ERP by Datalink.
 
 ## Συχνές ερωτήσεις
 ### Τι κάνει η Datalink;
