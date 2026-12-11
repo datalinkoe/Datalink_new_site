@@ -592,6 +592,11 @@ def hero_art():
 # ---------------------------------------------------------------- pages
 pages = {}
 
+# Το λογότυπο MARS μέσα σε πρόταση, με σύνδεσμο προς το site του (σκούρα γράμματα, και λευκά για το σκοτεινό θέμα)
+MARS_INLINE = ('<a class="mars-inline" href="{{MARS}}" rel="noopener">'
+               '<img class="mars-logo" src="{{ROOT}}assets/mars-logo.svg" alt="MARS" width="595" height="124">'
+               '<img class="mars-logo mars-logo-dark" src="{{ROOT}}assets/mars-logo-dark-bg.svg" alt="MARS" width="595" height="124" loading="lazy"></a>')
+
 # HOME --------------------------------------------------------------
 home_body = f'''
 <section class="hero">
@@ -599,7 +604,7 @@ home_body = f'''
   <div>
    <span class="eyebrow">Datalink · Συνεργάτης SoftOne από το 2005</span>
    <h1>Μηχανογράφηση επιχειρήσεων <span class="hl">από το 2002</span>.</h1>
-   <p class="lead">Η Datalink εγκαθιστά, παραμετροποιεί και υποστηρίζει το ERP της SoftOne και ό,τι το συνδέει με την καθημερινή δουλειά σας: CRM, cloud, myDATA, e-shop και B2B. Και με το δικό μας MARS βλέπετε τα νούμερά σας όπως τα θέλετε.</p>
+   <p class="lead">Η Datalink εγκαθιστά, παραμετροποιεί και υποστηρίζει το ERP της SoftOne και ό,τι το συνδέει με την καθημερινή δουλειά σας: CRM, cloud, myDATA, e-shop και B2B. Και με το δικό μας {MARS_INLINE} βλέπετε τα νούμερά σας όπως τα θέλετε.</p>
    <div class="btn-row">
     <a class="btn btn-primary" href="demo/">Ζητήστε επίδειξη {ico("arrow-right")}</a>
     <a class="btn btn-ghost" href="tel:{PHONE_TEL}">{ico("phone")} {PHONE_DISPLAY}</a>
@@ -1268,7 +1273,7 @@ pages["en/"] = dict(
 <div>
 <span class="eyebrow">Datalink · SoftOne partner since 2005</span>
 <h1>Business software <span class="hl">since 2002</span>.</h1>
-<p class="lead">Datalink, based in Athens, installs, configures and supports SoftOne ERP and everything around it: CRM, cloud, myDATA, e-shop and B2B. And with MARS, our own reporting system, you see your numbers the way you want.</p>
+<p class="lead">Datalink, based in Athens, installs, configures and supports SoftOne ERP and everything around it: CRM, cloud, myDATA, e-shop and B2B. And with {MARS_INLINE}, our own reporting system, you see your numbers the way you want.</p>
 <div class="btn-row"><a class="btn btn-primary" href="{{{{ROOT}}}}en/contact/">Contact us {ico("arrow-right")}</a><a class="btn btn-ghost" href="tel:{PHONE_TEL}">{ico("phone")} +30 {PHONE_DISPLAY}</a><a class="btn btn-ghost" href="{{{{MARS}}}}">{ico("chart-column")} See MARS</a></div>
 </div>
 {hero_art()}

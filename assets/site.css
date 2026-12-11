@@ -46,6 +46,10 @@ ul{padding-left:1.2em}
 .nav .nav-mars{display:flex;align-items:center}
 .mars-logo{height:22px;width:auto;max-width:none;flex:none}
 .mars-logo-dark{display:none}
+/* λογότυπο μέσα σε πρόταση: τα κεφαλαία του πατούν στη γραμμή του κειμένου */
+.mars-inline{display:inline-block;white-space:nowrap;line-height:1;vertical-align:-.2em;margin:0 .1em}
+.mars-inline .mars-logo{height:1.15em}
+.mars-inline:hover{opacity:.8}
 .nav a[aria-current="page"]{color:var(--teal-d);background:var(--teal-50)}
 .header-cta{display:flex;gap:10px;align-items:center}
 .burger{display:none;margin-left:auto;background:none;border:1px solid var(--line);border-radius:10px;width:44px;height:44px;align-items:center;justify-content:center;color:var(--ink);cursor:pointer}
