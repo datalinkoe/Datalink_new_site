@@ -727,7 +727,7 @@ home_body = f'''
 ''' + cta_band()
 
 pages[""] = dict(
-    title="Datalink | Μηχανογράφηση επιχειρήσεων από το 2002, συνεργάτης SoftOne",
+    title="Datalink | Μηχανογράφηση από το 2002, συνεργάτης SoftOne",
     desc="Η Datalink, στη μηχανογράφηση από το 2002 και συνεργάτης της SoftOne από το 2005, εγκαθιστά και υποστηρίζει SoftOne ERP, CRM, Cloud, myDATA και e-shop/B2B. ISO 9001:2015. Δημιουργός του MARS για αναφορές στο SoftOne.",
     body=home_body,
     schema=[faq_schema(FAQ_HOME)],
@@ -1086,7 +1086,7 @@ ind_html = "".join(
     f'''<div class="ind" id="{k}"><div class="ind-head"><div class="card-ico">{ico(i)}</div><h2>{esc(t)}</h2><p class="muted">{esc(IND_CONTENT[k][0])}</p></div>{feat(IND_CONTENT[k][1])}</div>'''
     for k, i, t in INDUSTRIES)
 pages["kladoi/"] = dict(
-    title="Λύσεις ERP ανά κλάδο: βιομηχανία, τρόφιμα, λιανική, service | Datalink",
+    title="Λύσεις ERP ανά κλάδο: βιομηχανία, τρόφιμα, λιανική | Datalink",
     desc="Λύσεις SoftOne ανά κλάδο: κοστολόγηση και ιχνηλασιμότητα για βιομηχανία, παρτίδες για τρόφιμα, ταμεία για λιανική, εγγυήσεις και επισκευές για service.",
     crumbs=[("kladoi/", "Κλάδοι")],
     body=f'''
@@ -1102,7 +1102,7 @@ pages["kladoi/"] = dict(
 
 # SUPPORT -------------------------------------------------------------------
 pages["ypostiriksi/"] = dict(
-    title="Υποστήριξη πελατών SoftOne: τηλέφωνο & απομακρυσμένη βοήθεια | Datalink",
+    title="Υποστήριξη SoftOne: τηλέφωνο & απομακρυσμένη βοήθεια | Datalink",
     desc="Υποστήριξη για πελάτες της Datalink: τηλέφωνο 210 213 6377, απομακρυσμένη σύνδεση με AnyDesk, B2B, demos και επίπεδα υποστήριξης.",
     crumbs=[("ypostiriksi/", "Υποστήριξη")],
     body=f'''
