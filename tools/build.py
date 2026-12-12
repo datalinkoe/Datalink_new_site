@@ -23,7 +23,7 @@ MARS_WIKI = "https://mars-wiki.datalink.com.gr/"
 MARS_URL = {"el": MARS_WIKI, "en": MARS_WIKI + "en/"}
 # Επισκεψιμότητα: Cloudflare Web Analytics (δωρεάν, χωρίς cookies, άρα χωρίς μήνυμα συγκατάθεσης).
 # Βάλτε εδώ το token από dash.cloudflare.com > Web Analytics > Add a site. Ενεργό μόνο όταν PREVIEW = False.
-CF_ANALYTICS_TOKEN = ""
+CF_ANALYTICS_TOKEN = "237dd013d2bc477b84de5473a18c1f9d"
 ANALYTICS_ON = bool(CF_ANALYTICS_TOKEN) and not PREVIEW
 # Google Analytics 4: Measurement ID (G-XXXXXXXXXX). Φορτώνει ΜΟΝΟ αν ο επισκέπτης πατήσει «Αποδοχή»
 # στη μπάρα cookies. Με κενό ID ή PREVIEW = True δεν υπάρχει ούτε μπάρα ούτε cookies.
@@ -44,9 +44,9 @@ ADDRESS = "Κουρτίου 11-15, Γαλάτσι"
 MAPS = "https://www.google.com/maps/search/?api=1&query=" + "%CE%9A%CE%BF%CF%85%CF%81%CF%84%CE%AF%CE%BF%CF%85+11-15+%CE%93%CE%B1%CE%BB%CE%AC%CF%84%CF%83%CE%B9"
 GEMI = "0009322001000"
 # Ωράριο: αλλάζει μόνο εδώ (κείμενο για τις σελίδες, και η ίδια πληροφορία για το Google)
-HOURS = "Δευτέρα έως Παρασκευή, 09:00–17:00"
+HOURS = "Δευτέρα έως Παρασκευή, 09:00–18:00"
 HOURS_DAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"]
-HOURS_OPEN, HOURS_CLOSE = "09:00", "17:00"
+HOURS_OPEN, HOURS_CLOSE = "09:00", "18:00"
 SOCIAL = {
     "LinkedIn": "https://www.linkedin.com/company/datalink-oe",
     "Facebook": "https://www.facebook.com/DataLink-1638858983042199",
@@ -127,7 +127,7 @@ NAV = [
 EN_MAP = {"": "en/", "luseis/": "en/solutions/", "etaireia/": "en/about/", "epikoinonia/": "en/contact/"}
 EL_MAP = {v: k for k, v in EN_MAP.items()}
 NAV_EN = [("en/", "Home"), ("en/solutions/", "Solutions"), (MARS_URL["en"], "MARS"), ("en/about/", "About"), ("en/contact/", "Contact")]
-HOURS_EN = "Monday to Friday, 09:00–17:00"
+HOURS_EN = "Monday to Friday, 09:00–18:00"
 UI = {
     "el": dict(html="el", locale="el_GR", skip="Μετάβαση στο περιεχόμενο", home="Αρχική", crumbs="Διαδρομή", brand="Datalink, αρχική σελίδα",
                menu="Κύριο μενού", call="Καλέστε μας στο", open_menu="Άνοιγμα μενού", close_menu="Κλείσιμο μενού",
@@ -1349,7 +1349,7 @@ pages["en/about/"] = dict(
 
 pages["en/contact/"] = dict(
     title="Contact Datalink: +30 210 213 6377, Galatsi, Athens",
-    desc="Contact Datalink: phone +30 210 213 6377, email info@datalink.com.gr, Kourtiou 11-15, Galatsi, Athens. Monday to Friday, 09:00–17:00.",
+    desc="Contact Datalink: phone +30 210 213 6377, email info@datalink.com.gr, Kourtiou 11-15, Galatsi, Athens. Monday to Friday, 09:00–18:00.",
     crumbs=[("en/contact/", "Contact")],
     schema=[{"@type": "ContactPage", "@id": SITE_URL + "/en/contact/#contact", "about": {"@id": FINAL_URL + "/#org"}, "inLanguage": "en"}],
     body=f'''
@@ -1434,7 +1434,7 @@ pages["demo/"] = dict(
 <label>Τι χρησιμοποιείτε σήμερα;<input name="current" data-l="Σημερινό σύστημα" maxlength="120" placeholder="π.χ. SoftOne, άλλο ERP, Excel"></label></div>
 <label>Πού προτιμάτε την επίδειξη;<select name="where" data-l="Τρόπος"><option>Online, με σύνδεση από τον υπολογιστή μου</option><option>Στα γραφεία της Datalink, στο Γαλάτσι</option><option>Στην επιχείρησή μας</option></select></label>
 {checks("days", "Μέρες που βολεύουν", [("Δε", "Δευτέρα"), ("Τρ", "Τρίτη"), ("Τε", "Τετάρτη"), ("Πε", "Πέμπτη"), ("Πα", "Παρασκευή")])}
-{checks("time", "Ώρες που βολεύουν", [("pr", "09:00–12:00"), ("me", "12:00–15:00"), ("ap", "15:00–17:00")])}
+{checks("time", "Ώρες που βολεύουν", [("pr", "09:00–12:00"), ("me", "12:00–15:00"), ("ap", "15:00–18:00")])}
 <label>Κάτι που θέλετε να δούμε μαζί;<textarea name="message" data-l="Σημειώσεις" maxlength="1200" placeholder="π.χ. πώς βγαίνουν οι πωλήσεις ανά πελάτη, πώς στέλνω στο myDATA"></textarea></label>
 <button class="btn btn-primary" type="submit">Αποστολή αιτήματος {ico("arrow-right")}</button>
 <p class="form-status" role="status" aria-live="polite"></p>
