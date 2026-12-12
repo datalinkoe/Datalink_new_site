@@ -54,8 +54,8 @@
 [data-theme="modern"] .site-header{background:rgba(255,255,255,.96);border-bottom-color:var(--line)}
 [data-theme="modern"] .nav a{font-weight:500;color:var(--ink-2)}
 [data-theme="modern"] .nav a[aria-current="page"]{background:none;color:var(--blue);box-shadow:inset 0 -2px 0 var(--blue);border-radius:0}
-[data-theme="modern"] .header-cta .btn-primary,[data-theme="modern"] .callbar .btn-primary{background:#13a58b;color:#fff;box-shadow:none}
-[data-theme="modern"] .header-cta .btn-primary:hover{background:#0f8e77;color:#fff}
+[data-theme="modern"] .header-cta .btn-primary,[data-theme="modern"] .callbar .btn-primary{background:#0d7a67;color:#fff;box-shadow:none}
+[data-theme="modern"] .header-cta .btn-primary:hover{background:#0a6455;color:#fff}
 
 /* Αρχή: απαλά «σύννεφα» χρώματος και κυματιστή κάτω άκρη */
 [data-theme="modern"] .hero{background:
