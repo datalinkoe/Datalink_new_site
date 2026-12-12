@@ -84,6 +84,7 @@
 [data-theme="modern"] .faq details{border:0;box-shadow:var(--shadow)}
 [data-theme="modern"] .faq summary::after{color:var(--blue)}
 [data-theme="modern"] .box{background:#fff;border:0;box-shadow:var(--shadow)}
+[data-theme="modern"] .box.dark{background:var(--ink);box-shadow:none}
 [data-theme="modern"] .cta{background:var(--grad);border-radius:20px}
 [data-theme="modern"] .cta::after{background:rgba(255,255,255,.12)}
 [data-theme="modern"] .cta .btn-primary{background:#fff;color:var(--blue);box-shadow:none}

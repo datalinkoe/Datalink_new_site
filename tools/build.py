@@ -409,6 +409,7 @@ document.querySelectorAll('[data-cc-open]').forEach(function(b){{b.addEventListe
 <link rel="icon" href="{u("assets/favicon.svg")}" type="image/svg+xml">
 <link rel="icon" href="{u("assets/favicon-32.png")}" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="{u("assets/apple-touch-icon.png")}">
+<link rel="preload" href="{u("assets/fonts/inter-latin-wght-normal.woff2")}" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="{u("assets/fonts/inter-greek-wght-normal.woff2")}" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{u("assets/site.css")}">
 <link rel="stylesheet" href="{u("assets/themes.css")}">
@@ -1113,7 +1114,7 @@ pages["ypostiriksi/"] = dict(
 </div></div>
 <section><div class="wrap">
 <div class="section-head"><h2>Απομακρυσμένη σύνδεση σε 3 βήματα</h2></div>
-<ol class="steps" style="grid-template-columns:repeat(3,1fr)">
+<ol class="steps s3">
 <li><h3>Καλέστε μας</h3><p>Στο {PHONE_DISPLAY}. Ο τεχνικός σας λέει ποιο πρόγραμμα να ανοίξετε.</p></li>
 <li><h3>Κατεβάστε το πρόγραμμα</h3><p>Το AnyDesk της Datalink, από το κουμπί παρακάτω. Ανοίγει χωρίς εγκατάσταση.</p></li>
 <li><h3>Δώστε τον κωδικό</h3><p>Λέτε στον τεχνικό τον αριθμό που βλέπετε στην οθόνη και εγκρίνετε τη σύνδεση.</p></li>

@@ -11,6 +11,7 @@
 [data-theme="corp"] .hero h1 .hl{background:none;color:var(--teal-d)}
 [data-theme="corp"] .page-hero{background:var(--sand)}
 [data-theme="corp"] .eyebrow{color:var(--muted);letter-spacing:.1em}
+[data-theme="corp"] .bg-ink .eyebrow{color:#a9b6c8}
 [data-theme="corp"] .eyebrow::before{background:var(--orange);height:2px;border-radius:0}
 [data-theme="corp"] .btn{border-radius:6px;font-weight:650}
 [data-theme="corp"] .btn:hover,[data-theme="corp"] a.card:hover{transform:none}
