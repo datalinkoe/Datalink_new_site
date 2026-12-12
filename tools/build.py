@@ -270,13 +270,15 @@ FLAGS = {
           '<path d="M30 0v30M0 15h60" stroke="#c8102e" stroke-width="6"/></svg>',
 }
 
-def page(path, title, desc, body, *, h1_hero=None, crumbs=None, schema=None, og_type="website", article_meta=None):
+def page(path, title, desc, body, *, h1_hero=None, crumbs=None, schema=None, og_type="website", article_meta=None, abs_paths=False):
     lang = "en" if path.startswith("en/") else "el"
     T = UI[lang]
     home_path = "en/" if lang == "en" else ""
     """path: '' for home, 'luseis/erp/' etc."""
     depth = path.count("/")
     pre = "../" * depth if depth else ""
+    if abs_paths:   # η 404 σερβίρεται σε οποιοδήποτε URL (π.χ. /about-us/): οι σχετικές διαδρομές θα έσπαγαν
+        pre = "/"
     canon = SITE_URL + "/" + path
 
     def u(p):
@@ -1572,6 +1574,37 @@ REDIRECTS = {
     "βιβλιοπωλεια/": "kladoi/#lianiki", "αρτοποιεια-ζαχαροπλαστεια/": "kladoi/#trofima", "εμπόριο-τροφίμων-κρεάτων/": "kladoi/#trofima",
     "service/": "kladoi/#service", "service-2/": "kladoi/#service", "εμποριο-ανταλλακτικων/": "kladoi/#service",
     "συντηρηση-εγκαταστασεων/": "kladoi/#service",
+    # Παλιά URLs που έβγαζαν 404 (SITE-AUDIT 12/12/2026, λίστα από το Wayback Machine).
+    # Ελληνικά με τόνους ή τελικό ς: το WordPress είχε και τις δύο μορφές.
+    "λιανική/": "kladoi/#lianiki", "λιανικήold/": "kladoi/#lianiki", "βιβλιοπωλεία/": "kladoi/#lianiki",
+    "φαρμακοβιομηχανίες/": "kladoi/#viomihania", "βιομηχανιες/": "kladoi/#viomihania", "βιομηχανιες2/": "kladoi/#viomihania",
+    "αρτοποιεία-ζαχαροπλαστεία/": "kladoi/#trofima", "εμπόριο-ανταλλακτικών/": "kladoi/#service",
+    "συντήρηση-εγκαταστάσεων/": "kladoi/#service", "συντηρηση-εγκαταστάσεων/": "kladoi/#service",
+    "οροι/": "aporrito/", "αρχικη-σελίδα/": "",
+    "portfolio/αρτοποιεία-ζαχαροπλαστεία/": "kladoi/#trofima", "portfolio/βιβλιοπωλεία/": "kladoi/#lianiki",
+    "portfolio/βιομηχανίες/": "kladoi/#viomihania", "portfolio/διαχείριση-λιανικής/": "luseis/lianiki/",
+    "portfolio/λιανική/": "kladoi/#lianiki", "portfolio/φαρμακοβιομηχανίες/": "kladoi/#viomihania",
+    # Άλλα παλιά ελληνικά (latin slugs)
+    "business-intelligence/": MARS_URL["el"], "e-shop/": "luseis/eshop-b2b/", "soft1/": "luseis/erp/",
+    "cloud-services/": "luseis/cloud/", "cloud/einvoice/": "luseis/mydata-ilektroniki-timologisi/",
+    "viomhxanies/": "kladoi/#viomihania", "super-market/": "kladoi/#lianiki", "oroi-xrhshs/": "aporrito/",
+    "home/": "", "history/": "etaireia/",
+    # Αγγλικά του WPML (?lang=en): το GitHub Pages αγνοεί το query, άρα αρκεί ο φάκελος
+    "about-us/": "en/about/", "contact/": "en/contact/", "quality-assurance/": "en/about/", "award/": "en/about/",
+    "our-history2/": "en/about/", "erp-systems/": "en/solutions/#erp", "accounting-applications/": "en/solutions/#erp",
+    "crm-systems/": "en/solutions/#crm", "retail-management/": "en/solutions/#lianiki", "retail/": "en/solutions/#lianiki",
+    "retail-2/": "en/solutions/#lianiki", "bookstores/": "en/solutions/#lianiki", "bookstore/": "en/solutions/#lianiki",
+    "super-market2/": "en/solutions/#lianiki", "industries/": "en/solutions/", "industries-2/": "en/solutions/",
+    "pharmaceutical-companies/": "en/solutions/", "facility-maintenance/": "en/solutions/",
+    "maintenance-of-facilities2/": "en/solutions/", "service-3/": "en/solutions/", "e-shop-softone-interface/": "en/solutions/",
+    "b2b-construction/": "en/solutions/", "bakery-pastry-shops/": "en/solutions/", "bakery-pastry-shops-2/": "en/solutions/",
+    "spare-parts-trade/": "en/solutions/", "spare-parts-trade2/": "en/solutions/", "trade-in-food-meat2/": "en/solutions/",
+    "terms-of-use/": "aporrito/",
+    # Πολύ παλιό site (Joomla)
+    "index.php/": "", "index.php/systimata-erp/": "luseis/erp/", "index.php/systimata-crm/": "luseis/crm/",
+    "index.php/cloud/": "luseis/cloud/", "index.php/einvoice/": "luseis/mydata-ilektroniki-timologisi/",
+    "index.php/business-intelligence/": MARS_URL["el"], "index.php/contact/": "epikoinonia/", "index.php/blog/": "blog/",
+    "index.php/misthodosia/": "luseis/erp/#misthodosia", "index.php/diaxeirisi-lianikis/": "luseis/lianiki/",
 }
 
 
@@ -1579,9 +1612,9 @@ def redirect_html(target):
     ext = target.startswith("https://")   # άλλο site: χωρίς noindex, για να περάσει η παλιά σελίδα στο Google
     url = target if ext else SITE_URL + "/" + target
     robots = "" if ext else '<meta name="robots" content="noindex">'
-    if target == MARS_URL["en"]:
+    if target == MARS_URL["en"] or target.startswith("en/"):
         return f'''<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>This page has moved | Datalink</title>
-<link rel="canonical" href="{url}"><meta http-equiv="refresh" content="0; url={url}">
+{robots}<link rel="canonical" href="{url}"><meta http-equiv="refresh" content="0; url={url}">
 </head><body><p>This page has moved. <a href="{url}">Continue</a>.</p></body></html>
 '''
     return f'''<!DOCTYPE html><html lang="el"><head><meta charset="utf-8"><title>Η σελίδα μεταφέρθηκε | Datalink</title>
@@ -1621,7 +1654,7 @@ def main():
     for path, d in pages.items():
         write(path + "index.html", page(path, d["title"], d["desc"], d["body"], crumbs=d.get("crumbs"), schema=d.get("schema"),
                                         og_type=d.get("og_type", "website"), article_meta=d.get("article_meta")))
-    write("404.html", page("", "Η σελίδα δεν βρέθηκε | Datalink", "Η σελίδα δεν βρέθηκε.", NOT_FOUND)
+    write("404.html", page("", "Η σελίδα δεν βρέθηκε | Datalink", "Η σελίδα δεν βρέθηκε.", NOT_FOUND, abs_paths=True)
           .replace('content="index, follow, max-image-preview:large"', 'content="noindex"'))
     for src, dst in REDIRECTS.items():
         write(src if src.endswith(".html") else src + "index.html", redirect_html(dst))

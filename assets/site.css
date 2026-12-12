@@ -298,8 +298,8 @@ form.f{display:grid;gap:14px;background:var(--surface);border:1px solid var(--li
 .post .note{margin:0 0 1.2em}
 .sources{padding-left:1.2em}.sources li{margin:.35em 0}
 @media (max-width:640px){.post table.t{display:block;overflow-x:auto}}
-.post .checks li{display:block;position:relative;padding-left:30px}
-.post .checks li::before{position:absolute;left:0;top:0}
+.post .checks li,.prose .checks li{display:block;position:relative;padding-left:30px}
+.post .checks li::before,.prose .checks li::before{position:absolute;left:0;top:0}
 .form-status{margin:0;font-weight:600;min-height:1.2em}.form-status.ok{color:#0b6b3a}.form-status.err{color:#b42318}
 .f button[disabled]{opacity:.6;cursor:wait}
 .hero-shot{display:block;border-radius:18px;overflow:hidden;border:1px solid var(--line);box-shadow:var(--shadow-lg);background:var(--surface)}
@@ -487,3 +487,7 @@ html[data-season] .tab[aria-selected="true"]{border-bottom-color:var(--season)}
 @media (max-width:820px){.series-band{grid-template-columns:1fr}}
 @media (max-width:480px){.series-band .series-list{columns:1}}
 .series-list li{break-inside:avoid}.series-band .series-list li:first-child{margin-top:0}
+
+/* Στοιχεία grid να μη φαρδαίνουν από πίνακες ή μεγάλο περιεχόμενο (ξεχείλωμα στο κινητό, SITE-AUDIT 12/12/2026) */
+.two-col>*,.steps>*,.contact-grid>*,.checks>*,.cta>*{min-width:0}
+.prose{overflow-wrap:break-word}
