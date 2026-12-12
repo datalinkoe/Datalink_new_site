@@ -409,6 +409,7 @@ document.querySelectorAll('[data-cc-open]').forEach(function(b){{b.addEventListe
 <link rel="icon" href="{u("assets/favicon.svg")}" type="image/svg+xml">
 <link rel="icon" href="{u("assets/favicon-32.png")}" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="{u("assets/apple-touch-icon.png")}">
+<link rel="preload" href="{u("assets/fonts/inter-latin-wght-normal.woff2")}" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="{u("assets/fonts/inter-greek-wght-normal.woff2")}" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{u("assets/site.css")}">
 <link rel="stylesheet" href="{u("assets/themes.css")}">
@@ -726,7 +727,7 @@ home_body = f'''
 ''' + cta_band()
 
 pages[""] = dict(
-    title="Datalink | Μηχανογράφηση επιχειρήσεων από το 2002, συνεργάτης SoftOne",
+    title="Datalink | Μηχανογράφηση από το 2002, συνεργάτης SoftOne",
     desc="Η Datalink, στη μηχανογράφηση από το 2002 και συνεργάτης της SoftOne από το 2005, εγκαθιστά και υποστηρίζει SoftOne ERP, CRM, Cloud, myDATA και e-shop/B2B. ISO 9001:2015. Δημιουργός του MARS για αναφορές στο SoftOne.",
     body=home_body,
     schema=[faq_schema(FAQ_HOME)],
@@ -1085,7 +1086,7 @@ ind_html = "".join(
     f'''<div class="ind" id="{k}"><div class="ind-head"><div class="card-ico">{ico(i)}</div><h2>{esc(t)}</h2><p class="muted">{esc(IND_CONTENT[k][0])}</p></div>{feat(IND_CONTENT[k][1])}</div>'''
     for k, i, t in INDUSTRIES)
 pages["kladoi/"] = dict(
-    title="Λύσεις ERP ανά κλάδο: βιομηχανία, τρόφιμα, λιανική, service | Datalink",
+    title="Λύσεις ERP ανά κλάδο: βιομηχανία, τρόφιμα, λιανική | Datalink",
     desc="Λύσεις SoftOne ανά κλάδο: κοστολόγηση και ιχνηλασιμότητα για βιομηχανία, παρτίδες για τρόφιμα, ταμεία για λιανική, εγγυήσεις και επισκευές για service.",
     crumbs=[("kladoi/", "Κλάδοι")],
     body=f'''
@@ -1101,7 +1102,7 @@ pages["kladoi/"] = dict(
 
 # SUPPORT -------------------------------------------------------------------
 pages["ypostiriksi/"] = dict(
-    title="Υποστήριξη πελατών SoftOne: τηλέφωνο & απομακρυσμένη βοήθεια | Datalink",
+    title="Υποστήριξη SoftOne: τηλέφωνο & απομακρυσμένη βοήθεια | Datalink",
     desc="Υποστήριξη για πελάτες της Datalink: τηλέφωνο 210 213 6377, απομακρυσμένη σύνδεση με AnyDesk, B2B, demos και επίπεδα υποστήριξης.",
     crumbs=[("ypostiriksi/", "Υποστήριξη")],
     body=f'''
@@ -1113,7 +1114,7 @@ pages["ypostiriksi/"] = dict(
 </div></div>
 <section><div class="wrap">
 <div class="section-head"><h2>Απομακρυσμένη σύνδεση σε 3 βήματα</h2></div>
-<ol class="steps" style="grid-template-columns:repeat(3,1fr)">
+<ol class="steps s3">
 <li><h3>Καλέστε μας</h3><p>Στο {PHONE_DISPLAY}. Ο τεχνικός σας λέει ποιο πρόγραμμα να ανοίξετε.</p></li>
 <li><h3>Κατεβάστε το πρόγραμμα</h3><p>Το AnyDesk της Datalink, από το κουμπί παρακάτω. Ανοίγει χωρίς εγκατάσταση.</p></li>
 <li><h3>Δώστε τον κωδικό</h3><p>Λέτε στον τεχνικό τον αριθμό που βλέπετε στην οθόνη και εγκρίνετε τη σύνδεση.</p></li>
