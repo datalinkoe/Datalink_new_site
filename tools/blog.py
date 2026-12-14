@@ -272,8 +272,7 @@ def register(pages, *, esc, ico, cta_band, faq_html, faq_schema, SITE_URL, FINAL
     # ---- σειρά «Οι 10 πληγές του CEO»
     def series_figure(a):
         return (f'<figure class="plague-fig"><img src="{a["image"]}" alt="Εικονογράφηση: {esc(a["ceo"])}" '
-                f'width="900" height="675" decoding="async"><figcaption>Πληγή {a["n"]} από 10 · '
-                f'η πληγή της Αιγύπτου: {esc(a["bib"])}</figcaption></figure>')
+                f'width="900" height="675" decoding="async"><figcaption>Πληγή {a["n"]} από 10</figcaption></figure>')
 
     def series_nav(a):
         i = a["n"] - 1
@@ -296,14 +295,13 @@ def register(pages, *, esc, ico, cta_band, faq_html, faq_schema, SITE_URL, FINAL
                 f'<img src="{o["image"]}" alt="" width="900" height="675" loading="lazy" decoding="async">'
                 f'<span class="pc-num">Πληγή {o["n"]:02d}</span>'
                 f'<h3>{esc(o["ceo"])}</h3>'
-                f'<p class="pc-bib">Η πληγή της Αιγύπτου: {esc(o["bib"])}</p>'
                 f'<p>{esc(o["lead"])}</p>'
                 f'<span class="more">Διαβάστε {ico("arrow-right")}</span></a>')
 
     hub_url = SITE_URL + "/" + SERIES_HUB
     pages[SERIES_HUB] = dict(
         title="Οι 10 πληγές του CEO: προβλήματα αναφορών και λύσεις | Datalink",
-        desc="Δέκα προβλήματα που ζει κάθε διοίκηση με τις αναφορές του ERP, το καθένα δεμένο με μία πληγή του Φαραώ: τι κοστίζουν σε διοίκηση και ομάδα, και πώς τα λύνει το MARS για SoftOne.",
+        desc="Δέκα προβλήματα που ζει κάθε διοίκηση με τις αναφορές του ERP, τι κοστίζει το καθένα σε διοίκηση και ομάδα, και πώς το λύνει το MARS για SoftOne.",
         crumbs=[("blog/", "Blog"), (SERIES_HUB, "Οι 10 πληγές του CEO")],
         schema=[{
             "@type": "CollectionPage", "@id": hub_url + "#series", "url": hub_url, "inLanguage": "el",
@@ -316,11 +314,11 @@ def register(pages, *, esc, ico, cta_band, faq_html, faq_schema, SITE_URL, FINAL
 <div class="page-hero"><div class="wrap">{{{{CRUMBS}}}}
 <span class="eyebrow">{ico("book-open")} Σειρά άρθρων</span>
 <h1>Οι 10 πληγές του CEO</h1>
-<p class="lead">Ο CEO πρέπει να είναι ο πιο καλά ενημερωμένος άνθρωπος της εταιρείας: να ξέρει τα πάντα, γρήγορα και σωστά. Στην πράξη, συχνά μαθαίνει τελευταίος. Δέκα πληγές, δεμένες μία μία με τις πληγές του Φαραώ, και πώς λύνεται η καθεμία.</p>
+<p class="lead">Ο CEO πρέπει να είναι ο πιο καλά ενημερωμένος άνθρωπος της εταιρείας: να ξέρει τα πάντα, γρήγορα και σωστά. Στην πράξη, συχνά μαθαίνει τελευταίος. Δέκα πληγές, και πώς λύνεται η καθεμία.</p>
 </div></div>
 <section><div class="wrap">
 <div class="prose" style="margin-bottom:28px">
-<p>Ο Φαραώ χρειάστηκε δέκα πληγές για να αλλάξει γνώμη. Οι περισσότεροι CEO τις έχουν ζήσει όλες, σε άλλη μορφή: αναφορές που δεν βρίσκονται, νούμερα που δεν λένε τι μετράνε, Excel που ενώνει εκτυπώσεις, ερωτήσεις που περιμένουν εβδομάδες. Σε κάθε άρθρο θα βρείτε πώς μοιάζει η πληγή στην πράξη, με παραδείγματα, τι κοστίζει στη διοίκηση και στους ανθρώπους της ομάδας, και πώς τη λύνει το <a href="{{{{MARS}}}}">MARS</a>, το σύστημα αναφορών της Datalink για το SoftOne.</p>
+<p>Οι περισσότεροι CEO έχουν ζήσει όλες αυτές τις πληγές, με τον ένα ή τον άλλο τρόπο: αναφορές που δεν βρίσκονται, νούμερα που δεν λένε τι μετράνε, Excel που ενώνει εκτυπώσεις, ερωτήσεις που περιμένουν εβδομάδες. Σε κάθε άρθρο θα βρείτε πώς μοιάζει η πληγή στην πράξη, με παραδείγματα, τι κοστίζει στη διοίκηση και στους ανθρώπους της ομάδας, και πώς τη λύνει το <a href="{{{{MARS}}}}">MARS</a>, το σύστημα αναφορών της Datalink για το SoftOne.</p>
 </div>
 <div class="grid g3 plague-grid">{"".join(plague_card(o) for o in SERIES)}</div>
 </div></section>
@@ -405,7 +403,7 @@ def register(pages, *, esc, ico, cta_band, faq_html, faq_schema, SITE_URL, FINAL
 <section><div class="wrap">
 <div class="series-band">
 <div><span class="eyebrow">{ico("book-open")} Σειρά άρθρων</span><h2><a href="{{{{ROOT}}}}{SERIES_HUB}">Οι 10 πληγές του CEO</a></h2>
-<p>Δέκα προβλήματα που ζει κάθε διοίκηση με τις αναφορές, δεμένα με τις πληγές του Φαραώ, και πώς λύνεται το καθένα.</p>
+<p>Δέκα προβλήματα που ζει κάθε διοίκηση με τις αναφορές, και πώς λύνεται το καθένα.</p>
 <a class="btn btn-primary btn-sm" href="{{{{ROOT}}}}{SERIES_HUB}">Δείτε όλη τη σειρά {ico("arrow-right")}</a></div>
 <ol class="series-list">{"".join(f'<li><a href="{{{{ROOT}}}}blog/{o["slug"]}/">{esc(o["ceo"])}</a></li>' for o in SERIES)}</ol>
 </div>
@@ -420,7 +418,7 @@ def latest_cards(esc, ico, n=3, root=""):
     """Κάρτες για τα πιο πρόσφατα άρθρα, για χρήση σε άλλες σελίδες (π.χ. αρχική)."""
     out = [f'<a class="card post-card" href="{root}{SERIES_HUB}">'
            f'<span class="post-meta"><span>Σειρά άρθρων</span> · 10 άρθρα</span>'
-           f'<h3>Οι 10 πληγές του CEO</h3><p>Δέκα προβλήματα που ζει κάθε διοίκηση με τις αναφορές του ERP, δεμένα με τις πληγές του Φαραώ, και πώς τα λύνει το MARS.</p>'
+           f'<h3>Οι 10 πληγές του CEO</h3><p>Δέκα προβλήματα που ζει κάθε διοίκηση με τις αναφορές του ERP, και πώς τα λύνει το MARS.</p>'
            f'<span class="more">Δείτε τη σειρά {ico("arrow-right")}</span></a>']
     for a in ARTICLES[:n - 1]:
         out.append(f'<a class="card post-card" href="{root}blog/{a["slug"]}/">'
